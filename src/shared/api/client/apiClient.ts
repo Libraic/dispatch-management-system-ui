@@ -2,12 +2,18 @@ import axios from "axios";
 
 const api = axios.create();
 
+const PUBLIC_PATHS = [
+  "/company-invitations/validate",
+  "/auth/authenticate",
+  "/companies",
+];
+
 api.interceptors.request.use((config) => {
+  const isPublic = PUBLIC_PATHS.some((p) => config.url?.includes(p));
   const token = localStorage.getItem("token");
-  if (token) {
+  if (token && !isPublic) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-
   return config;
 });
 
