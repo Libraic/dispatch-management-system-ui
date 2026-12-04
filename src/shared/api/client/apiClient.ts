@@ -2,11 +2,7 @@ import axios from "axios";
 
 const api = axios.create();
 
-const PUBLIC_PATHS = [
-  "/company-invitations/validate",
-  "/auth/authenticate",
-  "/companies",
-];
+const PUBLIC_PATHS = ["/company-invitations/validate", "/auth/authenticate"];
 
 api.interceptors.request.use((config) => {
   const isPublic = PUBLIC_PATHS.some((p) => config.url?.includes(p));
