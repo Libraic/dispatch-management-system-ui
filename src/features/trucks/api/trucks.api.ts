@@ -1,13 +1,8 @@
+import { searchByCriteria } from "#/shared/api/searchByCriteria";
+import { filterByCompany } from "#/utils/api/api-query-utils";
 import { TRUCKS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import type { TruckData } from "#/types/api/truck/truck-api-response-types";
-import {
-  COMPANY_ID_QUERY_PARAM,
-  DEFAULT_SIZE,
-  JOIN_CLAUSE,
-  PAGE,
-  SIZE,
-} from "#/shared/api/constants/apiQuery.constants";
-import { COLON } from "#/constants/common/global-constants";
+
 import type { ApiError, Page, Result } from "#/shared/types/api.types";
 import { getCreateTruckRequest } from "#/utils/truck/truck-utils";
 import type { TruckRegistrationData } from "#/types/internal/truck/truck-registration-types";
@@ -33,24 +28,10 @@ export const saveTruck = async (
   }
 };
 
-export const getTrucks = async (
+export const getTrucks = (
   companyUuid: string,
   page?: number,
-): Promise<Result<Page<TruckData>, ApiError>> => {
-  try {
-    const params = {
-      [COMPANY_ID_QUERY_PARAM]: `${JOIN_CLAUSE}${COLON}${companyUuid}`,
-      [SIZE]: DEFAULT_SIZE,
-      ...(page !== undefined && { [PAGE]: page }),
-    };
-    const response = await api.get(TRUCKS_BASE_URL, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
-};
+): Promise<Result<Page<TruckData>, ApiError>> =>
+  searchByCriteria<TruckData>(TRUCKS_BASE_URL, [filterByCompany(companyUuid)], {
+    page,
+  });

@@ -1,55 +1,44 @@
-import type { SearchCriteria } from "#/types/api/common/api-query-types";
-import { LIKE_CLAUSE } from "#/shared/api/constants/apiQuery.constants";
+import type { SearchFilter } from "#/types/api/common/api-query-types";
+import {
+  LIKE_CLAUSE,
+  PAGE,
+  SIZE,
+} from "#/shared/api/constants/apiQuery.constants";
 import { BLANK_STRING, COLON } from "#/constants/common/global-constants";
 import type { ApiError, Page, Result } from "#/shared/types/api.types";
 import { getApiError } from "#/shared/api/utils/api.utils";
+import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import api from "#/shared/api/client/apiClient";
 
+/**
+ * Fetches the items whose search field contains `value`.
+ * Entities served by a POST /search endpoint get the filters in the body; the cities endpoint
+ * still takes a "like:<prefix>" query parameter.
+ */
 export const getContent = async <T>(
   endpoint: string,
   searchField: string,
   value: string,
   size: number,
-  customSearchCriteria?: SearchCriteria[],
+  usesSearchEndpoint: boolean,
+  customSearchFilters: SearchFilter[] = [],
 ): Promise<Result<Page<T>, ApiError>> => {
-  const searchCriteria = constructSearchCriteria(
-    searchField,
-    value,
-    size,
-    customSearchCriteria,
-  );
+  if (usesSearchEndpoint) {
+    const filters: SearchFilter[] = [...customSearchFilters];
+    if (value !== BLANK_STRING) {
+      filters.push({ field: searchField, operation: "contains", value });
+    }
+    return searchByCriteria<T>(endpoint, filters, { page: 0, size });
+  }
+
   try {
-    const response = await api.get(endpoint, {
-      params: searchCriteria,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
+    const params: Record<string, string | number> = { [PAGE]: 0, [SIZE]: size };
+    if (value !== BLANK_STRING) {
+      params[searchField] = `${LIKE_CLAUSE}${COLON}${value}`;
+    }
+    const response = await api.get(endpoint, { params });
+    return { ok: true, data: response.data };
   } catch (error: any) {
     return getApiError(error);
   }
-};
-
-const constructSearchCriteria = (
-  defaultKey: string,
-  defaultValue: string,
-  size: number,
-  customSearchCriteria?: SearchCriteria[],
-): { [key: string]: string | number } => {
-  const params = {
-    page: 0,
-    size: size,
-  } as { [key: string]: string | number };
-
-  if (defaultValue !== BLANK_STRING) {
-    params[defaultKey] = `${LIKE_CLAUSE}${COLON}${defaultValue}`;
-  }
-
-  if (customSearchCriteria) {
-    for (const searchCriteria of customSearchCriteria) {
-      params[searchCriteria.field] = searchCriteria.operation;
-    }
-  }
-  return params;
 };

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+import { Asterisk } from "lucide-react";
 
 type InputFieldLabelProps = {
   label: string;
@@ -18,25 +18,25 @@ export const InputFieldLabel: React.FC<InputFieldLabelProps> = ({
     ? "text-error-red"
     : isFocused
       ? "text-light-blue"
-      : "text-black";
+      : "text-sidebar-item";
   return (
     <label
       className={`
         absolute left-3 transition-all duration-200 ease-in-out 
-        ${isFocused ? "font-normal" : "font-light"} text-xs ${textColor}
-        -top-[0.55rem]
+        ${isFocused ? "font-normal" : "font-light"} text-[0.68rem] ${textColor}
+        -top-[0.38rem]
         flex items-center gap-x-1
       `}
     >
       <div className="flex flex-row items-center justify-center gap-x-[0.1rem] bg-white z-1 w-fit px-[0.5rem]">
         {isMandatory && (
-          <GoogleIcon
-            code="asterisk"
-            fontColor="var(--color-error-red)"
-            size={0.62}
+          <Asterisk
+            size={9}
+            strokeWidth={3}
+            className="text-error-red shrink-0"
           />
         )}
-        <p>{label}</p>
+        <p className="leading-none">{label}</p>
       </div>
     </label>
   );

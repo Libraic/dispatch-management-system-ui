@@ -1,3 +1,5 @@
+import { searchByCriteria } from "#/shared/api/searchByCriteria";
+import { filterByCompany } from "#/utils/api/api-query-utils";
 import type {
   ApiError,
   NoContentResponse,
@@ -8,14 +10,7 @@ import { DRIVERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import { getApiError } from "#/shared/api/utils/api.utils";
 import { createCreateDriverRequestFromDriverRegistrationData } from "#/features/drivers/mappers/driverRegistration.mapper";
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
-import {
-  COMPANY_ID_QUERY_PARAM,
-  JOIN_CLAUSE,
-  PAGE,
-  SIZE,
-} from "#/shared/api/constants/apiQuery.constants";
-import { COLON } from "#/constants/common/global-constants";
-import { DEFAULT_PAGE_SIZE } from "#/shared/api/constants/api.constants";
+
 import type { DriverData } from "#/features/drivers/api/api.types";
 import api from "#/shared/api/client/apiClient";
 
@@ -40,27 +35,15 @@ export const saveDriver = async (
   }
 };
 
-export const getDrivers = async (
+export const getDrivers = (
   companyUuid: string,
   page?: number,
-): Promise<Result<Page<DriverData>, ApiError>> => {
-  try {
-    const params = {
-      [COMPANY_ID_QUERY_PARAM]: `${JOIN_CLAUSE}${COLON}${companyUuid}`,
-      [SIZE]: DEFAULT_PAGE_SIZE,
-      ...(page !== undefined && { [PAGE]: page }),
-    };
-    const response = await api.get(DRIVERS_BASE_URL, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
-};
+): Promise<Result<Page<DriverData>, ApiError>> =>
+  searchByCriteria<DriverData>(
+    DRIVERS_BASE_URL,
+    [filterByCompany(companyUuid)],
+    { page },
+  );
 
 export const deleteDriverById = async (
   driverId: string,

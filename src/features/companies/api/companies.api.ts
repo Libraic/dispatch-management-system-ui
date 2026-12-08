@@ -1,3 +1,4 @@
+import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import type {
   ApiError,
   NoContentResponse,
@@ -18,30 +19,13 @@ import { getApiError } from "#/shared/api/utils/api.utils";
 import type { CompanyData } from "#/types/api/company/company-api-response-types";
 import { createCreateCompanyRequestFromCompanyRegistrationData } from "#/utils/company/company-registration-utils";
 import type { CompanyRegistrationData } from "#/types/internal/company/company-registration-data";
-import { PAGE, SIZE } from "#/shared/api/constants/apiQuery.constants";
-import { DEFAULT_PAGE_SIZE } from "#/shared/api/constants/api.constants";
 import api from "#/shared/api/client/apiClient";
 import type { AuthenticationResponse } from "#/features/authentication/api/api.types";
 
-export const getCompanies = async (
+export const getCompanies = (
   page?: number,
-): Promise<Result<Page<CompanyData>, ApiError>> => {
-  try {
-    const params = {
-      [SIZE]: DEFAULT_PAGE_SIZE,
-      ...(page !== undefined && { [PAGE]: page }),
-    };
-    const response = await api.get(COMPANIES_BASE_URL, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error) {
-    return getApiError(error);
-  }
-};
+): Promise<Result<Page<CompanyData>, ApiError>> =>
+  searchByCriteria<CompanyData>(COMPANIES_BASE_URL, [], { page });
 
 export const getCompanyByUuid = async (
   companyUuid: string,

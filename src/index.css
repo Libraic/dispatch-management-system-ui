@@ -1,153 +1,154 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700');
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700");
 @import "tailwindcss";
 
 @theme {
-    --font-sans: "Inter Tight", sans-serif;
+  --font-sans: "Inter Tight", sans-serif;
 
-    /* Brand */
-    --color-light-blue: #4e71ff;
-    --color-solid-blue: #3a59d1;
-    --color-pale-blue: #c4d1f3;
-    --color-highlight-blue: #edf2fe;
+  /* Brand */
+  --color-light-blue: #4e71ff;
+  --color-solid-blue: #3a59d1;
+  --color-pale-blue: #c4d1f3;
+  --color-highlight-blue: #edf2fe;
 
-    /* Neutrals */
-    --color-solid-black: #212327;
-    --color-near-black: #171517;
-    --color-solid-gray: #3b3b3b;
-    --color-system-gray: #757575;
-    --color-light-gray: #f4f4fb;
-    --color-light-grey: #f2f2f2;
+  /* Neutrals */
+  --color-solid-black: #212327;
+  --color-near-black: #171517;
+  --color-solid-gray: #3b3b3b;
+  --color-system-gray: #757575;
+  --color-light-gray: #f4f4fb;
+  --color-light-grey: #f2f2f2;
 
-    /* Surfaces */
-    --color-surface: #f9f9f9;
-    --color-surface-raised: #f1f3f5;
-    --color-surface-header: #ebebeb;
-    --color-surface-alternate: #f6f6f6;
+  /* Surfaces */
+  --color-surface: #f9f9f9;
+  --color-surface-raised: #f1f3f5;
+  --color-surface-header: #ebebeb;
+  --color-surface-alternate: #f6f6f6;
 
-    /* Text */
-    --color-text-subtle: #666666;
-    --color-text-muted: #6b7280;
-    --color-text-soft: #808588;
-    --color-text-disabled: #9ca3af;
+  /* Text */
+  --color-text-subtle: #666666;
+  --color-text-muted: #6b7280;
+  --color-text-soft: #808588;
+  --color-text-disabled: #9ca3af;
 
-    /* Sidebar */
-    --color-sidebar-background: #f5f6f8;
-    --color-sidebar-item: #6e7280;
-    --color-sidebar-item-hover: #3f4350;
-    --color-sidebar-item-active: #2a2e3b;
-    --color-sidebar-item-hover-background: #eceef2;
-    --color-sidebar-item-active-background: #ffffff;
-    --color-sidebar-divider: #e4e6eb;
+  /* Sidebar */
+  --color-sidebar-background: #f5f6f8;
+  --color-sidebar-item: #6e7280;
+  --color-sidebar-item-hover: #3f4350;
+  --color-sidebar-item-active: #2a2e3b;
+  --color-sidebar-item-hover-background: #eceef2;
+  --color-sidebar-item-active-background: #ffffff;
+  --color-sidebar-divider: #e4e6eb;
 
-    /* Page */
-    --color-page-background: #ffffff;
+  /* Page */
+  --color-page-background: #ffffff;
 
-    /* Borders */
-    --color-divider: #cccccc;
+  /* Borders */
+  --color-divider: #cccccc;
 
-    /* Feedback */
-    --color-error-red: #d32d2d;
-    --color-toast-error: #bf3131;
-    --color-toast-error-bg: #fcefea;
-    --color-toast-success: #51dc6b;
-    --color-toast-success-bg: #f1f9f4;
+  /* Feedback */
+  --color-error-red: #e5262d;
+  --color-toast-error: #bf3131;
+  --color-toast-error-bg: #fcefea;
+  --color-toast-success: #51dc6b;
+  --color-toast-success-bg: #f1f9f4;
 
-    /* Planner: vehicle maintenance */
-    --color-maintenance: #ff5f1f;
-    --color-maintenance-text: #dd571c;
+  /* Planner: vehicle maintenance */
+  --color-maintenance: #ff5f1f;
+  --color-maintenance-text: #dd571c;
 
-    /* Planner: load statuses */
-    --color-load-booked: #2f5fa8;
-    --color-load-booked-bg: #e6f0ff;
-    --color-load-dispatched: #6b4fd3;
-    --color-load-dispatched-bg: #ede9fe;
-    --color-load-transit: #b7791f;
-    --color-load-transit-bg: #fff4d6;
-    --color-load-delivered: #2f855a;
-    --color-load-delivered-bg: #e6f7ef;
-    --color-load-docs-sent: #7e22ce;
-    --color-load-docs-sent-bg: #f3e8ff;
-    --color-load-invoiced: #c53030;
-    --color-load-invoiced-bg: #ffe9ec;
-    --color-load-paid: #0f766e;
-    --color-load-paid-bg: #e6fbf4;
+  /* Planner: load statuses */
+  --color-load-booked: #2f5fa8;
+  --color-load-booked-bg: #e6f0ff;
+  --color-load-dispatched: #6b4fd3;
+  --color-load-dispatched-bg: #ede9fe;
+  --color-load-transit: #b7791f;
+  --color-load-transit-bg: #fff4d6;
+  --color-load-delivered: #2f855a;
+  --color-load-delivered-bg: #e6f7ef;
+  --color-load-docs-sent: #7e22ce;
+  --color-load-docs-sent-bg: #f3e8ff;
+  --color-load-invoiced: #c53030;
+  --color-load-invoiced-bg: #ffe9ec;
+  --color-load-paid: #0f766e;
+  --color-load-paid-bg: #e6fbf4;
 
-    /* Scrollbar */
-    --color-scrollbar-thumb: #d4ddf8;
-    --color-scrollbar-thumb-hover: #c4d1f3;
+  /* Scrollbar */
+  --color-scrollbar-thumb: #d4ddf8;
+  --color-scrollbar-thumb-hover: #c4d1f3;
 
-    --animate-modal-enter: modal-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    --animate-modal-exit: modal-exit 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-modal-enter: modal-enter 320ms cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
+  --animate-modal-exit: modal-exit 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 @keyframes modal-enter {
-    from {
-        transform: translateY(-24px);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
+  from {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes modal-exit {
-    from {
-        transform: translateY(0);
-        opacity: 1;
-    }
-    to {
-        transform: translateY(-24px);
-        opacity: 0;
-    }
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
 }
 
 /* Disable the default styling applied when auto filling values in input form*/
 input:-webkit-autofill {
-    transition: background-color 5000s ease-in-out 0s;
-    -webkit-text-fill-color: #000 !important;
-    font-family: inherit !important;
-    box-shadow: 0 0 0 1000px white inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-text-fill-color: #000 !important;
+  font-family: inherit !important;
+  box-shadow: 0 0 0 1000px white inset !important;
 }
 
 /* Hide number input spinners */
-input[type='number']::-webkit-inner-spin-button,
-input[type='number']::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* Hidden by default */
 .hide-scrollbar {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
 }
 
 .hide-scrollbar::-webkit-scrollbar {
-    width: 0;
-    height: 0;
+  width: 0;
+  height: 0;
 }
 
 /* Show scrollbar on hover */
 .hide-scrollbar:hover {
-    scrollbar-width: auto; /* Firefox */
+  scrollbar-width: auto; /* Firefox */
 }
 
 .hide-scrollbar:hover::-webkit-scrollbar {
-    width: 0.5rem;
-    height: 0.6rem;
+  width: 0.5rem;
+  height: 0.6rem;
 }
 
 /* Keep your existing global styles */
 ::-webkit-scrollbar-thumb {
-    background: var(--color-scrollbar-thumb);
+  background: var(--color-scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-scrollbar-thumb-hover);
+  background: var(--color-scrollbar-thumb-hover);
 }
 
 .hide-scrollbar::-webkit-scrollbar-thumb {
-    transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }

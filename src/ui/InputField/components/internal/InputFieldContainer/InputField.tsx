@@ -43,11 +43,12 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
       }
     };
 
+    // The error border is slightly thinner, so the red reads less heavy.
     const borderColor = errorMessage
-      ? "border-error-red"
+      ? "border-[1.5px] border-error-red"
       : isFocused
-        ? "border-light-blue"
-        : "border-light-grey";
+        ? "border-2 border-light-blue"
+        : "border-2 border-light-grey";
 
     const inputFieldPlaceholder =
       !isFocused && (!inputFieldValue || inputFieldValue === BLANK_STRING)
@@ -58,13 +59,13 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
       <div
         className={`
         flex flex-col 
-        ${tailwindProperties?.minHeight ?? "min-h-[6.5rem]"}
+        ${tailwindProperties?.minHeight ?? "min-h-[5.5rem]"}
       `}
       >
         <div
           ref={ref}
           className={`
-            relative px-5 border-2 bg-white rounded-[1.2rem] 
+            relative px-5 bg-white rounded-[0.6rem] 
             ${tailwindProperties?.width || "max-w-[20rem]"} 
             ${borderColor}
           `}
@@ -79,10 +80,10 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
           <input
             disabled={isReadOnly}
             className={`
-              py-[1.15rem] leading-none font-light text-[0.85rem] 
+              py-[0.8rem] leading-none font-light text-[0.85rem] 
               bg-transparent rounded-sm border-none focus:outline-none w-full
               ${!isFocused ? "truncate" : BLANK_STRING}
-              ${isReadOnly && "cursor-not-allowed text-text-disabled"}
+              ${isReadOnly ? "cursor-not-allowed text-text-disabled" : "text-sidebar-item-hover"}
             `}
             inputMode={inputMode}
             type={type}

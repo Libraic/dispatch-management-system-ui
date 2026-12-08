@@ -8,11 +8,6 @@ export const COMPANY_REGISTRATION_HEADER = {
   subheader: "Register your Company in the system",
 };
 
-export const DRIVER_REGISTRATION_HEADER = {
-  header: "Add Driver",
-  subheader: "Complete the required information from the sections",
-};
-
 export const TRUCK_CREATION_HEADER = {
   header: "Add Truck",
   subheader: "Create a new Truck in the system",

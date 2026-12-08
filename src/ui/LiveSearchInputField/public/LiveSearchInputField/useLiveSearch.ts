@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { debounce } from "lodash";
 import { getContent } from "#/ui/LiveSearchInputField/api/liveSearch.api";
 import { DEBOUNCING_TIME } from "#/constants/common/global-constants";
-import type { SearchCriteria } from "#/types/api/common/api-query-types";
+import type { SearchFilter } from "#/types/api/common/api-query-types";
 import type { Page } from "#/shared/types/api.types";
 import { DEFAULT_PAGE_SIZE } from "#/shared/api/constants/api.constants";
 import { getEmptyPage } from "#/shared/utils/api.utils";
@@ -13,7 +13,8 @@ export const useLiveSearch = <T>(
   searchField: string,
   searchValue: string,
   isLiveSearchActive: boolean,
-  defaultSearchCriteria?: SearchCriteria[],
+  usesSearchEndpoint: boolean,
+  defaultSearchCriteria?: SearchFilter[],
 ): Page<T> => {
   const [items, setItems] = useState<Page<T>>(getEmptyPage());
   const { showToast } = useContext(ToastContext);
@@ -24,6 +25,7 @@ export const useLiveSearch = <T>(
         searchField,
         value,
         DEFAULT_PAGE_SIZE,
+        usesSearchEndpoint,
         defaultSearchCriteria,
       ).then((result) => {
         if (!result.ok) {
@@ -46,6 +48,7 @@ export const useLiveSearch = <T>(
     searchField,
     defaultSearchCriteria,
     isLiveSearchActive,
+    usesSearchEndpoint,
     showToast,
   ]);
 

@@ -2,9 +2,6 @@ import type { DriverRegistrationData } from "#/features/drivers/components/Regis
 import type { CreateDriverRequest } from "#/features/drivers/api/api.types";
 import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
 
-export const documentsStatuses = ["Work Permit", "Green Card", "Citizen"];
-export const driverPositions = ["Company Driver", "Owner Operator"];
-
 export const createCreateDriverRequestFromDriverRegistrationData = (
   driverRegistrationData: DriverRegistrationData,
   companyUuid: string,
@@ -16,9 +13,6 @@ export const createCreateDriverRequestFromDriverRegistrationData = (
       ? cleanPhoneNumber(driverRegistrationData.phoneNumber)
       : undefined,
     email: driverRegistrationData.email,
-    documentsStatus: driverRegistrationData.documentsStatus,
-    position: driverRegistrationData.position,
-    location: driverRegistrationData.location,
     companyUuid: companyUuid,
     trailerUuid: driverRegistrationData.trailerAssignmentData?.trailerUuid,
     truckUuid: driverRegistrationData.truckAssignmentData?.truckUuid,

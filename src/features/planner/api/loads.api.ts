@@ -1,3 +1,5 @@
+import { searchByCriteria } from "#/shared/api/searchByCriteria";
+import { filterLoadsByCompany } from "#/utils/api/api-query-utils";
 import type {
   LoadData,
   LoadStatus,
@@ -22,12 +24,7 @@ import type {
 } from "#/shared/types/api.types";
 import { getApiError } from "#/shared/api/utils/api.utils";
 import { toUpsertLoadRequest } from "#/features/planner/utils/loads.transformer";
-import {
-  COMPANY_ID_QUERY_PARAM,
-  PAGE,
-  SIZE,
-} from "#/shared/api/constants/apiQuery.constants";
-import { DEFAULT_PAGE_SIZE } from "#/shared/api/constants/api.constants";
+
 import type { Load } from "#/features/loads/components/View/view.types";
 import type { Column } from "#/shared/types/view.types";
 import api from "#/shared/api/client/apiClient";
@@ -128,28 +125,13 @@ export const getStartingPointLocation = async (
   }
 };
 
-export const getLoads = async (
+export const getLoads = (
   companyUuid: string,
   page?: number,
-): Promise<Result<Page<Load>, ApiError>> => {
-  const params = {
-    [COMPANY_ID_QUERY_PARAM]: companyUuid,
-    [SIZE]: DEFAULT_PAGE_SIZE,
-    ...(page !== undefined && { [PAGE]: page }),
-  };
-
-  try {
-    const response = await api.get(LOADS_BASE_URL, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
-};
+): Promise<Result<Page<Load>, ApiError>> =>
+  searchByCriteria<Load>(LOADS_BASE_URL, [filterLoadsByCompany(companyUuid)], {
+    page,
+  });
 
 export const getLoadsColumns = async (): Promise<
   Result<Column[], ApiError>

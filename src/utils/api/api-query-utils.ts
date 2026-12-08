@@ -1,11 +1,19 @@
 import {
-  COMPANY_ID_QUERY_PARAM,
-  JOIN_CLAUSE,
+  COMPANY_UUID_FIELD,
+  LOAD_COMPANY_UUID_FIELD,
 } from "#/shared/api/constants/apiQuery.constants";
+import type { SearchFilter } from "#/types/api/common/api-query-types";
 
-export const joinByCompanyId = (companyUuid: string) => {
-  return {
-    field: COMPANY_ID_QUERY_PARAM,
-    operation: `${JOIN_CLAUSE}:${companyUuid}`,
-  };
-};
+/** Limits a search of drivers, dispatchers, trucks or trailers to one company. */
+export const filterByCompany = (companyUuid: string): SearchFilter => ({
+  field: COMPANY_UUID_FIELD,
+  operation: "equals",
+  value: companyUuid,
+});
+
+/** Limits a search of loads to one company (required by the backend). */
+export const filterLoadsByCompany = (companyUuid: string): SearchFilter => ({
+  field: LOAD_COMPANY_UUID_FIELD,
+  operation: "equals",
+  value: companyUuid,
+});

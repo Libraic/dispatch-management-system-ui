@@ -1,9 +1,3 @@
-export const DRIVER_REGISTRATION_SECTIONS = {
-  GENERAL_DETAILS: "General Details",
-  ASSIGNMENTS: "Assignments",
-  EMPLOYMENT_DATA: "Employment Data",
-};
-
 export interface TruckAssignmentData {
   truckUuid: string;
   truckNumber: string;
@@ -23,10 +17,8 @@ export interface DriverRegistrationData {
   firstName?: string;
   lastName?: string;
   phoneNumber?: string;
+  phoneCountryCode?: string;
   email?: string;
-  documentsStatus?: string;
-  position?: string;
-  location?: string;
   truckAssignmentData?: TruckAssignmentData;
   trailerAssignmentData?: TrailerAssignmentData;
   dispatcherAssignmentData?: DispatcherAssignmentData;

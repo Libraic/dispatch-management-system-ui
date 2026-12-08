@@ -1,13 +1,8 @@
+import { searchByCriteria } from "#/shared/api/searchByCriteria";
+import { filterByCompany } from "#/utils/api/api-query-utils";
 import { TRAILERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import type { TrailerData } from "#/types/api/trailer/trailer-api-response-types";
-import {
-  COMPANY_ID_QUERY_PARAM,
-  DEFAULT_SIZE,
-  JOIN_CLAUSE,
-  PAGE,
-  SIZE,
-} from "#/shared/api/constants/apiQuery.constants";
-import { COLON } from "#/constants/common/global-constants";
+
 import type { ApiError, Page, Result } from "#/shared/types/api.types";
 import { getApiError } from "#/shared/api/utils/api.utils";
 import type { TrailerRegistrationData } from "#/types/internal/trailer/trailer-registration-types";
@@ -33,24 +28,12 @@ export const saveTrailer = async (
   }
 };
 
-export const getTrailers = async (
+export const getTrailers = (
   companyUuid: string,
   page?: number,
-): Promise<Result<Page<TrailerData>, ApiError>> => {
-  try {
-    const params = {
-      [COMPANY_ID_QUERY_PARAM]: `${JOIN_CLAUSE}${COLON}${companyUuid}`,
-      [SIZE]: DEFAULT_SIZE,
-      ...(page !== undefined && { [PAGE]: page }),
-    };
-    const response = await api.get(TRAILERS_BASE_URL, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
-};
+): Promise<Result<Page<TrailerData>, ApiError>> =>
+  searchByCriteria<TrailerData>(
+    TRAILERS_BASE_URL,
+    [filterByCompany(companyUuid)],
+    { page },
+  );

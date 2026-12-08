@@ -1,132 +1,249 @@
-import {
-  DRIVER_REGISTRATION_SECTIONS,
-  type DriverRegistrationData,
-  type DriverRegistrationError,
-} from "#/features/drivers/components/Registration/types/driverRegistration.types";
-import { DriverRegistrationSection } from "#/features/drivers/components/Registration/public/DriverRegistrationSection";
-import { DriverBasicInfoSection } from "#/features/drivers/components/Registration/public/DriverBasicInfoSection";
-import * as React from "react";
 import { useContext, useState } from "react";
-import { DriverAssignmentsSection } from "#/features/drivers/components/Registration/public/DriverAssignmentsSection";
-import {
-  getDriverRegistrationErrors,
-  getErroneousSections,
-} from "#/features/drivers/validators/driverRegistration.validator";
+import { useNavigate, useParams } from "react-router-dom";
+import { PageTitleBar } from "#/ui/PageTitleBar/PageTitleBar";
+import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
+import { DRIVERS } from "#/shared/routes/routes";
+import { DriverProfileRenderer } from "#/features/drivers/components/Registration/public/DriverProfileRenderer";
+import type {
+  DriverRegistrationData,
+  DriverRegistrationError,
+} from "#/features/drivers/components/Registration/types/driverRegistration.types";
+import { getDriverRegistrationErrors } from "#/features/drivers/validators/driverRegistration.validator";
+import { saveDriver } from "#/features/drivers/api/drivers.api";
+import { ToastContext } from "#/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/ui/Buttons/CancelButton";
-import { useNavigate, useParams } from "react-router-dom";
-import { DriverEmploymentDetailsSection } from "#/features/drivers/components/Registration/public/DriverEmploymentDetailsSection";
-import { PageHeader } from "#/ui/PageHeader/PageHeader";
-import { useSections } from "#/hooks/useSections";
-import { DRIVER_REGISTRATION_HEADER } from "#/constants/common/header-constants";
-import { DRIVERS } from "#/shared/routes/routes";
-
-import { DriverRegistrationContext } from "#/features/drivers/context/DriverRegistrationContext";
-import { saveDriver } from "#/features/drivers/api/drivers.api";
-import type { RegistrationContextData } from "#/features/drivers/context/context.types";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
-import type { ApiError } from "#/shared/types/api.types";
+import { setObjectStringField } from "#/utils/registration/registration-utils";
+import { SearchSelectField } from "#/ui/SearchSelectField/SearchSelectField";
 import {
-  documentsStatuses,
-  driverPositions,
-} from "#/features/drivers/mappers/driverRegistration.mapper";
-
-const sections = Object.values(DRIVER_REGISTRATION_SECTIONS);
-const sectionComponents: Record<string, React.ReactNode> = {
-  [sections[0]]: <DriverBasicInfoSection />,
-  [sections[1]]: <DriverAssignmentsSection />,
-  [sections[2]]: <DriverEmploymentDetailsSection />,
-};
+  DISPATCHER_SEARCH_SOURCE,
+  TRAILER_SEARCH_SOURCE,
+  TRUCK_SEARCH_SOURCE,
+} from "#/ui/SearchSelectField/searchSources";
+import { filterByCompany } from "#/utils/api/api-query-utils";
+import { PhoneNumberInputField } from "#/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
+import {
+  DEFAULT_PHONE_COUNTRY,
+  PHONE_COUNTRIES,
+} from "#/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 
 export const DriverRegistrationPage = () => {
-  const sectionsHandler = useSections(sections);
   const { companyUuid } = useParams();
   const [driverRegistrationData, setDriverRegistrationData] =
     useState<DriverRegistrationData>({
-      documentsStatus: documentsStatuses[0],
-      position: driverPositions[0],
+      phoneCountryCode: DEFAULT_PHONE_COUNTRY.dialCode,
     });
   const [driverRegistrationErrors, setDriverRegistrationErrors] =
     useState<DriverRegistrationError>({});
-  const registrationContextData: RegistrationContextData<
-    DriverRegistrationData,
-    DriverRegistrationError
-  > = {
-    registrationData: driverRegistrationData,
-    setRegistrationData: setDriverRegistrationData,
-    registrationDataError: driverRegistrationErrors,
-    joinableEntityId: companyUuid!!,
-  };
-  const { showToast } = useContext(ToastContext);
-
-  const baseRoute = `/${companyUuid}${DRIVERS}`;
   const navigate = useNavigate();
+  const { showToast } = useContext(ToastContext);
+  const driversRoute = `/${companyUuid!}${DRIVERS}`;
 
-  const submitButtonLabel = sectionsHandler.areAllSectionsActivated()
-    ? "Submit"
-    : "Next";
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const { erroneousSections, registrationErrors } =
-      getDriverRegistrationErrors(
-        driverRegistrationData,
-        sectionsHandler.getActiveSections(),
-      );
+  const registerDriver = async () => {
+    const registrationErrors = getDriverRegistrationErrors(
+      driverRegistrationData,
+    );
     setDriverRegistrationErrors(registrationErrors);
-    sectionsHandler.setErrors(erroneousSections);
-    if (erroneousSections.length === 0) {
-      if (!sectionsHandler.areAllSectionsActivated()) {
-        sectionsHandler.activateOrFocusNextSection();
-      } else {
-        const response = await saveDriver(
-          driverRegistrationData,
-          companyUuid!!,
-        );
+    if (Object.keys(registrationErrors).length > 0) {
+      return;
+    }
 
-        if (response.ok) {
-          navigate(baseRoute);
-          return;
-        }
+    const response = await saveDriver(driverRegistrationData, companyUuid!);
+    if (response.ok) {
+      navigate(driversRoute);
+      return;
+    }
 
-        const error = response.error as ApiError;
-        const validationErrors = error.errors;
-        if (error.type === "VALIDATION" && validationErrors) {
-          setDriverRegistrationErrors(validationErrors);
-          sectionsHandler.setErrors(getErroneousSections(validationErrors));
-        } else {
-          showToast(error.message);
-        }
-      }
+    const error = response.error;
+    if (error.type === "VALIDATION" && error.errors) {
+      setDriverRegistrationErrors(error.errors);
+    } else {
+      showToast(error.message);
     }
   };
 
+  const companySearchFilters = [filterByCompany(companyUuid!)];
+  const phoneCountry =
+    PHONE_COUNTRIES.find(
+      (country) => country.dialCode === driverRegistrationData.phoneCountryCode,
+    ) ?? DEFAULT_PHONE_COUNTRY;
+
   return (
-    <div className="w-screen h-screen flex flex-col justify-between">
-      <div className="flex flex-col items-center">
-        <PageHeader headerInfo={DRIVER_REGISTRATION_HEADER} />
-        <div className="flex flex-row gap-x-6 w-[100%] h-[3.5rem] justify-center my-20">
-          {sections.map((section, index) => (
-            <div className="flex flex-row items-center gap-x-4" key={index}>
-              <DriverRegistrationSection
-                sectionTitle={section}
-                sectionIndex={index + 1}
-                isLast={index < sections.length - 1}
-                hasErrors={sectionsHandler.isSectionWithErrors(section)}
-                isActive={sectionsHandler.isSectionActive(section)}
-                isFocused={sectionsHandler.isSectionFocused(section)}
-                focusSection={sectionsHandler.focusSection}
+    <div className="flex flex-col h-full">
+      <PageTitleBar title="Driver Registration" backRoute={driversRoute} />
+      <div className="flex flex-1 min-h-0">
+        <div className="flex-1 flex flex-col gap-y-2 px-6 py-6">
+          <section className="flex flex-col gap-y-5">
+            <h2 className="text-[1rem] font-semibold tracking-wide text-sidebar-item-hover">
+              Driver Information
+            </h2>
+            <div className="grid grid-cols-2 gap-x-10 gap-y-5 w-fit">
+              <TextualInputField
+                label="First Name"
+                errorMessage={driverRegistrationErrors.firstName}
+                placeholder="John"
+                inputFieldValue={driverRegistrationData.firstName}
+                isMandatory={true}
+                saveInputData={(firstName: string) =>
+                  setObjectStringField(
+                    setDriverRegistrationData,
+                    "firstName",
+                    firstName,
+                  )
+                }
+              />
+              <TextualInputField
+                label="Last Name"
+                errorMessage={driverRegistrationErrors.lastName}
+                placeholder="Doe"
+                inputFieldValue={driverRegistrationData.lastName}
+                isMandatory={true}
+                saveInputData={(lastName: string) =>
+                  setObjectStringField(
+                    setDriverRegistrationData,
+                    "lastName",
+                    lastName,
+                  )
+                }
               />
             </div>
-          ))}
+          </section>
+          <section className="flex flex-col gap-y-5">
+            <h2 className="text-[1rem] font-semibold tracking-wide text-sidebar-item-hover">
+              Contact Details
+            </h2>
+            <div className="grid grid-cols-2 gap-x-10 gap-y-5 w-fit">
+              <TextualInputField
+                label="E-mail"
+                errorMessage={driverRegistrationErrors.email}
+                placeholder="john.doe@gmail.com"
+                inputFieldValue={driverRegistrationData.email}
+                isMandatory={true}
+                saveInputData={(email: string) =>
+                  setObjectStringField(
+                    setDriverRegistrationData,
+                    "email",
+                    email,
+                  )
+                }
+              />
+              <PhoneNumberInputField
+                label="Phone Number"
+                errorMessage={driverRegistrationErrors.phoneNumber}
+                country={phoneCountry}
+                phoneNumber={driverRegistrationData.phoneNumber}
+                isMandatory={true}
+                onCountryChange={(country) =>
+                  setObjectStringField(
+                    setDriverRegistrationData,
+                    "phoneCountryCode",
+                    country.dialCode,
+                  )
+                }
+                onPhoneNumberChange={(phoneNumber: string) =>
+                  setObjectStringField(
+                    setDriverRegistrationData,
+                    "phoneNumber",
+                    phoneNumber,
+                  )
+                }
+              />
+            </div>
+          </section>
+          <section className="flex flex-col gap-y-5">
+            <h2 className="text-[1rem] font-semibold tracking-wide text-sidebar-item-hover">
+              Assignments
+            </h2>
+            <div className="grid grid-cols-3 gap-x-10 gap-y-5 w-fit">
+              <SearchSelectField
+                label="Dispatcher"
+                errorMessage={driverRegistrationErrors.dispatcher}
+                placeholder="John Doe"
+                source={DISPATCHER_SEARCH_SOURCE}
+                searchFilters={companySearchFilters}
+                isMandatory={true}
+                selectedLabel={
+                  driverRegistrationData.dispatcherAssignmentData?.name
+                }
+                onSelect={(dispatcher) =>
+                  setDriverRegistrationData((prev) => ({
+                    ...prev,
+                    dispatcherAssignmentData: {
+                      uuid: dispatcher.uuid,
+                      name: dispatcher.name,
+                    },
+                  }))
+                }
+                onClear={() =>
+                  setDriverRegistrationData((prev) => ({
+                    ...prev,
+                    dispatcherAssignmentData: undefined,
+                  }))
+                }
+              />
+              <SearchSelectField
+                label="Truck"
+                errorMessage={driverRegistrationErrors.truckNumber}
+                placeholder="RK-2021"
+                source={TRUCK_SEARCH_SOURCE}
+                searchFilters={companySearchFilters}
+                selectedLabel={
+                  driverRegistrationData.truckAssignmentData?.truckNumber
+                }
+                onSelect={(truck) =>
+                  setDriverRegistrationData((prev) => ({
+                    ...prev,
+                    truckAssignmentData: {
+                      truckUuid: truck.uuid,
+                      truckNumber: truck.truckNumber,
+                    },
+                  }))
+                }
+                onClear={() =>
+                  setDriverRegistrationData((prev) => ({
+                    ...prev,
+                    truckAssignmentData: undefined,
+                  }))
+                }
+              />
+              <SearchSelectField
+                label="Trailer"
+                errorMessage={driverRegistrationErrors.trailerNumber}
+                placeholder="TK-2013"
+                source={TRAILER_SEARCH_SOURCE}
+                searchFilters={companySearchFilters}
+                selectedLabel={
+                  driverRegistrationData.trailerAssignmentData?.trailerNumber
+                }
+                onSelect={(trailer) =>
+                  setDriverRegistrationData((prev) => ({
+                    ...prev,
+                    trailerAssignmentData: {
+                      trailerUuid: trailer.uuid,
+                      trailerNumber: trailer.trailerNumber,
+                    },
+                  }))
+                }
+                onClear={() =>
+                  setDriverRegistrationData((prev) => ({
+                    ...prev,
+                    trailerAssignmentData: undefined,
+                  }))
+                }
+              />
+            </div>
+          </section>
+          <div className="flex gap-x-3 pt-2">
+            <CancelButton
+              actionText="Cancel"
+              action={() => navigate(driversRoute)}
+            />
+            <SubmitButton actionText="Register" action={registerDriver} />
+          </div>
         </div>
-        <DriverRegistrationContext value={registrationContextData}>
-          {sectionComponents[sectionsHandler.getFocusedSection()]}
-        </DriverRegistrationContext>
-      </div>
-      <div className="flex flex-row items-center justify-center w-screen mb-15 gap-x-10">
-        <SubmitButton actionText={submitButtonLabel} action={handleSubmit} />
-        <CancelButton actionText="Quit" action={() => navigate(baseRoute)} />
+        <aside className="w-[18rem] shrink-0 flex justify-center px-6 py-8 border-l border-sidebar-divider">
+          <DriverProfileRenderer driver={driverRegistrationData} />
+        </aside>
       </div>
     </div>
   );

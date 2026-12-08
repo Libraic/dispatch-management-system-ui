@@ -3,9 +3,6 @@ export type CreateDriverRequest = {
   lastName?: string;
   phoneNumber?: string;
   email?: string;
-  documentsStatus?: string;
-  position?: string;
-  location?: string;
   companyUuid?: string;
   truckUuid?: string;
   trailerUuid?: string;

@@ -1,6 +1,16 @@
-export type SearchCriteria = {
+/** The operations the backend's search endpoints support. */
+export type SearchOperation = "equals" | "startsWith" | "contains" | "isNull";
+
+/** One condition of a search; nested fields use dots, e.g. "company.uuid". */
+export type SearchFilter = {
   field: string;
-  operation: string;
+  operation: SearchOperation;
+  value?: string;
+};
+
+/** The body of a POST <entity>/search request; all filters must match. */
+export type SearchCriteria = {
+  filters: SearchFilter[];
 };
 
 export type PaginationData = {

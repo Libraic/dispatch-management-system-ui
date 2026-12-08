@@ -52,11 +52,14 @@ export const LiveSearchInputField = <D,>({
   const [placeholderText, setPlaceholderText] = useState(placeholder);
   const endpoint = LIVE_SEARCH_ENDPOINTS[entityType].endpoint;
   const searchField = LIVE_SEARCH_ENDPOINTS[entityType].searchField;
+  const usesSearchEndpoint =
+    LIVE_SEARCH_ENDPOINTS[entityType].usesSearchEndpoint;
   const data: Page<D> = useLiveSearch(
     endpoint,
     searchField,
     query,
     isLiveSearchActive,
+    usesSearchEndpoint,
     customSearchCriteria,
   );
 
