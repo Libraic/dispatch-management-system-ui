@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
-import type { DispatchingRelation } from "#/types/internal/planner/planner-types";
-import type { Activator } from "#/hooks/useActivator";
+import type { DispatchingRelation } from "#/features/planner/types/planner-types";
+import type { Activator } from "#/shared/hooks/useActivator";
 import { TABLE_BORDER_BASE_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 import {
   PLANNER_GRID_LAYOUT,
   PLANNER_ROW_HEIGHT,
   PLANNER_TEXT_SIZE,
-} from "#/constants/planner/planner-constants";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+} from "#/features/planner/constants/planner-constants";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 import {
   formatCurrency,
   formatNumber,

@@ -4,13 +4,13 @@ import {
   upsertLoad,
 } from "#/features/planner/api/loads.api";
 import { useContext } from "react";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
-import { DispatchingContext } from "#/context/DispatchingContext";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
+import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
 import type {
   DriverWorkforce,
   LoadData,
   LoadStatus,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import { fromGetLoadResponseToLoadData } from "#/features/planner/utils/loads.utils";
 
 export function useLoadBlock(load: LoadData, driverLoadData: DriverWorkforce) {

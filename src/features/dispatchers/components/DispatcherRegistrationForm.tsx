@@ -1,15 +1,15 @@
-import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
+import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 import {
   NAME_PLACEHOLDER,
   PHONE_NUMBER_PLACEHOLDER,
-} from "#/constants/common/placeholder-constants";
-import { setObjectStringField } from "#/utils/registration/registration-utils";
+} from "#/shared/constants/placeholder-constants";
+import { setObjectStringField } from "#/shared/utils/registration-utils";
 import { formatPhoneNumber } from "#/shared/utils/inputField.utils";
 import * as React from "react";
 import type {
   DispatcherRegistrationData,
   DispatcherRegistrationErrorData,
-} from "#/types/internal/dispatcher/dispatcher-registration-types";
+} from "#/features/dispatchers/types/dispatcher-registration-types";
 
 type DispatcherRegistrationFormProps = {
   dispatcherRegistrationData: DispatcherRegistrationData;

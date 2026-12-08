@@ -4,19 +4,19 @@ import type {
   DriverWorkforce,
   LoadData,
   VehicleMaintenanceData,
-} from "#/types/internal/planner/planner-types";
-import type { UpsertVehicleMaintenanceRecordRequest } from "#/types/api/vehicle-maintenance/vehicle-maintenance-api-request-types";
+} from "#/features/planner/types/planner-types";
+import type { UpsertVehicleMaintenanceRecordRequest } from "#/features/planner/types/vehicle-maintenance-api-request-types";
 import {
   changeWorkforceVehicleMaintenanceData,
   updateVehicleMaintenanceDataAfterDeletion,
-} from "#/utils/planner/vehicle-maintenance-utils";
-import { upsertVehicleMaintenanceRecord } from "#/service/vehicleMaintenanceService";
-import type { UpsertDayOffPeriodRequest } from "#/types/api/days-off/days-off-api-request-types";
-import { upsertDaysOffPeriod } from "#/service/daysOffService";
+} from "#/features/planner/utils/vehicle-maintenance-utils";
+import { upsertVehicleMaintenanceRecord } from "#/features/planner/api/vehicleMaintenanceService";
+import type { UpsertDayOffPeriodRequest } from "#/features/planner/types/days-off-api-request-types";
+import { upsertDaysOffPeriod } from "#/features/planner/api/daysOffService";
 import {
   changeDaysOffPeriodData,
   updateDaysOffPeriodsAfterDeletions,
-} from "#/utils/planner/days-off-utils";
+} from "#/features/planner/utils/days-off-utils";
 import React from "react";
 import {
   toLoadDataToDispatcherRelation,

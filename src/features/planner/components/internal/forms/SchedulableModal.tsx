@@ -1,5 +1,5 @@
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
-import { CancelButton } from "#/ui/Buttons/CancelButton";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
+import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -7,17 +7,17 @@ import {
   CalendarBookModalTypes,
   LOAD_FORM_METADATA,
   type SchedulableFormProps,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import { LoadForm } from "./load/LoadForm";
 import {
   HOVER_TEXT_NORMAL_COLOR,
   TEXT_NORMAL_COLOR,
 } from "#/shared/constants/tailwind/tailwindColors.constants";
-import { BLANK_STRING, PIPE } from "#/constants/common/global-constants";
+import { BLANK_STRING, PIPE } from "#/shared/constants/global-constants";
 import { VehicleMaintenanceForm } from "./VehicleMaintenanceForm";
 import { DaysOffForm } from "./DaysOffForm";
 import { Z_INDEX_5 } from "#/shared/constants/tailwind/tailwindLayout.constants";
-import { Spinner } from "#/ui/Spinner/Spinner";
+import { Spinner } from "#/shared/ui/Spinner/Spinner";
 import { useModalEffect } from "#/features/planner/hooks/useModalEffect";
 import { useSchedulableParams } from "#/features/planner/hooks/useSchedulableParams";
 

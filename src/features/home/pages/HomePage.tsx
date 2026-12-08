@@ -1,6 +1,6 @@
-import { Option } from "#/components/Home/Option";
+import { Option } from "#/features/home/components/Option";
 import { COMPANIES_LIST, COMPANY_REGISTRATION } from "#/shared/routes/routes";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 
 export const HomePage = () => {
   return (

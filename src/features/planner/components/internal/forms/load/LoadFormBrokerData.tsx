@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
-import { setObjectStringField } from "#/utils/registration/registration-utils";
-import { BLANK_STRING } from "#/constants/common/global-constants";
-import { PHONE_NUMBER_PLACEHOLDER } from "#/constants/common/placeholder-constants";
+import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
+import { setObjectStringField } from "#/shared/utils/registration-utils";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { PHONE_NUMBER_PLACEHOLDER } from "#/shared/constants/placeholder-constants";
 import {
   formatPhoneNumber,
   isPhoneNumberValid,

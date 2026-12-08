@@ -3,16 +3,16 @@ import type {
   DriverWorkforce,
   LoadData,
   LoadLocationData,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import {
   fromApiLoadLocationsToLoadLocationsData,
   getInitialLoadLocations,
 } from "#/features/planner/utils/location.utils";
-import { BLANK_STRING } from "#/constants/common/global-constants";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
 import {
   getCurrentDay,
   getNextDayFromCurrentDate,
-} from "#/utils/global/date-utils";
+} from "#/shared/utils/date-utils";
 import type { LocationDetails } from "#/features/planner/types/location.types";
 import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
 import type { GetLoadResponse } from "#/features/planner/types/load.api.types";

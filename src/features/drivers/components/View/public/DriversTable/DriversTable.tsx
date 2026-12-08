@@ -1,4 +1,4 @@
-import { TableHead } from "#/ui/Table/public/TableHead";
+import { TableHead } from "#/shared/ui/Table/public/TableHead";
 import { DriversTableContent } from "#/features/drivers/components/View/internal/DriversTableContent";
 import {
   DRIVERS_VIEW_COLUMNS,

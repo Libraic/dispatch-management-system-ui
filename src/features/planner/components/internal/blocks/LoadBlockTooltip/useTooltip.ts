@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useOnClickOutside } from "#/hooks/useClickOutside";
+import { useOnClickOutside } from "#/shared/hooks/useClickOutside";
 
 export const useTooltip = () => {
   const [tooltipPos, setTooltipPos] = useState<{

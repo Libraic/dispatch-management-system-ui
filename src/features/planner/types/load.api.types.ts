@@ -1,7 +1,7 @@
-import type { DispatcherData } from "#/types/api/dispatcher/dispatcher-api-response-types";
-import type { LoadStatus } from "#/types/internal/planner/planner-types";
-import type { GetVehicleMaintenanceResponse } from "#/types/api/vehicle-maintenance/vehicle-maintenance-api-response-types";
-import type { GetDaysOffPeriodResponse } from "#/types/api/days-off/days-off-api-response-types";
+import type { DispatcherData } from "#/features/dispatchers/types/dispatcher-api-response-types";
+import type { LoadStatus } from "#/features/planner/types/planner-types";
+import type { GetVehicleMaintenanceResponse } from "#/features/planner/types/vehicle-maintenance-api-response-types";
+import type { GetDaysOffPeriodResponse } from "#/features/planner/types/days-off-api-response-types";
 import type { DriverData } from "#/features/drivers/api/api.types";
 
 export type ApiLoadLocation = {

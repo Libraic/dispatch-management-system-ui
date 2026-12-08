@@ -1,6 +1,6 @@
 import { TABLE_BORDER_BASE_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 import React from "react";
-import type { DriverWorkforce } from "#/types/internal/planner/planner-types";
+import type { DriverWorkforce } from "#/features/planner/types/planner-types";
 import {
   formatCurrency,
   formatNumber,

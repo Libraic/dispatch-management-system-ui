@@ -1,20 +1,20 @@
-import { getBlankTruckRegistrationErrors } from "#/utils/truck/truck-utils";
+import { getBlankTruckRegistrationErrors } from "#/features/trucks/utils/truck-utils";
 import { useState } from "react";
-import { TRUCK_CREATION_HEADER } from "#/constants/common/header-constants";
-import { PageHeader } from "#/ui/PageHeader/PageHeader";
-import { TruckRegistrationFormInputData } from "#/components/Truck/Registration/TruckRegistrationFormInputData";
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
-import { validateTruckRegistrationData } from "#/validator/truck/truck-validators";
+import { TRUCK_CREATION_HEADER } from "#/shared/constants/header-constants";
+import { PageHeader } from "#/shared/ui/PageHeader/PageHeader";
+import { TruckRegistrationFormInputData } from "#/features/trucks/components/Registration/TruckRegistrationFormInputData";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
+import { validateTruckRegistrationData } from "#/features/trucks/validators/truck-validators";
 import { saveTruck } from "#/features/trucks/api/trucks.api";
-import { handleErrors } from "#/utils/api/api-common-error-utils";
-import { CancelButton } from "#/ui/Buttons/CancelButton";
-import { ToastRenderer } from "#/ui/Toast/ToastRenderer";
-import { useToast } from "#/ui/Toast/useToast";
+import { handleErrors } from "#/shared/utils/api-common-error-utils";
+import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
+import { ToastRenderer } from "#/shared/ui/Toast/ToastRenderer";
+import { useToast } from "#/shared/ui/Toast/useToast";
 import { useNavigate, useParams } from "react-router-dom";
 import type {
   TruckRegistrationData,
   TruckRegistrationError,
-} from "#/types/internal/truck/truck-registration-types";
+} from "#/features/trucks/types/truck-registration-types";
 import { TRUCKS } from "#/shared/routes/routes";
 
 export const TruckRegistrationPage = () => {

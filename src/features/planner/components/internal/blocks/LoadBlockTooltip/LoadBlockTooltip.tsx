@@ -1,5 +1,5 @@
 import React from "react";
-import type { LoadStatus } from "#/types/internal/planner/planner-types";
+import type { LoadStatus } from "#/features/planner/types/planner-types";
 import { LoadBlockTooltipInfo } from "#/features/planner/components/internal/blocks/LoadBlockTooltip/LoadBlockTooltipInfo";
 
 type LoadBlockTooltipProps = {

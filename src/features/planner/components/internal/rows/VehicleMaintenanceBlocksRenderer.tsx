@@ -1,6 +1,6 @@
 import { VehicleMaintenanceBlock } from "#/features/planner/components/internal/blocks/VehicleMaintenanceBlock";
 import React from "react";
-import type { DriverWorkforce } from "#/types/internal/planner/planner-types";
+import type { DriverWorkforce } from "#/features/planner/types/planner-types";
 
 export const VehicleMaintenanceBlocksRenderer: React.FC<{
   workforce: DriverWorkforce;

@@ -2,8 +2,8 @@ import {
   DEFAULT_TIMEZONE_DATA,
   US_TIMEZONES,
 } from "#/features/companies/components/CompanySettings/TimezoneSettings/TimezoneSettings.constants";
-import { DEFAULT_LOCALE } from "#/constants/date/date-constants";
-import type { Time } from "#/types/internal/planner/planner-types";
+import { DEFAULT_LOCALE } from "#/shared/constants/date-constants";
+import type { Time } from "#/features/planner/types/planner-types";
 import { Temporal } from "@js-temporal/polyfill";
 
 export const getTimezoneDataByValue = (value: string) => {

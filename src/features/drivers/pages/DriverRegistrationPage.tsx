@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { PageTitleBar } from "#/ui/PageTitleBar/PageTitleBar";
-import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
+import { PageTitleBar } from "#/shared/ui/PageTitleBar/PageTitleBar";
+import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 import { DRIVERS } from "#/shared/routes/routes";
 import { DriverProfileRenderer } from "#/features/drivers/components/Registration/public/DriverProfileRenderer";
 import type {
@@ -10,22 +10,22 @@ import type {
 } from "#/features/drivers/components/Registration/types/driverRegistration.types";
 import { getDriverRegistrationErrors } from "#/features/drivers/validators/driverRegistration.validator";
 import { saveDriver } from "#/features/drivers/api/drivers.api";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
-import { CancelButton } from "#/ui/Buttons/CancelButton";
-import { setObjectStringField } from "#/utils/registration/registration-utils";
-import { SearchSelectField } from "#/ui/SearchSelectField/SearchSelectField";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
+import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
+import { setObjectStringField } from "#/shared/utils/registration-utils";
+import { SearchSelectField } from "#/shared/ui/SearchSelectField/SearchSelectField";
 import {
   DISPATCHER_SEARCH_SOURCE,
   TRAILER_SEARCH_SOURCE,
   TRUCK_SEARCH_SOURCE,
-} from "#/ui/SearchSelectField/searchSources";
-import { filterByCompany } from "#/utils/api/api-query-utils";
-import { PhoneNumberInputField } from "#/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
+} from "#/shared/ui/SearchSelectField/searchSources";
+import { filterByCompany } from "#/shared/utils/api-query-utils";
+import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
 import {
   DEFAULT_PHONE_COUNTRY,
   PHONE_COUNTRIES,
-} from "#/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
+} from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 
 export const DriverRegistrationPage = () => {
   const { companyUuid } = useParams();

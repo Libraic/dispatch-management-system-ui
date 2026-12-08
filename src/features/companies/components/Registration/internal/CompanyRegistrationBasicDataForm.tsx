@@ -1,8 +1,8 @@
-import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
-import { setCompanyStringField } from "#/utils/company/company-registration-utils";
-import { BLANK_STRING } from "#/constants/common/global-constants";
+import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
+import { setCompanyStringField } from "#/features/companies/utils/company-registration-utils";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
 import { useContext } from "react";
-import { CompanyRegistrationContext } from "#/context/CompanyRegistrationContext";
+import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
 
 export const CompanyRegistrationBasicDataForm = () => {
   const context = useContext(CompanyRegistrationContext)!;

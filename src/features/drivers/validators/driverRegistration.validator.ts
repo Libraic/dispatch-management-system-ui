@@ -6,7 +6,7 @@ import {
   validateEmail,
   validateMandatoryField,
   validatePhoneNumber,
-} from "#/utils/registration/registration-utils";
+} from "#/shared/utils/registration-utils";
 
 /**
  * Validates everything the registration form needs; an empty object means the driver can be saved.

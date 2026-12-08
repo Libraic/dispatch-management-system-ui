@@ -1,5 +1,5 @@
-import { CancelButton } from "#/ui/Buttons/CancelButton";
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
+import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import * as React from "react";
 
 export const RegistrationButtons: React.FC<{

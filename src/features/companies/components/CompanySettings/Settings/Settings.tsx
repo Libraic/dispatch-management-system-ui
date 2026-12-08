@@ -1,15 +1,15 @@
 import { useContext, useEffect, useState } from "react";
 import { getDefaultSettings } from "#/features/companies/components/CompanySettings/Settings/Settings.utils";
 import { TimezoneSettings } from "#/features/companies/components/CompanySettings/TimezoneSettings/TimezoneSettings";
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
-import { CancelButton } from "#/ui/Buttons/CancelButton";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
+import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
 import { useNavigate, useParams } from "react-router-dom";
 import { DASHBOARD } from "#/shared/routes/routes";
 import {
   changeSettings,
   getSettings,
 } from "#/features/companies/api/companies.api";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import {
   getTimezoneDataByLabel,
   getTimezoneDataByValue,

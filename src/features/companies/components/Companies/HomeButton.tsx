@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 import { HOME } from "#/shared/routes/routes";
 
 export const HomeButton = () => {

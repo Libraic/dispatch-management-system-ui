@@ -1,10 +1,10 @@
 import { useParams } from "react-router-dom";
-import { TableHeader } from "#/ui/Table/public/TableHeader";
+import { TableHeader } from "#/shared/ui/Table/public/TableHeader";
 import { TRAILER_REGISTRATION } from "#/shared/routes/routes";
-import { PaginationBar } from "#/ui/PaginationBar/public/PaginationBar";
-import type { TrailerData } from "#/types/api/trailer/trailer-api-response-types";
-import { TrailersTable } from "#/components/Trailer/View/public/TrailersTable";
-import { TRAILERS_PAGE_HEADER } from "#/constants/common/header-constants";
+import { PaginationBar } from "#/shared/ui/PaginationBar/public/PaginationBar";
+import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
+import { TrailersTable } from "#/features/trailers/components/View/public/TrailersTable";
+import { TRAILERS_PAGE_HEADER } from "#/shared/constants/header-constants";
 import { usePagination } from "#/shared/hooks/usePagination";
 import { usePage } from "#/shared/hooks/usePage";
 import { getTrailers } from "#/features/trailers/api/trailers.api";

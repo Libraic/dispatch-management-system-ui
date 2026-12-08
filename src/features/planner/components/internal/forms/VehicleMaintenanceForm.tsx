@@ -6,15 +6,15 @@ import type {
   SubmitSuccess,
   VehicleMaintenanceData,
   VehicleMaintenanceErrors,
-} from "#/types/internal/planner/planner-types";
-import { LiveSearchInputField } from "#/ui/LiveSearchInputField/public/LiveSearchInputField/LiveSearchInputField";
-import type { Renderable } from "#/types/internal/classes/Renderable";
-import { Entity } from "#/types/api/common/api-query-types";
-import { City } from "#/types/internal/classes/City";
-import { DateSelectorField } from "#/ui/Selectors/DateSelectorField";
-import { BLANK_STRING } from "#/constants/common/global-constants";
-import { DispatchingContext } from "#/context/DispatchingContext";
-import { getBlankVehicleMaintenanceData } from "#/utils/planner/vehicle-maintenance-utils";
+} from "#/features/planner/types/planner-types";
+import { LiveSearchInputField } from "#/shared/ui/LiveSearchInputField/public/LiveSearchInputField/LiveSearchInputField";
+import type { Renderable } from "#/shared/types/Renderable";
+import { Entity } from "#/shared/types/api-query-types";
+import { City } from "#/shared/types/City";
+import { DateSelectorField } from "#/shared/ui/Selectors/DateSelectorField";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
+import { getBlankVehicleMaintenanceData } from "#/features/planner/utils/vehicle-maintenance-utils";
 import { LOCATION_REQUIRED } from "#/features/planner/constants/validationMessages.constants";
 
 const getInitialData = (

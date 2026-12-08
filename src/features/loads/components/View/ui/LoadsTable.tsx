@@ -1,4 +1,4 @@
-import { TableHead } from "#/ui/Table/public/TableHead";
+import { TableHead } from "#/shared/ui/Table/public/TableHead";
 import { LoadsContent } from "#/features/loads/components/View/ui/LoadsContent";
 import { useContext } from "react";
 import { LoadsTableContext } from "#/features/loads/context/LoadsTableContext";

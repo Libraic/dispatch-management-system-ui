@@ -1,21 +1,21 @@
-import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
+import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 import { useContext, useState } from "react";
 import type {
   LoginData,
   LoginError,
 } from "#/features/authentication/components/Login/Login.types";
-import { BLANK_STRING } from "#/constants/common/global-constants";
-import { PasswordInputField } from "#/ui/InputField/components/public/PasswordInputField";
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { PasswordInputField } from "#/shared/ui/InputField/components/public/PasswordInputField";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import {
   BACKGROUND_NORMAL_COLOR,
   BORDER_NORMAL_COLOR,
   HOVER_BACKGROUND_SOLID_COLOR,
   HOVER_BORDER_SOLID_COLOR,
 } from "#/shared/constants/tailwind/tailwindColors.constants";
-import { ErrorContainer } from "#/ui/ErrorContainer/ErrorContainer";
+import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
 import { authenticate } from "#/features/authentication/api/login.api";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { handleApiError } from "#/shared/api/utils/api.utils";
 import { useNavigate } from "react-router-dom";
 import { DASHBOARD } from "#/shared/routes/routes";

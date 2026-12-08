@@ -1,11 +1,11 @@
 import { useContext, useEffect, useState } from "react";
-import { EMPTY_ARRAY } from "#/constants/common/global-constants";
-import { DEFAULT_LOCALE } from "#/constants/date/date-constants";
-import { getWeekWithDayAndMonth } from "#/utils/planner/planner-utils";
-import type { DispatchingRelation } from "#/types/internal/planner/planner-types";
-import { getCurrentWeekDays } from "#/utils/global/date-utils";
+import { EMPTY_ARRAY } from "#/shared/constants/global-constants";
+import { DEFAULT_LOCALE } from "#/shared/constants/date-constants";
+import { getWeekWithDayAndMonth } from "#/features/planner/utils/planner-utils";
+import type { DispatchingRelation } from "#/features/planner/types/planner-types";
+import { getCurrentWeekDays } from "#/shared/utils/date-utils";
 import { getSchedulableDataByCompanyUuidAndStartAndEndDate } from "#/features/planner/api/planner.api";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { fromGetDriverLoadsResponsesToDispatcherLoadDataList } from "#/features/planner/utils/loads.transformer";
 import { getSettings } from "#/features/companies/api/companies.api";
 import {

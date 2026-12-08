@@ -1,6 +1,6 @@
 import { useContext } from "react";
-import { CompanyRegistrationContext } from "#/context/CompanyRegistrationContext";
-import { DateSelectorField } from "#/ui/Selectors/DateSelectorField";
+import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
+import { DateSelectorField } from "#/shared/ui/Selectors/DateSelectorField";
 
 export const CompanyStartAndServiceDateSelector = () => {
   const context = useContext(CompanyRegistrationContext)!;

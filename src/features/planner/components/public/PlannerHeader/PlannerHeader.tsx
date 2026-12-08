@@ -1,7 +1,7 @@
 import React from "react";
 import { TABLE_BORDER_BASE_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
-import { PLANNER_GRID_LAYOUT } from "#/constants/planner/planner-constants";
-import { BLANK_STRING } from "#/constants/common/global-constants";
+import { PLANNER_GRID_LAYOUT } from "#/features/planner/constants/planner-constants";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
 import { Z_INDEX_3 } from "#/shared/constants/tailwind/tailwindLayout.constants";
 import { isoDaysToPlannerHeaderDays } from "#/features/planner/components/public/PlannerHeader/PlannerHeader.utils";
 

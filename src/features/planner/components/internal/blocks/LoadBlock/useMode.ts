@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
-import { useOnClickOutside } from "#/hooks/useClickOutside";
+import { useOnClickOutside } from "#/shared/hooks/useClickOutside";
 
 export const useMode = () => {
   const modeRef = useRef<HTMLDivElement | null>(null);

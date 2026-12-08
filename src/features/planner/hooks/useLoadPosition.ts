@@ -1,5 +1,5 @@
-import type { LoadData } from "#/types/internal/planner/planner-types";
-import { getZonedStartingPointAndWidthOfBlock } from "#/utils/planner/planner-utils";
+import type { LoadData } from "#/features/planner/types/planner-types";
+import { getZonedStartingPointAndWidthOfBlock } from "#/features/planner/utils/planner-utils";
 import {
   getFirstPickUpLocation,
   getLastDeliveryLocation,

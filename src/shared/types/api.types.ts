@@ -1,7 +1,7 @@
 import type {
   Error,
   GroupsErrorResponse,
-} from "#/types/api/common/api-errors-types";
+} from "#/shared/types/api-errors-types";
 
 export interface ApiError {
   message: string;

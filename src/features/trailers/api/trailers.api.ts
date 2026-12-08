@@ -1,12 +1,12 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
-import { filterByCompany } from "#/utils/api/api-query-utils";
+import { filterByCompany } from "#/shared/utils/api-query-utils";
 import { TRAILERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
-import type { TrailerData } from "#/types/api/trailer/trailer-api-response-types";
+import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
 
 import type { ApiError, Page, Result } from "#/shared/types/api.types";
 import { getApiError } from "#/shared/api/utils/api.utils";
-import type { TrailerRegistrationData } from "#/types/internal/trailer/trailer-registration-types";
-import { getCreateTrailerRequest } from "#/utils/trailer/trailer-utils";
+import type { TrailerRegistrationData } from "#/features/trailers/types/trailer-registration-types";
+import { getCreateTrailerRequest } from "#/features/trailers/utils/trailer-utils";
 import api from "#/shared/api/client/apiClient";
 
 export const saveTrailer = async (

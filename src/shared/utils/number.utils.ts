@@ -1,4 +1,4 @@
-import { ZERO } from "#/constants/common/global-constants";
+import { ZERO } from "#/shared/constants/global-constants";
 
 export const divideNumbersAsStrings = (a?: string, b?: string): string => {
   if (!a || !b) {

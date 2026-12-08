@@ -1,15 +1,15 @@
 import React, { useContext } from "react";
-import { ContextMenu } from "#/ui/ContextMenu/public/ContextMenu";
+import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
 import type {
   LoadLocationData,
   LocationLabel,
-} from "#/types/internal/planner/planner-types";
-import type { ContextMenuActionItem } from "#/types/internal/common/context-menu-types";
-import { useContextMenu } from "#/hooks/useContextMenu";
+} from "#/features/planner/types/planner-types";
+import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import { useContextMenu } from "#/shared/hooks/useContextMenu";
 import { createPortal } from "react-dom";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 import { LoadContext } from "#/features/planner/context/LoadContext";
-import { BLANK_STRING } from "#/constants/common/global-constants";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
 
 const iconsResources: Record<LocationLabel, string> = {
   "Pick Up": "box",

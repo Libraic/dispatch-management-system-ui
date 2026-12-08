@@ -1,20 +1,20 @@
-import type { Renderable } from "#/types/internal/classes/Renderable";
-import { Entity } from "#/types/api/common/api-query-types";
-import { City } from "#/types/internal/classes/City";
-import { LiveSearchInputField } from "#/ui/LiveSearchInputField/public/LiveSearchInputField/LiveSearchInputField";
+import type { Renderable } from "#/shared/types/Renderable";
+import { Entity } from "#/shared/types/api-query-types";
+import { City } from "#/shared/types/City";
+import { LiveSearchInputField } from "#/shared/ui/LiveSearchInputField/public/LiveSearchInputField/LiveSearchInputField";
 import React, { useContext } from "react";
 import type {
   LoadLocationData,
   Time,
-} from "#/types/internal/planner/planner-types";
-import { DateSelectorField } from "#/ui/Selectors/DateSelectorField";
+} from "#/features/planner/types/planner-types";
+import { DateSelectorField } from "#/shared/ui/Selectors/DateSelectorField";
 import { LoadLocationContextMenu } from "#/features/planner/components/internal/LoadLocationContextMenu";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { TimePicker } from "#/ui/TimePicker/public/TimePicker";
+import { TimePicker } from "#/shared/ui/TimePicker/public/TimePicker";
 import { LoadContext } from "#/features/planner/context/LoadContext";
-import { BLANK_STRING } from "#/constants/common/global-constants";
-import { TextualInputField } from "#/ui/InputField/components/public/TextualInputField";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 
 type LoadLocationProps = {
   loadLocation: LoadLocationData;

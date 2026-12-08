@@ -1,7 +1,7 @@
 import api from "#/shared/api/client/apiClient";
 import { getApiError } from "#/shared/api/utils/api.utils";
 import type { ApiError, Page, Result } from "#/shared/types/api.types";
-import type { SearchFilter } from "#/types/api/common/api-query-types";
+import type { SearchFilter } from "#/shared/types/api-query-types";
 import {
   PAGE,
   SEARCH_PATH,

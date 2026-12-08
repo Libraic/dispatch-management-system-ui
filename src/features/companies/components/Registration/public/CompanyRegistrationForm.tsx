@@ -1,5 +1,5 @@
-import { CompanyRegistrationInputForms } from "#/components/Company/Registration/internal/CompanyRegistrationInputForms";
-import { CompanyStartAndServiceDateSelector } from "#/components/Company/Registration/internal/CompanyStartAndServiceDateSelector";
+import { CompanyRegistrationInputForms } from "#/features/companies/components/Registration/internal/CompanyRegistrationInputForms";
+import { CompanyStartAndServiceDateSelector } from "#/features/companies/components/Registration/internal/CompanyStartAndServiceDateSelector";
 
 export const CompanyRegistrationForm = () => {
   return (

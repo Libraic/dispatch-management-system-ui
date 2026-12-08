@@ -1,6 +1,6 @@
 import { type DragEndEvent } from "@dnd-kit/core";
 import React from "react";
-import type { LoadData } from "#/types/internal/planner/planner-types";
+import type { LoadData } from "#/features/planner/types/planner-types";
 import { arrayMove } from "@dnd-kit/sortable";
 
 export const handleDragEnd = (

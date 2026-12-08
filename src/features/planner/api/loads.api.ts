@@ -1,9 +1,9 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
-import { filterLoadsByCompany } from "#/utils/api/api-query-utils";
+import { filterLoadsByCompany } from "#/shared/utils/api-query-utils";
 import type {
   LoadData,
   LoadStatus,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import type {
   GetLoadResponse,
   GetLoadStartingPointResponse,

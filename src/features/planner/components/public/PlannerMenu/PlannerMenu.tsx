@@ -1,5 +1,5 @@
 import React from "react";
-import { CalendarIconWrapper } from "#/ui/Calendar/public/CalendarIconWrapper";
+import { CalendarIconWrapper } from "#/shared/ui/Calendar/public/CalendarIconWrapper";
 import { useTime } from "#/features/planner/components/public/PlannerMenu/useTime";
 
 type PlannerMenuProps = {

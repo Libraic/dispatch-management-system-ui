@@ -1,7 +1,7 @@
 import type {
   LoadData,
   LoadLocationData,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import { divideNumbersAsStrings } from "#/shared/utils/number.utils";
 import { formatPhoneNumber } from "#/shared/utils/inputField.utils";
 

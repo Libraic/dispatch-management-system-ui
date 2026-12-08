@@ -8,13 +8,13 @@ import type {
   DriverWorkforce,
   LoadData,
   LoadLocationData,
-} from "#/types/internal/planner/planner-types";
-import { ZERO } from "#/constants/common/global-constants";
-import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/utils/planner/vehicle-maintenance-utils";
-import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/utils/planner/days-off-utils";
+} from "#/features/planner/types/planner-types";
+import { ZERO } from "#/shared/constants/global-constants";
+import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/features/planner/utils/vehicle-maintenance-utils";
+import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/features/planner/utils/days-off-utils";
 import { v4 as uuidv4 } from "uuid";
 import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
-import { timeToHHmm } from "#/types/internal/time/time-types";
+import { timeToHHmm } from "#/shared/types/time-types";
 import {
   fromGetLoadResponseToLoadData,
   shouldConsiderRevenueAndMiles,

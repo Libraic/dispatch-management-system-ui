@@ -5,7 +5,7 @@ import React, { type RefObject } from "react";
 import type {
   LoadData,
   LoadLocationData,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import { getLoadBlockTooltipData } from "#/features/planner/components/internal/blocks/LoadBlockTooltip/LoadBlockTooltip.utils";
 
 type LoadBlockTooltipRendererProps = {

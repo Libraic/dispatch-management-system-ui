@@ -1,4 +1,4 @@
-import type { LoadStatus } from "#/types/internal/planner/planner-types";
+import type { LoadStatus } from "#/features/planner/types/planner-types";
 import { LOAD_STATUS_COLORS } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.constants";
 
 const getAdditionalStyle = (value?: string) => {

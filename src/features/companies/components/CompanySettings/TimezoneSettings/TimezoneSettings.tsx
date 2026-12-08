@@ -1,4 +1,4 @@
-import { SelectorField } from "#/ui/Selectors/SelectorField";
+import { SelectorField } from "#/shared/ui/Selectors/SelectorField";
 import React from "react";
 import { US_TIMEZONE_LABELS } from "#/features/companies/components/CompanySettings/TimezoneSettings/TimezoneSettings.constants";
 

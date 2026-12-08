@@ -2,9 +2,9 @@ import type {
   LoadData,
   LoadDataError,
   LoadLocationError,
-} from "#/types/internal/planner/planner-types";
-import { BLANK_STRING } from "#/constants/common/global-constants";
-import { validatePhoneNumber } from "#/utils/registration/registration-utils";
+} from "#/features/planner/types/planner-types";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { validatePhoneNumber } from "#/shared/utils/registration-utils";
 import {
   BROKER_REQUIRED_ERROR,
   LOAD_NUMBER_REQUIRED_ERROR,

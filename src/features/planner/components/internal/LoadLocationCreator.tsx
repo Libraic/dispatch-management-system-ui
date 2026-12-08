@@ -1,6 +1,6 @@
-import { IconButton } from "#/ui/Buttons/IconButton";
+import { IconButton } from "#/shared/ui/Buttons/IconButton";
 import { useContext } from "react";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 import { LoadContext } from "#/features/planner/context/LoadContext";
 import { getBlankLocation } from "#/features/planner/utils/location.utils";
 

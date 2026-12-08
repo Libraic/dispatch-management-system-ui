@@ -1,23 +1,23 @@
-import { getStartingPointAndWidthOfBlock } from "#/utils/planner/planner-utils";
-import { useActivator } from "#/hooks/useActivator";
-import { useToast } from "#/ui/Toast/useToast";
+import { getStartingPointAndWidthOfBlock } from "#/features/planner/utils/planner-utils";
+import { useActivator } from "#/shared/hooks/useActivator";
+import { useToast } from "#/shared/ui/Toast/useToast";
 import React, { useContext } from "react";
-import { DispatchingContext } from "#/context/DispatchingContext";
-import { useContextMenu } from "#/hooks/useContextMenu";
-import type { ContextMenuActionItem } from "#/types/internal/common/context-menu-types";
-import { getDeleteOption } from "#/utils/context-menu/context-menu-utils";
+import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
+import { useContextMenu } from "#/shared/hooks/useContextMenu";
+import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import { getDeleteOption } from "#/shared/utils/context-menu-utils";
 import { SchedulableModal } from "#/features/planner/components/internal/forms/SchedulableModal";
-import { ContextMenu } from "#/ui/ContextMenu/public/ContextMenu";
+import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
 import type {
   DaysOffPeriodData,
   DriverWorkforce,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import {
   deleteDaysOffPeriodByUuid,
   getDaysOffPeriodData,
-} from "#/service/daysOffService";
-import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/utils/planner/days-off-utils";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+} from "#/features/planner/api/daysOffService";
+import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/features/planner/utils/days-off-utils";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 
 export const DaysOffPeriodBlock: React.FC<{
   workforce: DriverWorkforce;

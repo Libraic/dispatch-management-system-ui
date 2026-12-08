@@ -1,5 +1,5 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
-import { filterByCompany } from "#/utils/api/api-query-utils";
+import { filterByCompany } from "#/shared/utils/api-query-utils";
 import type {
   ApiError,
   NoContentResponse,

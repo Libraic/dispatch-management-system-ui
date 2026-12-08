@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { LOGIN } from "#/shared/routes/routes";
-import { Gradient } from "#/ui/Gradient/Gradient";
+import { Gradient } from "#/shared/ui/Gradient/Gradient";
 import { BORDER_SOLID_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 
 export const LandingPage = () => {

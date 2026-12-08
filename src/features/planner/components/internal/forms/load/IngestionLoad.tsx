@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
-import { ErrorContainer } from "#/ui/ErrorContainer/ErrorContainer";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 
 export const IngestionLoad: React.FC<{
   file: File | null;

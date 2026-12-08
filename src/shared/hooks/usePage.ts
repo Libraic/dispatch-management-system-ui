@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useState } from "react";
 import type { ApiError, Page, Result } from "#/shared/types/api.types";
 import { getEmptyPage } from "#/shared/utils/api.utils";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 
 export const usePage = <T>(
   fetchFn: (pageNumber?: number) => Promise<Result<Page<T>, ApiError>>,

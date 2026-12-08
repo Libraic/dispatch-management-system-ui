@@ -1,7 +1,7 @@
-import type { DispatcherRegistrationData } from "#/types/internal/dispatcher/dispatcher-registration-types";
+import type { DispatcherRegistrationData } from "#/features/dispatchers/types/dispatcher-registration-types";
 import type { ApiError, Result } from "#/shared/types/api.types";
 import type { UpsertLoadResponse } from "#/features/planner/types/load.api.types";
-import type { CreateDispatcherRequest } from "#/types/api/dispatcher/dispatcher-api-request-types";
+import type { CreateDispatcherRequest } from "#/features/dispatchers/types/dispatcher-api-request-types";
 import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
 import { DISPATCHERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import { getApiError } from "#/shared/api/utils/api.utils";

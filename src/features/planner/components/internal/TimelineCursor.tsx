@@ -2,8 +2,8 @@ import { type FC, useCallback, useEffect, useRef } from "react";
 import {
   DAY_CELL_WIDTH,
   METADATA_WIDTH,
-} from "#/constants/planner/planner-constants";
-import { BLANK_SPACE } from "#/constants/common/global-constants";
+} from "#/features/planner/constants/planner-constants";
+import { BLANK_SPACE } from "#/shared/constants/global-constants";
 import { Z_INDEX_2 } from "#/shared/constants/tailwind/tailwindLayout.constants";
 import { getDayProgress, getZonedIsoDate } from "#/shared/utils/timezone.utils";
 

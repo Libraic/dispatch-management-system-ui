@@ -2,18 +2,18 @@ import { useState } from "react";
 import {
   type TrailerRegistrationData,
   type TrailerRegistrationError,
-} from "#/types/internal/trailer/trailer-registration-types";
-import { getBlankTrailerRegistrationErrors } from "#/utils/trailer/trailer-utils";
-import { TrailerRegistrationFormInputData } from "#/components/Trailer/Registration/TrailerRegistrationFormInputData";
-import { TRAILER_CREATION_HEADER } from "#/constants/common/header-constants";
-import { PageHeader } from "#/ui/PageHeader/PageHeader";
-import { SubmitButton } from "#/ui/Buttons/SubmitButton";
-import { handleErrors } from "#/utils/api/api-common-error-utils";
-import { validateTrailerRegistrationData } from "#/validator/trailer/trailer-validators";
+} from "#/features/trailers/types/trailer-registration-types";
+import { getBlankTrailerRegistrationErrors } from "#/features/trailers/utils/trailer-utils";
+import { TrailerRegistrationFormInputData } from "#/features/trailers/components/Registration/TrailerRegistrationFormInputData";
+import { TRAILER_CREATION_HEADER } from "#/shared/constants/header-constants";
+import { PageHeader } from "#/shared/ui/PageHeader/PageHeader";
+import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
+import { handleErrors } from "#/shared/utils/api-common-error-utils";
+import { validateTrailerRegistrationData } from "#/features/trailers/validators/trailer-validators";
 import { saveTrailer } from "#/features/trailers/api/trailers.api";
-import { CancelButton } from "#/ui/Buttons/CancelButton";
-import { ToastRenderer } from "#/ui/Toast/ToastRenderer";
-import { useToast } from "#/ui/Toast/useToast";
+import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
+import { ToastRenderer } from "#/shared/ui/Toast/ToastRenderer";
+import { useToast } from "#/shared/ui/Toast/useToast";
 import { useNavigate, useParams } from "react-router-dom";
 import { TRAILERS } from "#/shared/routes/routes";
 

@@ -1,11 +1,11 @@
 import type {
   DispatcherRegistrationData,
   DispatcherRegistrationErrorData,
-} from "#/types/internal/dispatcher/dispatcher-registration-types";
+} from "#/features/dispatchers/types/dispatcher-registration-types";
 import {
   validateMandatoryField,
   validatePhoneNumber,
-} from "#/utils/registration/registration-utils";
+} from "#/shared/utils/registration-utils";
 import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
 
 export const validateDispatcherRegistrationData = (

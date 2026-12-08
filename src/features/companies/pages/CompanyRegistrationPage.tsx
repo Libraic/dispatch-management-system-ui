@@ -1,23 +1,23 @@
-import { getBlankCompanyRegistrationData } from "#/utils/company/company-registration-utils";
+import { getBlankCompanyRegistrationData } from "#/features/companies/utils/company-registration-utils";
 import * as React from "react";
 import { useContext, useState } from "react";
 import type {
   CompanyRegistrationData,
   CompanyRegistrationError,
-} from "#/types/internal/company/company-registration-data";
-import { PageHeader } from "#/ui/PageHeader/PageHeader";
+} from "#/features/companies/types/company-registration-data";
+import { PageHeader } from "#/shared/ui/PageHeader/PageHeader";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { DASHBOARD, LANDING } from "#/shared/routes/routes";
-import { getCompanyRegistrationErrors } from "#/utils/company/company-registration-errors";
-import { useToast } from "#/ui/Toast/useToast";
-import { COMPANY_REGISTRATION_HEADER } from "#/constants/common/header-constants";
-import { CompanyRegistrationContext } from "#/context/CompanyRegistrationContext";
-import { ToastRenderer } from "#/ui/Toast/ToastRenderer";
-import { RegistrationButtons } from "#/components/Company/Registration/public/RegistrationButtons";
-import { CompanyRegistrationForm } from "#/components/Company/Registration/public/CompanyRegistrationForm";
+import { getCompanyRegistrationErrors } from "#/features/companies/utils/company-registration-errors";
+import { useToast } from "#/shared/ui/Toast/useToast";
+import { COMPANY_REGISTRATION_HEADER } from "#/shared/constants/header-constants";
+import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
+import { ToastRenderer } from "#/shared/ui/Toast/ToastRenderer";
+import { RegistrationButtons } from "#/features/companies/components/Registration/public/RegistrationButtons";
+import { CompanyRegistrationForm } from "#/features/companies/components/Registration/public/CompanyRegistrationForm";
 import type { RegistrationContextData } from "#/features/drivers/context/context.types";
 import { saveCompany } from "#/features/companies/api/companies.api";
-import { ToastContext } from "#/ui/Toast/context/ToastContext";
+import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import type { ApiError } from "#/shared/types/api.types";
 import { handleApiError } from "#/shared/api/utils/api.utils";
 import { jwtDecode } from "jwt-decode";

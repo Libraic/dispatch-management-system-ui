@@ -1,23 +1,23 @@
 import {
   type DriverWorkforce,
   type VehicleMaintenanceData,
-} from "#/types/internal/planner/planner-types";
+} from "#/features/planner/types/planner-types";
 import React, { useContext } from "react";
 import { SchedulableModal } from "#/features/planner/components/internal/forms/SchedulableModal";
-import { useActivator } from "#/hooks/useActivator";
-import { useToast } from "#/ui/Toast/useToast";
-import { useContextMenu } from "#/hooks/useContextMenu";
-import type { ContextMenuActionItem } from "#/types/internal/common/context-menu-types";
-import { ContextMenu } from "#/ui/ContextMenu/public/ContextMenu";
-import { getStartingPointAndWidthOfBlock } from "#/utils/planner/planner-utils";
+import { useActivator } from "#/shared/hooks/useActivator";
+import { useToast } from "#/shared/ui/Toast/useToast";
+import { useContextMenu } from "#/shared/hooks/useContextMenu";
+import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
+import { getStartingPointAndWidthOfBlock } from "#/features/planner/utils/planner-utils";
 import {
   deleteVehicleMaintenanceRecordByUuid,
   getVehicleMaintenanceData,
-} from "#/service/vehicleMaintenanceService";
-import { getDeleteOption } from "#/utils/context-menu/context-menu-utils";
-import { DispatchingContext } from "#/context/DispatchingContext";
-import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/utils/planner/vehicle-maintenance-utils";
-import { GoogleIcon } from "#/ui/GoogleIcon/GoogleIcon";
+} from "#/features/planner/api/vehicleMaintenanceService";
+import { getDeleteOption } from "#/shared/utils/context-menu-utils";
+import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
+import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/features/planner/utils/vehicle-maintenance-utils";
+import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 
 export const VehicleMaintenanceBlock: React.FC<{
   workforce: DriverWorkforce;
