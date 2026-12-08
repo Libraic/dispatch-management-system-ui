@@ -42,7 +42,7 @@ export const VehicleMaintenanceBlock: React.FC<{
     const data = await deleteVehicleMaintenanceRecordByUuid(
       vehicleMaintenanceData.id,
     );
-    if (data.error) {
+    if (!data.ok) {
       toast.withErrorMessage(data.error.message);
       return;
     }
@@ -52,12 +52,12 @@ export const VehicleMaintenanceBlock: React.FC<{
       days[0],
       days[days.length - 1],
     );
-    if (getVehicleMaintenanceDataResponse.error) {
+    if (!getVehicleMaintenanceDataResponse.ok) {
       toast.withErrorMessage(getVehicleMaintenanceDataResponse.error.message);
       return;
     }
 
-    const vehicleMaintenanceDataList = getVehicleMaintenanceDataResponse.data!!;
+    const vehicleMaintenanceDataList = getVehicleMaintenanceDataResponse.data;
     const finalVehicleMaintenanceDataList = vehicleMaintenanceDataList.map(
       (vehicleMaintenanceData) =>
         fromGetVehicleMaintenanceRecordToVehicleMaintenanceData(

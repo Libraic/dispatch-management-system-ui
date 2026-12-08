@@ -2,7 +2,7 @@ import { jwtDecode } from "jwt-decode";
 import type { JwtPayload } from "#/features/authentication/api/api.types";
 
 const PLATFORM_ADMIN_ROLE = "ROLE_PLATFORM_ADMIN";
-const TOKEN_STORAGE_KEY = "token";
+export const TOKEN_STORAGE_KEY = "token";
 
 export const hasPlatformAdminRole = () => {
   const token = localStorage.getItem(TOKEN_STORAGE_KEY);

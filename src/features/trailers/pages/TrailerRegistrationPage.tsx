@@ -8,7 +8,7 @@ import { TrailerRegistrationFormInputData } from "#/features/trailers/components
 import { TRAILER_CREATION_HEADER } from "#/shared/constants/header-constants";
 import { PageHeader } from "#/shared/ui/PageHeader/PageHeader";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
-import { handleErrors } from "#/shared/utils/api-common-error-utils";
+import { handleApiError } from "#/shared/api/utils/api.utils";
 import { validateTrailerRegistrationData } from "#/features/trailers/validators/trailer-validators";
 import { saveTrailer } from "#/features/trailers/api/trailers.api";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
@@ -46,21 +46,23 @@ export const TrailerRegistrationPage = () => {
             }
 
             const response = await saveTrailer(trailerData, companyUuid!!);
-            const errors = handleErrors(
-              response,
-              getBlankTrailerRegistrationErrors,
-              () => false,
-            );
-            if (errors === null) {
+            if (response.ok) {
               setTrailerErrorData(getBlankTrailerRegistrationErrors());
               setTrailerData({});
               navigate(baseRoute);
-            } else if ("message" in errors) {
-              setTrailerData({});
-              toastData.withErrorMessage(errors.message);
-            } else if (!Array.isArray(errors)) {
-              setTrailerErrorData(errors as TrailerRegistrationError);
+              return;
             }
+
+            setTrailerErrorData(getBlankTrailerRegistrationErrors());
+            handleApiError<TrailerRegistrationError>({
+              error: response.error,
+              setFieldErrors: (fieldErrors) =>
+                setTrailerErrorData({
+                  ...getBlankTrailerRegistrationErrors(),
+                  ...fieldErrors,
+                }),
+              showToast: toastData.withErrorMessage,
+            });
           }}
         />
         <CancelButton actionText="Quit" action={() => navigate(baseRoute)} />

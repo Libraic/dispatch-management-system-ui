@@ -9,6 +9,7 @@ export const createCreateDriverRequestFromDriverRegistrationData = (
   return {
     firstName: driverRegistrationData.firstName,
     lastName: driverRegistrationData.lastName,
+    phoneCountryCode: driverRegistrationData.phoneCountryCode,
     phoneNumber: driverRegistrationData.phoneNumber
       ? cleanPhoneNumber(driverRegistrationData.phoneNumber)
       : undefined,

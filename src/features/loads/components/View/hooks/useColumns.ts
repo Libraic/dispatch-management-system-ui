@@ -18,7 +18,7 @@ export const useColumns = () => {
       setColumns(response.data);
     };
 
-    getColumns().then(() => {});
+    void getColumns();
   }, []);
 
   return columns;

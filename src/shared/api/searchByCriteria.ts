@@ -1,6 +1,5 @@
 import api from "#/shared/api/client/apiClient";
-import { getApiError } from "#/shared/api/utils/api.utils";
-import type { ApiError, Page, Result } from "#/shared/types/api.types";
+import type { ApiResponse, Page } from "#/shared/types/api.types";
 import type { SearchFilter } from "#/shared/types/api-query-types";
 import {
   PAGE,
@@ -21,15 +20,10 @@ export const searchByCriteria = async <T>(
   baseUrl: string,
   filters: SearchFilter[],
   { page, size = DEFAULT_PAGE_SIZE }: SearchPagination = {},
-): Promise<Result<Page<T>, ApiError>> => {
-  try {
-    const response = await api.post(
-      `${baseUrl}${SEARCH_PATH}`,
-      { filters },
-      { params: { [SIZE]: size, ...(page !== undefined && { [PAGE]: page }) } },
-    );
-    return { ok: true, data: response.data };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+): ApiResponse<Page<T>> => {
+  return api.post<Page<T>>(
+    `${baseUrl}${SEARCH_PATH}`,
+    { filters },
+    { params: { [SIZE]: size, ...(page !== undefined && { [PAGE]: page }) } },
+  );
 };

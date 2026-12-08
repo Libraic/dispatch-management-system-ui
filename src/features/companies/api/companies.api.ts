@@ -1,9 +1,8 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import type {
-  ApiError,
+  ApiResponse,
   NoContentResponse,
   Page,
-  Result,
 } from "#/shared/types/api.types";
 import type { CompanySettings } from "#/features/companies/components/CompanySettings/Settings/Settings.types";
 import type {
@@ -13,104 +12,65 @@ import type {
 import {
   COMPANIES_BASE_URL,
   COMPANIES_SETTINGS_URL,
+  COMPANY_REGISTRATION_URL,
   COMPANY_TOKEN_REGISTRATION_VALIDATION,
 } from "#/shared/api/constants/apiPaths.constants";
-import { getApiError } from "#/shared/api/utils/api.utils";
 import type { CompanyData } from "#/features/companies/types/company-api-response-types";
 import { createCreateCompanyRequestFromCompanyRegistrationData } from "#/features/companies/utils/company-registration-utils";
 import type { CompanyRegistrationData } from "#/features/companies/types/company-registration-data";
 import api from "#/shared/api/client/apiClient";
 import type { AuthenticationResponse } from "#/features/authentication/api/api.types";
 
-export const getCompanies = (
-  page?: number,
-): Promise<Result<Page<CompanyData>, ApiError>> =>
+export const getCompanies = (page?: number): ApiResponse<Page<CompanyData>> =>
   searchByCriteria<CompanyData>(COMPANIES_BASE_URL, [], { page });
 
 export const getCompanyByUuid = async (
   companyUuid: string,
-): Promise<Result<CompanyData, ApiError>> => {
-  try {
-    const url = `${COMPANIES_BASE_URL}/${companyUuid}`;
-    const response = await api.get(url);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+): ApiResponse<CompanyData> => {
+  const url = `${COMPANIES_BASE_URL}/${companyUuid}`;
+  return api.get<CompanyData>(url);
 };
 
 export const saveCompany = async (
   companyRegistrationData: CompanyRegistrationData,
   invitationToken?: string,
-): Promise<Result<AuthenticationResponse, ApiError>> => {
+): ApiResponse<AuthenticationResponse> => {
   const createCompanyRequest =
     createCreateCompanyRequestFromCompanyRegistrationData(
       companyRegistrationData,
       invitationToken,
     );
-  try {
-    const response = await api.post(COMPANIES_BASE_URL, createCompanyRequest);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+  return api.post<AuthenticationResponse>(
+    COMPANY_REGISTRATION_URL,
+    createCompanyRequest,
+  );
 };
 
 export const changeSettings = async (
   companyId: string,
   settings: CompanySettings,
-): Promise<Result<NoContentResponse, ApiError>> => {
+): ApiResponse<NoContentResponse> => {
   const request: UpdateCompanySettingsRequest = {
     timezone: settings.timezone.value,
   };
 
   const url = getCompanySettingsUrl(companyId);
-  try {
-    const response = await api.put(url, request);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: unknown) {
-    return getApiError(error);
-  }
+  return api.put<NoContentResponse>(url, request);
 };
 
 export const getSettings = async (
   companyId: string,
-): Promise<Result<GetCompanySettingsResponse, ApiError>> => {
+): ApiResponse<GetCompanySettingsResponse> => {
   const url = getCompanySettingsUrl(companyId);
-  try {
-    const response = await api.get(url);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: unknown) {
-    return getApiError(error);
-  }
+  return api.get<GetCompanySettingsResponse>(url);
 };
 
 export const validateToken = async (
   token?: string | null,
-): Promise<Result<NoContentResponse, ApiError>> => {
-  try {
-    const response = await api.get(COMPANY_TOKEN_REGISTRATION_VALIDATION, {
-      params: { token },
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: unknown) {
-    return getApiError(error);
-  }
+): ApiResponse<NoContentResponse> => {
+  return api.get<NoContentResponse>(COMPANY_TOKEN_REGISTRATION_VALIDATION, {
+    params: { token },
+  });
 };
 
 const getCompanySettingsUrl = (uuid: string) =>

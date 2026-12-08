@@ -8,6 +8,7 @@ import {
   Truck,
 } from "lucide-react";
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
+import { PHONE_COUNTRIES } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 
 // Placeholder photo until drivers can upload their own.
 const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=12";
@@ -31,8 +32,11 @@ export const DriverProfileRenderer: FC<DriverProfileRendererProps> = ({
   const fullName = [driver.firstName, driver.lastName]
     .filter(Boolean)
     .join(" ");
+  const dialCode = PHONE_COUNTRIES.find(
+    (country) => country.isoCode === driver.phoneCountryCode,
+  )?.dialCode;
   const phoneNumber = driver.phoneNumber
-    ? [driver.phoneCountryCode, driver.phoneNumber].filter(Boolean).join(" ")
+    ? [dialCode, driver.phoneNumber].filter(Boolean).join(" ")
     : undefined;
 
   const details: ProfileDetail[] = [

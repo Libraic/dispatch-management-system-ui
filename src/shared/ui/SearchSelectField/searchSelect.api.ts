@@ -1,4 +1,4 @@
-import type { ApiError, Page, Result } from "#/shared/types/api.types";
+import type { ApiResponse, Page } from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import type {
   SearchOptionsQuery,
@@ -8,7 +8,7 @@ import type {
 export const fetchSearchOptions = <T>(
   source: SearchSource<T>,
   { value, size, searchFilters = [] }: SearchOptionsQuery,
-): Promise<Result<Page<T>, ApiError>> =>
+): ApiResponse<Page<T>> =>
   searchByCriteria<T>(
     source.endpoint,
     [

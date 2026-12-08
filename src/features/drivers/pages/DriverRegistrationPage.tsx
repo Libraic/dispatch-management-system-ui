@@ -31,7 +31,7 @@ export const DriverRegistrationPage = () => {
   const { companyUuid } = useParams();
   const [driverRegistrationData, setDriverRegistrationData] =
     useState<DriverRegistrationData>({
-      phoneCountryCode: DEFAULT_PHONE_COUNTRY.dialCode,
+      phoneCountryCode: DEFAULT_PHONE_COUNTRY.isoCode,
     });
   const [driverRegistrationErrors, setDriverRegistrationErrors] =
     useState<DriverRegistrationError>({});
@@ -65,7 +65,7 @@ export const DriverRegistrationPage = () => {
   const companySearchFilters = [filterByCompany(companyUuid!)];
   const phoneCountry =
     PHONE_COUNTRIES.find(
-      (country) => country.dialCode === driverRegistrationData.phoneCountryCode,
+      (country) => country.isoCode === driverRegistrationData.phoneCountryCode,
     ) ?? DEFAULT_PHONE_COUNTRY;
 
   return (
@@ -129,7 +129,10 @@ export const DriverRegistrationPage = () => {
               />
               <PhoneNumberInputField
                 label="Phone Number"
-                errorMessage={driverRegistrationErrors.phoneNumber}
+                errorMessage={
+                  driverRegistrationErrors.phoneNumber ??
+                  driverRegistrationErrors.phoneCountryCode
+                }
                 country={phoneCountry}
                 phoneNumber={driverRegistrationData.phoneNumber}
                 isMandatory={true}
@@ -137,7 +140,7 @@ export const DriverRegistrationPage = () => {
                   setObjectStringField(
                     setDriverRegistrationData,
                     "phoneCountryCode",
-                    country.dialCode,
+                    country.isoCode,
                   )
                 }
                 onPhoneNumberChange={(phoneNumber: string) =>

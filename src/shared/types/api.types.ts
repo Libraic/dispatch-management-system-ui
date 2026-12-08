@@ -1,11 +1,7 @@
-import type {
-  Error,
-  GroupsErrorResponse,
-} from "#/shared/types/api-errors-types";
-
 export interface ApiError {
   message: string;
   type: ErrorType;
+  httpStatus?: number;
   errors?: Record<string, string>;
 }
 
@@ -17,12 +13,9 @@ export interface HandleApiErrorOptions<TFieldErrors> {
   showToast: (message: string) => void;
 }
 
-export type ApiResponse<T, E extends Error | GroupsErrorResponse> = {
-  data?: T;
-  error?: E;
-};
+type Result<T, E> = { ok: true; data: T } | { ok: false; error: E };
 
-export type Result<T, E> = { ok: true; data: T } | { ok: false; error: E };
+export type ApiResponse<T> = Promise<Result<T, ApiError>>;
 
 export type NoContentResponse = {};
 

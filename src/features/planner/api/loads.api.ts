@@ -17,12 +17,10 @@ import {
   LOADS_STARTING_POINT_PATH,
 } from "#/shared/api/constants/apiPaths.constants";
 import type {
-  ApiError,
+  ApiResponse,
   NoContentResponse,
   Page,
-  Result,
 } from "#/shared/types/api.types";
-import { getApiError } from "#/shared/api/utils/api.utils";
 import { toUpsertLoadRequest } from "#/features/planner/utils/loads.transformer";
 
 import type { Load } from "#/features/loads/components/View/view.types";
@@ -33,116 +31,66 @@ export const upsertLoad = async (
   loadData: LoadData,
   relationId: string,
   loadStatus?: LoadStatus,
-): Promise<Result<UpsertLoadResponse, ApiError>> => {
+): ApiResponse<UpsertLoadResponse> => {
   const upsertRequest = toUpsertLoadRequest(loadData, relationId);
   if (loadStatus) {
     upsertRequest.loadStatus = loadStatus;
   }
 
-  try {
-    const response = await api.put(LOADS_BASE_URL, upsertRequest);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: unknown) {
-    return getApiError(error);
-  }
+  return api.put<UpsertLoadResponse>(LOADS_BASE_URL, upsertRequest);
 };
 
 export const deleteLoadByUuid = async (
   loadUuid: string,
-): Promise<Result<NoContentResponse, ApiError>> => {
-  try {
-    const response = await api.delete(LOADS_BASE_URL + `/${loadUuid}`);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+): ApiResponse<NoContentResponse> => {
+  return api.delete<NoContentResponse>(LOADS_BASE_URL + `/${loadUuid}`);
 };
 
 export const getLoadData = async (
   relationId: string,
   startDate: string,
   endDate: string,
-): Promise<Result<GetLoadResponse[], ApiError>> => {
+): ApiResponse<GetLoadResponse[]> => {
   const url = LOADS_RELATIONS_URL + `/${relationId}`;
   const params = {
     startDate,
     endDate,
   };
-  try {
-    const response = await api.get(url, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+  return api.get<GetLoadResponse[]>(url, {
+    params: params,
+  });
 };
 
 export const ingestDocument = async (
   file: File,
-): Promise<Result<GetLoadResponse, ApiError>> => {
+): ApiResponse<GetLoadResponse> => {
   const formData = new FormData();
   formData.append("file", file);
-  try {
-    const ingestResponse = await api.post(LOADS_DOCUMENTS, formData);
-    return {
-      ok: true,
-      data: ingestResponse.data,
-    };
-  } catch (error) {
-    return getApiError(error);
-  }
+  return api.post<GetLoadResponse>(LOADS_DOCUMENTS, formData);
 };
 
 export const getStartingPointLocation = async (
   relationUuid: string,
   date: string,
-): Promise<Result<GetLoadStartingPointResponse, ApiError>> => {
+): ApiResponse<GetLoadStartingPointResponse> => {
   const url =
     LOADS_RELATIONS_URL + `/${relationUuid}` + LOADS_STARTING_POINT_PATH;
   const params = {
     date,
   };
-  try {
-    const response = await api.get(url, {
-      params: params,
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+  return api.get<GetLoadStartingPointResponse>(url, {
+    params: params,
+  });
 };
 
 export const getLoads = (
   companyUuid: string,
   page?: number,
-): Promise<Result<Page<Load>, ApiError>> =>
+): ApiResponse<Page<Load>> =>
   searchByCriteria<Load>(LOADS_BASE_URL, [filterLoadsByCompany(companyUuid)], {
     page,
   });
 
-export const getLoadsColumns = async (): Promise<
-  Result<Column[], ApiError>
-> => {
-  try {
-    const response = await api.get(LOADS_COLUMNS);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+export const getLoadsColumns = async (): ApiResponse<Column[]> => {
+  return api.get<Column[]>(LOADS_COLUMNS);
 };

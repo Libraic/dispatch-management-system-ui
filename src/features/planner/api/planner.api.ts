@@ -1,8 +1,7 @@
-import type { ApiError, Result } from "#/shared/types/api.types";
+import type { ApiResponse } from "#/shared/types/api.types";
 import type { GetDispatchingDataResponse } from "#/features/planner/types/load.api.types";
 import { PLANNING_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import { COMPANY_ID_QUERY_PARAM } from "#/shared/api/constants/apiQuery.constants";
-import { getApiError } from "#/shared/api/utils/api.utils";
 import api from "#/shared/api/client/apiClient";
 
 const getStartAndEndDate = (week: string[]) => {
@@ -20,21 +19,13 @@ const getStartAndEndDate = (week: string[]) => {
 export const getSchedulableDataByCompanyUuidAndStartAndEndDate = async (
   companyUuid: string,
   week: string[],
-): Promise<Result<GetDispatchingDataResponse[], ApiError>> => {
+): ApiResponse<GetDispatchingDataResponse[]> => {
   const { startDate, endDate } = getStartAndEndDate(week);
-  try {
-    const response = await api.get(PLANNING_BASE_URL, {
-      params: {
-        [COMPANY_ID_QUERY_PARAM]: companyUuid,
-        startDate,
-        endDate,
-      },
-    });
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error) {
-    return getApiError(error);
-  }
+  return api.get<GetDispatchingDataResponse[]>(PLANNING_BASE_URL, {
+    params: {
+      [COMPANY_ID_QUERY_PARAM]: companyUuid,
+      startDate,
+      endDate,
+    },
+  });
 };

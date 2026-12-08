@@ -27,6 +27,7 @@ export interface DriverRegistrationData {
 export interface DriverRegistrationError {
   firstName?: string;
   lastName?: string;
+  phoneCountryCode?: string;
   phoneNumber?: string;
   email?: string;
   truckNumber?: string;

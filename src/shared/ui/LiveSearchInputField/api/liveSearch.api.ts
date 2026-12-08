@@ -5,8 +5,7 @@ import {
   SIZE,
 } from "#/shared/api/constants/apiQuery.constants";
 import { BLANK_STRING, COLON } from "#/shared/constants/global-constants";
-import type { ApiError, Page, Result } from "#/shared/types/api.types";
-import { getApiError } from "#/shared/api/utils/api.utils";
+import type { ApiResponse, Page } from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import api from "#/shared/api/client/apiClient";
 
@@ -22,7 +21,7 @@ export const getContent = async <T>(
   size: number,
   usesSearchEndpoint: boolean,
   customSearchFilters: SearchFilter[] = [],
-): Promise<Result<Page<T>, ApiError>> => {
+): ApiResponse<Page<T>> => {
   if (usesSearchEndpoint) {
     const filters: SearchFilter[] = [...customSearchFilters];
     if (value !== BLANK_STRING) {
@@ -31,14 +30,9 @@ export const getContent = async <T>(
     return searchByCriteria<T>(endpoint, filters, { page: 0, size });
   }
 
-  try {
-    const params: Record<string, string | number> = { [PAGE]: 0, [SIZE]: size };
-    if (value !== BLANK_STRING) {
-      params[searchField] = `${LIKE_CLAUSE}${COLON}${value}`;
-    }
-    const response = await api.get(endpoint, { params });
-    return { ok: true, data: response.data };
-  } catch (error: any) {
-    return getApiError(error);
+  const params: Record<string, string | number> = { [PAGE]: 0, [SIZE]: size };
+  if (value !== BLANK_STRING) {
+    params[searchField] = `${LIKE_CLAUSE}${COLON}${value}`;
   }
+  return api.get<Page<T>>(endpoint, { params });
 };

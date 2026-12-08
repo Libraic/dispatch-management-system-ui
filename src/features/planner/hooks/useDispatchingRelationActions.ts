@@ -58,11 +58,11 @@ export const useDispatchingRelationActions = (
     };
 
     const upsertResponse = await upsertVehicleMaintenanceRecord(request);
-    if (upsertResponse.error) {
+    if (!upsertResponse.ok) {
       return upsertResponse.error.message;
     }
 
-    const data = upsertResponse.data!!;
+    const data = upsertResponse.data;
     const newVehicleMaintenanceData: VehicleMaintenanceData = {
       id: data.vehicleMaintenanceRecordUuid,
       location: data.location,
@@ -95,11 +95,11 @@ export const useDispatchingRelationActions = (
     };
 
     const upsertResponse = await upsertDaysOffPeriod(request);
-    if (upsertResponse.error) {
+    if (!upsertResponse.ok) {
       return upsertResponse.error.message;
     }
 
-    const data = upsertResponse.data!!;
+    const data = upsertResponse.data;
     const newDaysOffPeriodData: DaysOffPeriodData = {
       id: data.daysOffPeriodId,
       startDate: data.startDate,

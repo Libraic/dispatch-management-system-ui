@@ -1,7 +1,5 @@
 export const INTERNAL_SERVER_ERROR =
   "An internal server error occurred. Please try again later";
-export const NETWORK_ERROR =
-  "A network error has occurred. Please try again later";
 
 // Truck
 export const TRUCK_NUMBER_IS_MANDATORY = "The planner number cannot be empty";

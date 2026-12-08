@@ -6,7 +6,7 @@ import { TruckRegistrationFormInputData } from "#/features/trucks/components/Reg
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { validateTruckRegistrationData } from "#/features/trucks/validators/truck-validators";
 import { saveTruck } from "#/features/trucks/api/trucks.api";
-import { handleErrors } from "#/shared/utils/api-common-error-utils";
+import { handleApiError } from "#/shared/api/utils/api.utils";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
 import { ToastRenderer } from "#/shared/ui/Toast/ToastRenderer";
 import { useToast } from "#/shared/ui/Toast/useToast";
@@ -45,21 +45,23 @@ export const TruckRegistrationPage = () => {
             }
 
             const response = await saveTruck(truckData, companyUuid!!);
-            const errors = handleErrors(
-              response,
-              getBlankTruckRegistrationErrors,
-              () => false,
-            );
-            if (errors === null) {
+            if (response.ok) {
               setTruckErrorData(getBlankTruckRegistrationErrors());
               setTruckData({});
               navigate(baseRoute);
-            } else if ("message" in errors) {
-              setTruckErrorData(getBlankTruckRegistrationErrors());
-              toastData.withErrorMessage(errors.message);
-            } else if (!Array.isArray(errors)) {
-              setTruckErrorData(errors as TruckRegistrationError);
+              return;
             }
+
+            setTruckErrorData(getBlankTruckRegistrationErrors());
+            handleApiError<TruckRegistrationError>({
+              error: response.error,
+              setFieldErrors: (fieldErrors) =>
+                setTruckErrorData({
+                  ...getBlankTruckRegistrationErrors(),
+                  ...fieldErrors,
+                }),
+              showToast: toastData.withErrorMessage,
+            });
           }}
         />
         <CancelButton actionText="Quit" action={() => navigate(baseRoute)} />

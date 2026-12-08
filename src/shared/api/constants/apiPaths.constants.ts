@@ -8,6 +8,7 @@ export const BASE_URL = HOST ? HOST + "/api" : "/api";
  * Company-related API paths.
  */
 export const COMPANIES_BASE_URL = BASE_URL + "/companies";
+export const COMPANY_REGISTRATION_URL = COMPANIES_BASE_URL + "/register";
 export const COMPANIES_SETTINGS_URL = "/settings";
 export const COMPANY_TOKEN_REGISTRATION_VALIDATION =
   BASE_URL + "/company-invitations/validate";

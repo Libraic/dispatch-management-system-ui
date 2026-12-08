@@ -1,13 +1,11 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import { filterByCompany } from "#/shared/utils/api-query-utils";
 import type {
-  ApiError,
+  ApiResponse,
   NoContentResponse,
   Page,
-  Result,
 } from "#/shared/types/api.types";
 import { DRIVERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
-import { getApiError } from "#/shared/api/utils/api.utils";
 import { createCreateDriverRequestFromDriverRegistrationData } from "#/features/drivers/mappers/driverRegistration.mapper";
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
 
@@ -17,28 +15,20 @@ import api from "#/shared/api/client/apiClient";
 export const saveDriver = async (
   driverRegistrationData: DriverRegistrationData,
   companyId: string,
-): Promise<Result<DriverData, ApiError>> => {
+): ApiResponse<DriverData> => {
   const createDriverRequest =
     createCreateDriverRequestFromDriverRegistrationData(
       driverRegistrationData,
       companyId,
     );
 
-  try {
-    const response = await api.post(DRIVERS_BASE_URL, createDriverRequest);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+  return api.post<DriverData>(DRIVERS_BASE_URL, createDriverRequest);
 };
 
 export const getDrivers = (
   companyUuid: string,
   page?: number,
-): Promise<Result<Page<DriverData>, ApiError>> =>
+): ApiResponse<Page<DriverData>> =>
   searchByCriteria<DriverData>(
     DRIVERS_BASE_URL,
     [filterByCompany(companyUuid)],
@@ -47,14 +37,6 @@ export const getDrivers = (
 
 export const deleteDriverById = async (
   driverId: string,
-): Promise<Result<NoContentResponse, ApiError>> => {
-  try {
-    const response = await api.delete(DRIVERS_BASE_URL + `/${driverId}`);
-    return {
-      ok: true,
-      data: response.data,
-    };
-  } catch (error: any) {
-    return getApiError(error);
-  }
+): ApiResponse<NoContentResponse> => {
+  return api.delete<NoContentResponse>(DRIVERS_BASE_URL + `/${driverId}`);
 };

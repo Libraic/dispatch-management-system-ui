@@ -40,7 +40,7 @@ export const DaysOffPeriodBlock: React.FC<{
     }
 
     const data = await deleteDaysOffPeriodByUuid(daysOffPeriodData.id);
-    if (data.error) {
+    if (!data.ok) {
       toast.withErrorMessage(data.error.message);
       return;
     }
@@ -50,12 +50,12 @@ export const DaysOffPeriodBlock: React.FC<{
       days[0],
       days[days.length - 1],
     );
-    if (getDaysOffPeriodResponses.error) {
+    if (!getDaysOffPeriodResponses.ok) {
       toast.withErrorMessage(getDaysOffPeriodResponses.error.message);
       return;
     }
 
-    const daysOffPeriodsDataList = getDaysOffPeriodResponses.data!!;
+    const daysOffPeriodsDataList = getDaysOffPeriodResponses.data;
     const finalDaysOffPeriodsDataList = daysOffPeriodsDataList.map(
       (getDaysOffPeriodResponse) =>
         fromGetDaysOffPeriodResponseToDaysOffPeriodData(
