@@ -7,7 +7,6 @@ import prettierPlugin from "eslint-plugin-prettier";
 import prettierConfig from "eslint-config-prettier";
 import importPlugin from "eslint-plugin-import";
 import noRelativeImportPaths from "eslint-plugin-no-relative-import-paths";
-import { noRelativeParentImports } from "./eslint-rules/no-relative-parent-imports.mjs";
 
 import { fileURLToPath } from "url";
 import path from "path";
@@ -34,9 +33,6 @@ export default tseslint.config(
       prettier: prettierPlugin,
       import: importPlugin,
       "no-relative-import-paths": noRelativeImportPaths,
-      "local-rules": {
-        rules: { "no-relative-parent-imports": noRelativeParentImports },
-      },
     },
 
     rules: {
@@ -63,13 +59,6 @@ export default tseslint.config(
         "error",
         {
           allowSameFolder: true,
-          rootDir: path.resolve(__dirname, "src"),
-          prefix: "#",
-        },
-      ],
-      "local-rules/no-relative-parent-imports": [
-        "error",
-        {
           rootDir: path.resolve(__dirname, "src"),
           prefix: "#",
         },
