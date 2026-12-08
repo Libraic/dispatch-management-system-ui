@@ -1,12 +1,8 @@
-import { SidebarItem } from "#/features/companies/components/Sidebar/internal/SidebarItem";
-import {
-  COMPANIES_ICON_CODE,
-  LOGOUT_ICON_CODE,
-  SETTINGS_ICON_CODE,
-} from "#/features/companies/constants/sidebar.constants";
+import { SidebarItem } from "#/ui/Sidebar/internal/SidebarItem";
+import { Building2, LogOut, Settings } from "lucide-react";
 import { COMPANIES_LIST, LANDING, SETTINGS } from "#/shared/routes/routes";
 import React from "react";
-import type { SidebarState } from "#/types/internal/sidebar/sidebar-types";
+import type { SidebarState } from "#/ui/Sidebar/Sidebar.types";
 import { hasPlatformAdminRole } from "#/shared/utils/jwt.utils";
 
 type SidebarSystemActionsProps = {
@@ -25,20 +21,20 @@ export const SidebarSystemActions: React.FC<SidebarSystemActionsProps> = ({
       {shouldShowCompanies && (
         <SidebarItem
           label="Companies"
-          iconCode={COMPANIES_ICON_CODE}
+          icon={Building2}
           route={COMPANIES_LIST}
           sidebarState={sidebarState}
         />
       )}
       <SidebarItem
         label="Settings"
-        iconCode={SETTINGS_ICON_CODE}
+        icon={Settings}
         route={`${baseRoute}${SETTINGS}`}
         sidebarState={sidebarState}
       />
       <SidebarItem
         label="Log Out"
-        iconCode={LOGOUT_ICON_CODE}
+        icon={LogOut}
         route={LANDING}
         sidebarState={sidebarState}
       />

@@ -1,6 +1,6 @@
 import React, { type ReactNode, useState } from "react";
-import { Sidebar } from "#/features/companies/components/Sidebar/public/Sidebar";
-import type { SidebarState } from "#/types/internal/sidebar/sidebar-types";
+import { Sidebar } from "#/ui/Sidebar/public/Sidebar";
+import type { SidebarState } from "#/ui/Sidebar/Sidebar.types";
 import { Z_INDEX_4 } from "#/shared/constants/tailwind/tailwindLayout.constants";
 
 export const SidebarWrapper: React.FC<{ children: ReactNode }> = ({
