@@ -26,7 +26,7 @@ export const Sidebar: FC<SidebarProps> = ({
         whitespace-nowrap
         transition-[width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[width]
         pt-3 pb-5 h-full
-        border-r-1 border-gray-200 bg-sidebar-background
+        bg-sidebar-background
       `}
     >
       <div>

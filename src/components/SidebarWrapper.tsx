@@ -9,12 +9,13 @@ export const SidebarWrapper: React.FC<{ children: ReactNode }> = ({
   const [sidebarState, setSidebarState] = useState<SidebarState>("closed");
 
   return (
-    <div className="h-screen w-screen flex justify-between">
+    <div className="h-screen w-screen flex bg-sidebar-background">
       <div
         className={`
           relative
           h-[100vh]
-          ${sidebarState === "open" ? "w-[10vw]" : "w-[2vw]"}
+          shrink-0
+          ${sidebarState === "open" ? "w-[12rem]" : "w-[4rem]"}
           transition-[width]
           duration-300
           ease-[cubic-bezier(0.4,0,0.2,1)]
@@ -28,7 +29,15 @@ export const SidebarWrapper: React.FC<{ children: ReactNode }> = ({
           setSidebarState={setSidebarState}
         />
       </div>
-      <div className={`flex-1 min-w-0 transition-all duration-300`}>
+      <div
+        className={`
+          flex-1 min-w-0 my-3 mr-3
+          overflow-auto
+          rounded-[1.25rem]
+          border border-sidebar-divider
+          bg-page-background
+        `}
+      >
         {children}
       </div>
     </div>
