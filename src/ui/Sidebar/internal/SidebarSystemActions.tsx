@@ -2,6 +2,7 @@ import { SidebarItem } from "#/ui/Sidebar/internal/SidebarItem";
 import { Building2, LogOut, Settings } from "lucide-react";
 import { COMPANIES_LIST, LANDING, SETTINGS } from "#/shared/routes/routes";
 import React from "react";
+import { SidebarDivider } from "#/ui/Sidebar/internal/SidebarDivider";
 import type { SidebarState } from "#/ui/Sidebar/Sidebar.types";
 import { hasPlatformAdminRole } from "#/shared/utils/jwt.utils";
 
@@ -26,6 +27,7 @@ export const SidebarSystemActions: React.FC<SidebarSystemActionsProps> = ({
           sidebarState={sidebarState}
         />
       )}
+      <SidebarDivider />
       <SidebarItem
         label="Settings"
         icon={Settings}

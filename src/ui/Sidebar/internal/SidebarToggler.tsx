@@ -20,17 +20,22 @@ export const SidebarToggler: React.FC<SidebarTogglerProps> = ({
   const Icon = sidebarState === "open" ? PanelLeftClose : PanelLeftOpen;
 
   return (
-    <div className="w-full flex items-center justify-between px-[0.7rem]">
+    <div
+      className={`w-full flex items-center px-[0.7rem] ${sidebarState === "open" ? "justify-between" : "justify-center"}`}
+    >
       {sidebarState === "open" && (
-        <p className={`pl-1 font-light tracking-wide`}>{companyName}</p>
+        <p className={`pl-1 font-light tracking-wide text-sidebar-item-active`}>
+          {companyName}
+        </p>
       )}
       <div
-        className="flex items-center justify-center hover:bg-gray-200 rounded-[0.5rem] w-8 h-8 hover:cursor-pointer"
+        className="flex items-center justify-center hover:bg-sidebar-item-hover-background rounded-[0.5rem] w-8 h-8 hover:cursor-pointer"
         onClick={() =>
           setSidebarState((prev) => (prev === "open" ? "closed" : "open"))
         }
       >
         <Icon
+          className="text-sidebar-item"
           size={SIDEBAR_ICON_SIZE}
           strokeWidth={SIDEBAR_ICON_STROKE_WIDTH}
         />

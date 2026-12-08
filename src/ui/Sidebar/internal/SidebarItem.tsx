@@ -1,7 +1,6 @@
 import { type FC, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { SidebarState } from "#/ui/Sidebar/Sidebar.types";
-import { BLANK_STRING } from "#/constants/common/global-constants";
 import type { LucideIcon } from "lucide-react";
 import {
   SIDEBAR_ICON_SIZE,
@@ -29,32 +28,38 @@ export const SidebarItem: FC<SidebarItemProps> = ({
   const isActive = pathname === route || pathname.startsWith(`${route}/`);
 
   return (
-    <div className="mt-5 mx-1 flex flex-col align-top gap-y-2">
+    <div className="mt-4 mx-1 flex flex-col align-top gap-y-2">
       <div
         className={`
-          bg-surface
-          ${isOpen ? "hover:bg-gray-200" : BLANK_STRING} 
-          rounded-[0.5rem]
+          rounded-[0.5rem] transition-colors duration-150
+          ${isActive ? "bg-sidebar-item-active-background shadow-[0_1px_3px_rgba(16,24,40,0.08)]" : "hover:bg-sidebar-item-hover-background"}
         `}
         onClick={() => navigate(route)}
       >
         <div
-          className={`relative flex flex-row items-center pl-2 gap-x-3 ${isOpen ? "hover:cursor-pointer" : BLANK_STRING}`}
+          className={`relative flex flex-row items-center gap-x-3 hover:cursor-pointer ${isOpen ? "pl-2" : "justify-center"}`}
           onMouseEnter={() => isOpen && setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
           <div
-            className="flex items-center justify-center w-8 h-8 hover:bg-gray-200 rounded-[0.5rem] hover:cursor-pointer"
+            className="flex items-center justify-center w-8 h-8"
             onMouseEnter={() => setIsHovered(true)}
           >
             <Icon
               size={SIDEBAR_ICON_SIZE}
               strokeWidth={SIDEBAR_ICON_STROKE_WIDTH}
+              className={
+                isActive
+                  ? "text-sidebar-item-active"
+                  : isHovered
+                    ? "text-sidebar-item-hover"
+                    : "text-sidebar-item"
+              }
             />
           </div>
           {isOpen ? (
             <p
-              className={`text-[0.8rem] text-black ${isHovered || isActive ? "font-bold" : "font-normal"} tracking-wide`}
+              className={`text-[0.8rem] ${isActive ? "font-bold text-sidebar-item-active" : isHovered ? "font-bold text-sidebar-item-hover" : "font-normal text-sidebar-item"} tracking-wide`}
             >
               {label}
             </p>

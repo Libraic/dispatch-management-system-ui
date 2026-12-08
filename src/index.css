@@ -31,6 +31,15 @@
     --color-text-soft: #808588;
     --color-text-disabled: #9ca3af;
 
+    /* Sidebar */
+    --color-sidebar-background: #f5f6f8;
+    --color-sidebar-item: #6e7280;
+    --color-sidebar-item-hover: #3f4350;
+    --color-sidebar-item-active: #2a2e3b;
+    --color-sidebar-item-hover-background: #eceef2;
+    --color-sidebar-item-active-background: #ffffff;
+    --color-sidebar-divider: #e4e6eb;
+
     /* Borders */
     --color-divider: #cccccc;
 

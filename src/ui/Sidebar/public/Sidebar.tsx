@@ -4,6 +4,7 @@ import { type FC } from "react";
 import type { SidebarState } from "#/ui/Sidebar/Sidebar.types";
 import { SidebarPrimaryActions } from "#/ui/Sidebar/internal/SidebarPrimaryActions";
 import { SidebarSystemActions } from "#/ui/Sidebar/internal/SidebarSystemActions";
+import { SidebarDivider } from "#/ui/Sidebar/internal/SidebarDivider";
 import { SidebarToggler } from "#/ui/Sidebar/internal/SidebarToggler";
 
 type SidebarProps = {
@@ -24,8 +25,8 @@ export const Sidebar: FC<SidebarProps> = ({
         ${sidebarState === "open" ? "w-[12rem] overflow-hidden" : "w-[4rem]"}
         whitespace-nowrap
         transition-[width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[width]
-        py-5 h-full
-        border-r-1 border-gray-200 bg-surface
+        pt-3 pb-5 h-full
+        border-r-1 border-gray-200 bg-sidebar-background
       `}
     >
       <div>
@@ -33,6 +34,7 @@ export const Sidebar: FC<SidebarProps> = ({
           sidebarState={sidebarState}
           setSidebarState={setSidebarState}
         />
+        <SidebarDivider className="mt-3" />
         <SidebarPrimaryActions
           sidebarState={sidebarState}
           baseRoute={baseRoute}
