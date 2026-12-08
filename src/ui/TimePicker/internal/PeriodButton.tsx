@@ -19,11 +19,11 @@ export const PeriodButton: FC<PeriodButtonProps> = ({
     onClick={onClick}
     className={`{
       flex-1 py-2 rounded-[10px] text-sm tracking-widest hover:cursor-pointer ${Z_INDEX_6},
-      transition-all duration-150 font-normal ${active ? `border-[0.07rem] ${BORDER_NORMAL_COLOR}` : "border-[0.07rem] border-[#757575]"},
+      transition-all duration-150 font-normal ${active ? `border-[0.07rem] ${BORDER_NORMAL_COLOR}` : "border-[0.07rem] border-system-gray"},
       `}
     style={{
-      background: active ? "#4e71ff" : "transparent",
-      color: active ? "white" : "#757575",
+      background: active ? "var(--color-light-blue)" : "transparent",
+      color: active ? "white" : "var(--color-system-gray)",
     }}
   >
     {label}

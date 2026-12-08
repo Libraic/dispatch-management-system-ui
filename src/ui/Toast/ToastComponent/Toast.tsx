@@ -54,7 +54,7 @@ export const Toast: React.FC<ToastProps> = ({ message, type }) => {
           onMouseLeave={() => setCloseIconBackground("bg-white")}
           onClick={close}
         >
-          <GoogleIcon code="close" size={1.25} fontColor="#000" />
+          <GoogleIcon code="close" size={1.25} fontColor="black" />
         </div>
       </div>
     </div>

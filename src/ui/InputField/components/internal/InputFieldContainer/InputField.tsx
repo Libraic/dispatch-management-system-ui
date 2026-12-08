@@ -82,7 +82,7 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
               py-[1.15rem] leading-none font-light text-[0.85rem] 
               bg-transparent rounded-sm border-none focus:outline-none w-full
               ${!isFocused ? "truncate" : BLANK_STRING}
-              ${isReadOnly && "cursor-not-allowed text-[#9ca3af]"}
+              ${isReadOnly && "cursor-not-allowed text-text-disabled"}
             `}
             inputMode={inputMode}
             type={type}

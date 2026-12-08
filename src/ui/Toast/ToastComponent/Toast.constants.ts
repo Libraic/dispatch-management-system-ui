@@ -3,16 +3,16 @@ import type { ToastType } from "#/ui/Toast/types";
 
 export const TOAST_DATA: Record<ToastType, ToastDetails> = {
   ERROR: {
-    borderColor: "border-[#BF3131]",
-    backgroundColor: "bg-[#fcefea]",
-    svgColor: "#BF3131",
+    borderColor: "border-toast-error",
+    backgroundColor: "bg-toast-error-bg",
+    svgColor: "var(--color-toast-error)",
     iconCode: "info",
     headerMessage: "Something went wrong",
   },
   SUCCESS: {
-    borderColor: "border-[#51dc6b]",
-    backgroundColor: "bg-[#f1f9f4]",
-    svgColor: "#51dc6b",
+    borderColor: "border-toast-success",
+    backgroundColor: "bg-toast-success-bg",
+    svgColor: "var(--color-toast-success)",
     iconCode: "check_circle",
     headerMessage: "Action successfully completed",
   },

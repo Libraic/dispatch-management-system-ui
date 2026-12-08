@@ -30,7 +30,11 @@ export const InputFieldLabel: React.FC<InputFieldLabelProps> = ({
     >
       <div className="flex flex-row items-center justify-center gap-x-[0.1rem] bg-white z-1 w-fit px-[0.5rem]">
         {isMandatory && (
-          <GoogleIcon code="asterisk" fontColor="#d32d2d" size={0.62} />
+          <GoogleIcon
+            code="asterisk"
+            fontColor="var(--color-error-red)"
+            size={0.62}
+          />
         )}
         <p>{label}</p>
       </div>

@@ -46,14 +46,14 @@ export const DateSelectorField: React.FC<DateSelectorFieldProps> = ({
                 "& .MuiOutlinedInput-root": {
                   borderRadius: "18px",
                   "& fieldset": {
-                    borderColor: "#f2f2f2",
+                    borderColor: "var(--color-light-grey)",
                     borderWidth: "2px",
                   },
                   "&:hover fieldset": {
-                    borderColor: "#f2f2f2",
+                    borderColor: "var(--color-light-grey)",
                   },
                   "&.Mui-focused fieldset": {
-                    borderColor: "#3a59d1",
+                    borderColor: "var(--color-solid-blue)",
                   },
                   "& .MuiOutlinedInput-input": {
                     padding: "1.15rem 1.2rem",
@@ -68,7 +68,7 @@ export const DateSelectorField: React.FC<DateSelectorFieldProps> = ({
                   color: "black",
                 },
                 "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#3a59d1",
+                  color: "var(--color-solid-blue)",
                   fontWeight: 400,
                 },
               },
@@ -77,7 +77,7 @@ export const DateSelectorField: React.FC<DateSelectorFieldProps> = ({
               sx: {
                 // Selected day
                 "&.Mui-selected": {
-                  backgroundColor: "#3a59d1",
+                  backgroundColor: "var(--color-solid-blue)",
                   color: "white",
                 },
               },

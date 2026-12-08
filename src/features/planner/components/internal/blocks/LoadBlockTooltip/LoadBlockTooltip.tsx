@@ -20,7 +20,7 @@ export const LoadBlockTooltip: React.FC<LoadBlockTooltipProps> = ({
   data,
 }) => {
   return (
-    <div className="min-w-[20rem] h-fit px-2 py-1 tracking-tight rounded-md text-[0.8rem] border-1 bg-[#f9f9f9] border-gray-200 shadow-md">
+    <div className="min-w-[20rem] h-fit px-2 py-1 tracking-tight rounded-md text-[0.8rem] border-1 bg-surface border-gray-200 shadow-md">
       <div
         className={`flex flex-row justify-between items-center gap-x-5 border-l-[0.15rem] ${borderColor} font-bold`}
       >

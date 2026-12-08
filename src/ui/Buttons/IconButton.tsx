@@ -16,7 +16,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
   const hoverPanelData = useHoverPanel(!!information);
   return (
     <div
-      className="relative hover:text-[#4e71ff] text-[#666666] hover:cursor-pointer flex flex-row items-center gap-x-1"
+      className="relative hover:text-light-blue text-text-subtle hover:cursor-pointer flex flex-row items-center gap-x-1"
       onMouseEnter={hoverPanelData.handleMouseEnter}
       onMouseLeave={hoverPanelData.handleMouseLeave}
       onClick={action}

@@ -37,7 +37,11 @@ export const LoadBlockDetails: React.FC<LoadBlockDetailsProps> = ({
         `}
       >
         <div className="flex items-center gap-2">
-          <GoogleIcon code="inventory_2" size={1.25} fontColor="#6b7280" />
+          <GoogleIcon
+            code="inventory_2"
+            size={1.25}
+            fontColor="var(--color-text-muted)"
+          />
           <div>
             <p className="text-center text-[0.6rem]">{load.broker}</p>
             <p className={`font-bold text-[0.7rem]`}>{startLocation}</p>
@@ -49,12 +53,16 @@ export const LoadBlockDetails: React.FC<LoadBlockDetailsProps> = ({
             code="line_end_arrow_notch"
             size={1.5}
             weight={200}
-            fontColor="#6b7280"
+            fontColor="var(--color-text-muted)"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <GoogleIcon code="location_on" size={1.25} fontColor="#6b7280" />
+          <GoogleIcon
+            code="location_on"
+            size={1.25}
+            fontColor="var(--color-text-muted)"
+          />
           <div className="flex items-center justify-center flex-col">
             <LoadStatusRenderer
               loadStatus={load.loadStatus}

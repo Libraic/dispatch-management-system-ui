@@ -32,7 +32,7 @@ export const SidebarItem: FC<SidebarItemProps> = ({
     <div className="mt-5 mx-1 flex flex-col align-top gap-y-2">
       <div
         className={`
-          bg-[#f9f9f9]
+          bg-surface
           ${isOpen ? "hover:bg-gray-200" : BLANK_STRING} 
           rounded-[0.5rem]
         `}

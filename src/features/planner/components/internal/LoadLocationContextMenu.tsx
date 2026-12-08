@@ -91,8 +91,8 @@ export const LoadLocationContextMenu: React.FC<{
       <div onContextMenu={contextMenu.open} onClick={() => contextMenu.close()}>
         <div
           className={`
-            flex items-center justify-center mb-[2.8rem] text-[#6b7280] 
-            ${loadLocation.label === "Pick Up" || loadLocation.label === "Delivery" ? "hover:text-[#4e71ff]" : BLANK_STRING}
+            flex items-center justify-center mb-[2.8rem] text-text-muted 
+            ${loadLocation.label === "Pick Up" || loadLocation.label === "Delivery" ? "hover:text-light-blue" : BLANK_STRING}
           `}
         >
           <GoogleIcon code={iconCode} size={2} weight={300} />

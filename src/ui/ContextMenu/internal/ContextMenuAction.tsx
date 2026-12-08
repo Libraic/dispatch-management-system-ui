@@ -20,7 +20,7 @@ export const ContextMenuAction: React.FC<ContextMenuActionProps> = ({
 
   return (
     <>
-      {drawLine && <div className="my-1 border-t-[0.09rem] border-t-[#ccc]" />}
+      {drawLine && <div className="my-1 border-t-[0.09rem] border-t-divider" />}
 
       <div
         className={`flex flex-row cursor-pointer justify-between items-center hover:rounded-[0.15rem] hover:bg-light-blue hover:text-white font-normal text-[0.8rem] px-2`}

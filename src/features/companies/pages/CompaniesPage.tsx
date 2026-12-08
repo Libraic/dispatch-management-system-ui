@@ -21,7 +21,7 @@ export const CompaniesPage = () => {
     <div className="w-screen flex flex-col items-center mt-10">
       <HomeButton />
       <div
-        className={`w-[80%] h-[2.5rem] grid ${columnsLayout} text-left bg-[#ebebeb] font-normal rounded-[0.3rem] px-[3rem] mt-6`}
+        className={`w-[80%] h-[2.5rem] grid ${columnsLayout} text-left bg-surface-header font-normal rounded-[0.3rem] px-[3rem] mt-6`}
       >
         <div className="flex items-center">
           <input type="checkbox" className="w-4 h-4 cursor-pointer" />
@@ -35,7 +35,7 @@ export const CompaniesPage = () => {
 
       {data.content.map((company, index) => (
         <div
-          className={`w-[80%] h-[3.5rem] grid ${columnsLayout} hover:cursor-pointer hover:text-white ${HOVER_BACKGROUND_NORMAL_COLOR} text-left font-light px-[3rem] rounded-[0.3rem] even:bg-[#f6f6f6]`}
+          className={`w-[80%] h-[3.5rem] grid ${columnsLayout} hover:cursor-pointer hover:text-white ${HOVER_BACKGROUND_NORMAL_COLOR} text-left font-light px-[3rem] rounded-[0.3rem] even:bg-surface-alternate`}
           key={index}
           onClick={() =>
             navigate(`/${encodeURIComponent(company.uuid)}${DASHBOARD}`)

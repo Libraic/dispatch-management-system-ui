@@ -25,7 +25,7 @@ export const PageSelector: React.FC<PageSelectorProps> = ({
               fetchFn(index);
             }
           }}
-          className={`font-normal border-[#cccccc] px-2 py-[0.1rem] rounded-[0.2rem] text-[0.9rem] text-[#808588] hover:cursor-pointer hover:bg-solid-black hover:text-white ${pagination.getCurrentPage() === index + 1 && "bg-solid-black text-white"}`}
+          className={`font-normal border-divider px-2 py-[0.1rem] rounded-[0.2rem] text-[0.9rem] text-text-soft hover:cursor-pointer hover:bg-solid-black hover:text-white ${pagination.getCurrentPage() === index + 1 && "bg-solid-black text-white"}`}
         >
           {index + 1}
         </div>

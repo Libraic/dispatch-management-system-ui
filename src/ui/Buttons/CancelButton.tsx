@@ -16,21 +16,21 @@ export const CancelButton: React.FC<CancelButtonProps> = ({
         min-w-20
         rounded-lg
         border
-        border-[#212327]
+        border-solid-black
         px-3
         py-1
         text-base
         font-normal
-        text-[#212327]
+        text-solid-black
         cursor-pointer
         transition-colors
         duration-150
         ease-in-out
-        hover:bg-[#212327]
+        hover:bg-solid-black
         hover:text-white
         focus-visible:outline-none
         focus-visible:ring-2
-        focus-visible:ring-[#212327]
+        focus-visible:ring-solid-black
         focus-visible:ring-offset-2
       "
       onClick={action}

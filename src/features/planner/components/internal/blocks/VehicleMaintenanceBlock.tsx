@@ -94,7 +94,7 @@ export const VehicleMaintenanceBlock: React.FC<{
           rounded-lg
           flex items-center
           px-3
-          bg-[#ff5f1f]/50
+          bg-maintenance/50
           shadow-sm
           cursor-pointer
           overflow-hidden
@@ -107,7 +107,7 @@ export const VehicleMaintenanceBlock: React.FC<{
           <GoogleIcon code="car_repair" size={1.5} />
           <div>
             <p
-              className={`text-center border-[0.05rem] rounded-[0.2rem] text-[0.6rem] text-[#dd571c] font-bold`}
+              className={`text-center border-[0.05rem] rounded-[0.2rem] text-[0.6rem] text-maintenance-text font-bold`}
             >
               Service
             </p>

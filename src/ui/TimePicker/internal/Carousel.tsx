@@ -246,7 +246,7 @@ export const Carousel: FC<DrumProps> = ({ items, selected, onChange }) => {
                 flex items-center justify-center cursor-pointer h-[44px] 
                 ${isSelected ? "font-bold" : "font-light"} 
                 tracking-wide 
-                ${isSelected ? "text-black" : "text-[#757575]"}
+                ${isSelected ? "text-black" : "text-system-gray"}
               `}
               style={{
                 fontSize: isSelected ? 22 : 18,

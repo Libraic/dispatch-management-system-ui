@@ -5,18 +5,65 @@
 @theme {
     --font-sans: "Inter Tight", sans-serif;
 
-    --color-solid-gray: #3b3b3b;
-    --color-light-gray: #f4f4fb;
-
+    /* Brand */
     --color-light-blue: #4e71ff;
     --color-solid-blue: #3a59d1;
-    --color-error-red: #d32d2d;
-    --color-light-grey: #f2f2f2;
-    --color-solid-black: #212327;
-
-    --color-system-gray: #757575;
-
     --color-pale-blue: #c4d1f3;
+    --color-highlight-blue: #edf2fe;
+
+    /* Neutrals */
+    --color-solid-black: #212327;
+    --color-near-black: #171517;
+    --color-solid-gray: #3b3b3b;
+    --color-system-gray: #757575;
+    --color-light-gray: #f4f4fb;
+    --color-light-grey: #f2f2f2;
+
+    /* Surfaces */
+    --color-surface: #f9f9f9;
+    --color-surface-raised: #f1f3f5;
+    --color-surface-header: #ebebeb;
+    --color-surface-alternate: #f6f6f6;
+
+    /* Text */
+    --color-text-subtle: #666666;
+    --color-text-muted: #6b7280;
+    --color-text-soft: #808588;
+    --color-text-disabled: #9ca3af;
+
+    /* Borders */
+    --color-divider: #cccccc;
+
+    /* Feedback */
+    --color-error-red: #d32d2d;
+    --color-toast-error: #bf3131;
+    --color-toast-error-bg: #fcefea;
+    --color-toast-success: #51dc6b;
+    --color-toast-success-bg: #f1f9f4;
+
+    /* Planner: vehicle maintenance */
+    --color-maintenance: #ff5f1f;
+    --color-maintenance-text: #dd571c;
+
+    /* Planner: load statuses */
+    --color-load-booked: #2f5fa8;
+    --color-load-booked-bg: #e6f0ff;
+    --color-load-dispatched: #6b4fd3;
+    --color-load-dispatched-bg: #ede9fe;
+    --color-load-transit: #b7791f;
+    --color-load-transit-bg: #fff4d6;
+    --color-load-delivered: #2f855a;
+    --color-load-delivered-bg: #e6f7ef;
+    --color-load-docs-sent: #7e22ce;
+    --color-load-docs-sent-bg: #f3e8ff;
+    --color-load-invoiced: #c53030;
+    --color-load-invoiced-bg: #ffe9ec;
+    --color-load-paid: #0f766e;
+    --color-load-paid-bg: #e6fbf4;
+
+    /* Scrollbar */
+    --color-scrollbar-thumb: #d4ddf8;
+    --color-scrollbar-thumb-hover: #c4d1f3;
 
     --animate-modal-enter: modal-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     --animate-modal-exit: modal-exit 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
@@ -82,11 +129,11 @@ input[type='number']::-webkit-outer-spin-button {
 
 /* Keep your existing global styles */
 ::-webkit-scrollbar-thumb {
-    background: #d4ddf8;
+    background: var(--color-scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #c4d1f3;
+    background: var(--color-scrollbar-thumb-hover);
 }
 
 .hide-scrollbar::-webkit-scrollbar-thumb {

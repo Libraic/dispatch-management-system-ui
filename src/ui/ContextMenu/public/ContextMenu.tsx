@@ -54,7 +54,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
   return (
     <div
       ref={wrapperRef}
-      className="fixed z-[10000] bg-[#f9f9fa]/70 backdrop-blur-lg
+      className="fixed z-[10000] bg-surface/70 backdrop-blur-lg
                  w-[9rem] h-fit border-[0.08rem]
                  border-gray-300 rounded-[0.35rem] p-[0.25rem]"
       style={{
