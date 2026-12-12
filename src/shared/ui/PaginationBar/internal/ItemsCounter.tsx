@@ -7,9 +7,9 @@ type PagesCounterProps = {
 export const ItemsCounter: React.FC<PagesCounterProps> = ({ records }) => {
   return (
     <div
-      className={`border-[0.09rem] rounded-[0.2rem] border-divider px-2 font-bold text-[0.9rem] text-solid-black tracking-wide`}
+      className={`flex items-center h-[1.9rem] border rounded-[0.6rem] border-sidebar-divider bg-white px-2.5 font-medium text-[0.8rem] text-sidebar-item`}
     >
-      {records} Records
+      {records} {records === 1 ? "Record" : "Records"}
     </div>
   );
 };

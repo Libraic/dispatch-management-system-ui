@@ -1,4 +1,3 @@
-import { TableHead } from "#/shared/ui/Table/public/TableHead";
 import { DriversTableContent } from "#/features/drivers/components/View/internal/DriversTableContent";
 import {
   DRIVERS_VIEW_COLUMNS,
@@ -7,14 +6,15 @@ import {
 
 export const DriversTable = () => {
   return (
-    <div className="overflow-x-auto h-[30rem]">
-      <div className="text-solid-black">
-        <TableHead
-          layout={DRIVERS_VIEW_COLUMNS_LAYOUT}
-          columns={DRIVERS_VIEW_COLUMNS}
-        />
-        <DriversTableContent />
+    <div className="h-[30rem] overflow-auto rounded-xl border border-sidebar-divider bg-white">
+      <div
+        className={`sticky top-0 z-10 grid items-center ${DRIVERS_VIEW_COLUMNS_LAYOUT} h-[2.75rem] border-b border-sidebar-divider bg-sidebar-background text-[0.85rem] font-medium text-sidebar-item`}
+      >
+        {DRIVERS_VIEW_COLUMNS.map((column) => (
+          <div key={column.key}>{column.label}</div>
+        ))}
       </div>
+      <DriversTableContent />
     </div>
   );
 };

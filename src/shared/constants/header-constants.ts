@@ -19,7 +19,7 @@ export const TRAILER_CREATION_HEADER = {
 };
 
 export const DRIVERS_PAGE_HEADER = {
-  header: "Drivers List",
+  header: "Drivers",
   subheader: "Manage your drivers",
 };
 

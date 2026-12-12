@@ -10,6 +10,14 @@ export type CreateDriverRequest = {
   dispatcherUuid?: string;
 };
 
+export type GetDriverByCriteriaResponse = {
+  id: string;
+  fullName: string;
+  dispatcherName?: string;
+  truckNumber?: string;
+  trailerNumber?: string;
+};
+
 export type DriverData = {
   uuid: string;
   firstName: string;

@@ -1,9 +1,5 @@
 import { DRIVERS_VIEW_COLUMNS_LAYOUT } from "#/features/drivers/components/View/public/DriversTable/driversTable.constants";
-import {
-  HOVER_BACKGROUND_NORMAL_COLOR,
-  HOVER_BORDER_B_NORMAL_COLOR,
-  ODD_BACKGROUND_LIGHT_GRAY,
-} from "#/shared/constants/tailwind/tailwindColors.constants";
+import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { type FC, Fragment, useContext } from "react";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
@@ -13,10 +9,10 @@ import { useContextMenu } from "#/shared/hooks/useContextMenu";
 import { deleteDriverById } from "#/features/drivers/api/drivers.api";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { DriversTableContext } from "#/features/drivers/context/DriversTableContext";
-import type { DriverData } from "#/features/drivers/api/api.types";
+import type { GetDriverByCriteriaResponse } from "#/features/drivers/api/api.types";
 
 type DriverRowProps = {
-  driver: DriverData;
+  driver: GetDriverByCriteriaResponse;
   currentPage: number;
   items: number;
 };
@@ -30,7 +26,7 @@ export const DriverRow: FC<DriverRowProps> = ({
   const context = useContext(DriversTableContext)!!;
 
   const deleteDriver = async () => {
-    const result = await deleteDriverById(driver.uuid);
+    const result = await deleteDriverById(driver.id);
     if (!result.ok) {
       showToast(result.error.message);
       return;
@@ -47,19 +43,27 @@ export const DriverRow: FC<DriverRowProps> = ({
   return (
     <Fragment>
       <div
-        className={`grid items-center ${DRIVERS_VIEW_COLUMNS_LAYOUT} ${ODD_BACKGROUND_LIGHT_GRAY} h-[2.75rem] font-normal text-[0.85rem] px-[2rem] ${HOVER_BACKGROUND_NORMAL_COLOR} ${HOVER_BORDER_B_NORMAL_COLOR} hover:text-white w-[100%]`}
+        className={`grid items-center ${DRIVERS_VIEW_COLUMNS_LAYOUT} h-[2.75rem] border-b border-gray-100 text-[0.9rem] text-gray-900 relative transition-[background-color,box-shadow] duration-150 hover:z-[1] hover:bg-gray-50 hover:shadow-[0_2px_8px_rgba(16,24,40,0.08)]`}
       >
-        <TableCell data={`${driver.firstName} ${driver.lastName}`} />
-        <TableCell data={driver.truckNumber} />
-        <TableCell data={driver.trailerNumber} />
-        <TableCell data={driver.state} />
-        <TableCell data={driver.city} />
-        <div
-          className="hover:cursor-pointer font-black pb-[0.4rem]"
+        <div className="flex min-w-0 items-center gap-3">
+          <div
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-semibold ${getAvatarColor(driver.fullName ?? "")}`}
+          >
+            {getInitials(driver.fullName ?? "")}
+          </div>
+          <TableCell data={driver.fullName} styles="font-medium" />
+        </div>
+        <TableCell data={driver.dispatcherName} styles="text-gray-500" />
+        <TableCell data={driver.truckNumber} styles="tabular-nums" />
+        <TableCell data={driver.trailerNumber} styles="tabular-nums" />
+        <button
+          type="button"
+          aria-label="Driver actions"
+          className="flex h-8 w-8 items-center justify-center rounded-md text-gray-400 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-700"
           onClick={contextMenu.open}
         >
-          ...
-        </div>
+          •••
+        </button>
       </div>
       {contextMenu.isActive() && (
         <ContextMenu

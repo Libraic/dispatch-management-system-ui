@@ -9,8 +9,10 @@ export const TableName: React.FC<TableNameProps> = ({ headerData }) => {
   return (
     <div className="flex flex-row items-center gap-x-[0.25rem]">
       <div className="flex flex-col">
-        <p className={`font-bold text-[1.5rem]`}>{headerData.header}</p>
-        <p className={`font-light text-[0.9rem] text-solid-black`}>
+        <h1 className="text-[1.35rem] font-semibold leading-tight tracking-tight text-sidebar-item-active">
+          {headerData.header}
+        </h1>
+        <p className="mt-0.5 text-[0.82rem] font-light text-sidebar-item">
           {headerData.subheader}
         </p>
       </div>

@@ -12,7 +12,12 @@ export const TableHead: FC<TableHeadProps> = ({ columns, layout }) => {
   return (
     <Fragment>
       <div
-        className={`grid ${layout ?? BLANK_STRING} h-[2.75rem] bg-light-gray font-black text-[0.85rem] px-[2rem] rounded-t-[0.3rem] tracking-wide w-fit`}
+        className={`
+          grid ${layout ?? BLANK_STRING} h-[2.75rem] px-[2rem] w-full
+          bg-light-gray 
+          font-black text-[0.85rem] tracking-wide
+          rounded-t-[0.3rem]
+        `}
         style={
           !layout
             ? {

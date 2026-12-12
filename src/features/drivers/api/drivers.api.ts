@@ -9,7 +9,10 @@ import { DRIVERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import { createCreateDriverRequestFromDriverRegistrationData } from "#/features/drivers/mappers/driverRegistration.mapper";
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
 
-import type { DriverData } from "#/features/drivers/api/api.types";
+import type {
+  DriverData,
+  GetDriverByCriteriaResponse,
+} from "#/features/drivers/api/api.types";
 import api from "#/shared/api/client/apiClient";
 
 export const saveDriver = async (
@@ -25,11 +28,11 @@ export const saveDriver = async (
   return api.post<DriverData>(DRIVERS_BASE_URL, createDriverRequest);
 };
 
-export const getDrivers = (
+export const getDriversByCriteria = (
   companyUuid: string,
   page?: number,
-): ApiResponse<Page<DriverData>> =>
-  searchByCriteria<DriverData>(
+): ApiResponse<Page<GetDriverByCriteriaResponse>> =>
+  searchByCriteria<GetDriverByCriteriaResponse>(
     DRIVERS_BASE_URL,
     [filterByCompany(companyUuid)],
     { page },

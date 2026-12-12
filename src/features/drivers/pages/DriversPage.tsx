@@ -7,18 +7,18 @@ import { DRIVERS_PAGE_HEADER } from "#/shared/constants/header-constants";
 import { usePagination } from "#/shared/hooks/usePagination";
 import type { DriversTableContextData } from "#/features/drivers/context/context.types";
 import { DriversTableContext } from "#/features/drivers/context/DriversTableContext";
-import { getDrivers } from "#/features/drivers/api/drivers.api";
+import { getDriversByCriteria } from "#/features/drivers/api/drivers.api";
 import { usePage } from "#/shared/hooks/usePage";
 import { useCallback } from "react";
-import type { DriverData } from "#/features/drivers/api/api.types";
+import type { GetDriverByCriteriaResponse } from "#/features/drivers/api/api.types";
 
 export const DriversPage = () => {
   const { companyUuid } = useParams();
   const fetchDrivers = useCallback(
-    (pageNumber?: number) => getDrivers(companyUuid!, pageNumber),
+    (pageNumber?: number) => getDriversByCriteria(companyUuid!, pageNumber),
     [companyUuid],
   );
-  const { data, loadPage } = usePage<DriverData>(fetchDrivers);
+  const { data, loadPage } = usePage<GetDriverByCriteriaResponse>(fetchDrivers);
   const pagination = usePagination(data.page);
 
   const context: DriversTableContextData = {
