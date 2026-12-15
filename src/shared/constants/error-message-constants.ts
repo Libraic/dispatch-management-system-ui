@@ -12,6 +12,8 @@ export const TRAILER_NUMBER_IS_MANDATORY = "The trailer number cannot be empty";
 export const TRAILER_YEAR_INVALID = "The trailer year is not valid";
 export const EQUIPMENT_TYPE_IS_MANDATORY =
   "The equipment type cannot be empty.";
+export const EQUIPMENT_SIZE_IS_MANDATORY = "The equipment size is mandatory.";
 export const EQUIPMENT_SIZE_INVALID = "The equipment size is not valid.";
 export const PALLET_CAPACITY_INVALID = "The pallet capacity is not valid.";
+export const MAX_WEIGHT_IS_MANDATORY = "The max weight is mandatory.";
 export const MAX_WEIGHT_INVALID = "The max weight is not valid.";

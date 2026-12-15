@@ -1,4 +1,5 @@
 export type TrailerRegistrationData = {
+  id?: string;
   trailerNumber?: string;
   vinNumber?: string;
   trailerYear?: string;

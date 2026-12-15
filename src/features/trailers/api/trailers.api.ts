@@ -5,19 +5,28 @@ import type { TrailerData } from "#/features/trailers/types/trailer-api-response
 
 import type { ApiResponse, Page } from "#/shared/types/api.types";
 import type { TrailerRegistrationData } from "#/features/trailers/types/trailer-registration-types";
-import { getCreateTrailerRequest } from "#/features/trailers/utils/trailer-utils";
+import { getUpsertTrailerRequest } from "#/features/trailers/utils/trailer-utils";
+import type {
+  GetTrailerByIdResponse,
+  UpsertTrailerResponse,
+} from "#/features/trailers/api/trailer.api.types";
 import api from "#/shared/api/client/apiClient";
 
-export const saveTrailer = async (
+export const upsertTrailer = async (
   trailerData: TrailerRegistrationData,
   companyUuid: string,
-): ApiResponse<TrailerData> => {
-  const createTrailerRequest = getCreateTrailerRequest(
+): ApiResponse<UpsertTrailerResponse> => {
+  const upsertTrailerRequest = getUpsertTrailerRequest(
     trailerData,
-    companyUuid!!,
+    companyUuid,
   );
-  return api.post<TrailerData>(TRAILERS_BASE_URL, createTrailerRequest);
+  return api.post(TRAILERS_BASE_URL, upsertTrailerRequest);
 };
+
+export const getTrailerById = (
+  trailerId: string,
+): ApiResponse<GetTrailerByIdResponse> =>
+  api.get(TRAILERS_BASE_URL + `/${encodeURIComponent(trailerId)}`);
 
 export const getTrailers = (
   companyUuid: string,

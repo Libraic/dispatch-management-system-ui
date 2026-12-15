@@ -4,7 +4,7 @@ import type {
   TruckRegistrationData,
   TruckRegistrationError,
 } from "#/features/trucks/types/truck-registration-types";
-import type { CreateTruckRequest } from "#/features/trucks/types/truck-api-request-types";
+import type { UpsertTruckRequest } from "#/features/trucks/types/truck-api-request-types";
 
 export const getBlankTruckRegistrationErrors = (): TruckRegistrationError => {
   return {
@@ -23,11 +23,12 @@ export const setTruckDataField = (
   setTruckData((prev) => ({ ...prev, [field]: value }));
 };
 
-export const getCreateTruckRequest = (
+export const getUpsertTruckRequest = (
   truckData: TruckRegistrationData,
   companyUuid: string,
-): CreateTruckRequest => {
+): UpsertTruckRequest => {
   return {
+    id: truckData.id,
     companyUuid: companyUuid,
     truckNumber: truckData.truckNumber,
     vinNumber: truckData.vinNumber,

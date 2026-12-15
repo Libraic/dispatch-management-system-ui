@@ -1,5 +1,4 @@
 import { getBlankTruckRegistrationErrors } from "#/features/trucks/utils/truck-utils";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
 import {
   TRUCK_NUMBER_IS_MANDATORY,
   TRUCK_WEIGHT_INVALID,
@@ -11,27 +10,29 @@ import type {
   TruckRegistrationError,
 } from "#/features/trucks/types/truck-registration-types";
 
+const isPositiveNumber = (value: string) => Number(value) > 0;
+
 export const validateTruckRegistrationData = (
   data: TruckRegistrationData,
 ): TruckRegistrationError | null => {
   const errors = getBlankTruckRegistrationErrors();
   let wasErrorFound = false;
-  if (data.truckNumber === BLANK_STRING) {
+  if (!data.truckNumber?.trim()) {
     errors.truckNumber = TRUCK_NUMBER_IS_MANDATORY;
     wasErrorFound = true;
   }
 
-  if (data.vinNumber === BLANK_STRING) {
+  if (!data.vinNumber?.trim()) {
     errors.vinNumber = VIN_NUMBER_IS_MANDATORY;
     wasErrorFound = true;
   }
 
-  if (data.truckYear && parseInt(data.truckYear) <= 0) {
+  if (data.truckYear && !isPositiveNumber(data.truckYear)) {
     errors.truckYear = TRUCK_YEAR_INVALID;
     wasErrorFound = true;
   }
 
-  if (data.weight && parseInt(data.weight) <= 0) {
+  if (data.weight && !isPositiveNumber(data.weight)) {
     errors.weight = TRUCK_WEIGHT_INVALID;
     wasErrorFound = true;
   }

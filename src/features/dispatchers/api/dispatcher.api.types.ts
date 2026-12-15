@@ -1,4 +1,5 @@
 export type DispatcherRegistrationData = {
+  id?: string;
   name?: string;
   phoneNumber?: string;
   phoneCountryCode?: string;

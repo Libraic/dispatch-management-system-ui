@@ -17,8 +17,10 @@ import {
   PLANNER,
   SETTINGS,
   TRAILER_REGISTRATION,
+  TRAILER_EDITOR,
   TRAILERS,
   TRUCK_REGISTRATION,
+  TRUCK_EDITOR,
   TRUCKS,
 } from "#/shared/routes/routes";
 import { DashboardPage } from "#/features/companies/pages/DashboardPage";
@@ -96,11 +98,19 @@ export const AppRoutes = () => {
             element={<TruckRegistrationPage />}
           />
           <Route
+            path={`${COMPANY_BASE_ROUTE}${TRUCK_EDITOR}`}
+            element={<TruckRegistrationPage />}
+          />
+          <Route
             path={`${COMPANY_BASE_ROUTE}${TRAILERS}`}
             element={<TrailersPage />}
           />
           <Route
             path={`${COMPANY_BASE_ROUTE}${TRAILER_REGISTRATION}`}
+            element={<TrailerRegistrationPage />}
+          />
+          <Route
+            path={`${COMPANY_BASE_ROUTE}${TRAILER_EDITOR}`}
             element={<TrailerRegistrationPage />}
           />
           <Route

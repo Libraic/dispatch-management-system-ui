@@ -27,6 +27,12 @@ export const SETTINGS = "/settings";
 
 export const TRUCKS = "/trucks";
 export const TRUCK_REGISTRATION = `${TRUCKS}/registration`;
+export const TRUCK_EDITOR = "/truck/:truckId";
+export const getTruckEditorRoute = (truckId: string) =>
+  `/truck/${encodeURIComponent(truckId)}`;
 
 export const TRAILERS = "/trailers";
 export const TRAILER_REGISTRATION = `${TRAILERS}/registration`;
+export const TRAILER_EDITOR = "/trailer/:trailerId";
+export const getTrailerEditorRoute = (trailerId: string) =>
+  `/trailer/${encodeURIComponent(trailerId)}`;

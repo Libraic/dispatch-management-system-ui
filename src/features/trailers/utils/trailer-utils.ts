@@ -4,7 +4,7 @@ import {
   type TrailerRegistrationData,
   type TrailerRegistrationError,
 } from "#/features/trailers/types/trailer-registration-types";
-import type { CreateTrailerRequest } from "#/features/trailers/types/trailer-api-request-types";
+import type { UpsertTrailerRequest } from "#/features/trailers/types/trailer-api-request-types";
 
 export const getBlankTrailerRegistrationErrors =
   (): TrailerRegistrationError => {
@@ -27,11 +27,12 @@ export const setTrailerDataField = (
   setTrailerData((prev) => ({ ...prev, [field]: value }));
 };
 
-export const getCreateTrailerRequest = (
+export const getUpsertTrailerRequest = (
   trailerData: TrailerRegistrationData,
   companyUuid: string,
-): CreateTrailerRequest => {
+): UpsertTrailerRequest => {
   return {
+    id: trailerData.id,
     companyUuid: companyUuid,
     trailerNumber: trailerData.trailerNumber,
     vinNumber: trailerData.vinNumber,

@@ -7,15 +7,16 @@ import type {
 import type { ApiResponse, Page } from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import { filterByCompany } from "#/shared/utils/api-query-utils";
-import type { CreateDispatcherRequest } from "#/features/dispatchers/types/dispatcher-api-request-types";
+import type { UpsertDispatcherRequest } from "#/features/dispatchers/types/dispatcher-api-request-types";
 import { DISPATCHERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import api from "#/shared/api/client/apiClient";
 
-export const saveDispatcher = async (
+export const upsertDispatcher = async (
   dispatcherData: DispatcherRegistrationData,
   companyUuid: string,
 ): ApiResponse<UpsertDispatcherResponse> => {
-  const request: CreateDispatcherRequest = {
+  const request: UpsertDispatcherRequest = {
+    id: dispatcherData.id,
     name: dispatcherData.name,
     phoneCountryCode: dispatcherData.phoneCountryCode,
     phoneNumber: dispatcherData.phoneNumber,

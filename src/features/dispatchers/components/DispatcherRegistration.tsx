@@ -8,7 +8,7 @@ import type {
 import { getDispatcherRegistrationErrors } from "#/features/dispatchers/validators/dispatcherRegistration.validator";
 import {
   getDispatcherById,
-  saveDispatcher,
+  upsertDispatcher,
 } from "#/features/dispatchers/api/dispatchers.api";
 import { createDispatcherRegistrationDataFromGetDispatcherByIdResponse } from "#/features/dispatchers/mappers/dispatcherRegistration.mapper";
 import { DispatcherProfileRenderer } from "#/features/dispatchers/components/DispatcherProfileRenderer";
@@ -74,12 +74,6 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
   }, [dispatcherId, showToast]);
 
   const registerDispatcher = async () => {
-    if (isEditMode) {
-      // TODO: call the update endpoint once dispatchers.api.ts exposes one.
-      showToast("Updating dispatchers is not available yet.");
-      return;
-    }
-
     const registrationErrors = getDispatcherRegistrationErrors(
       dispatcherRegistrationData,
     );
@@ -88,7 +82,7 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
       return;
     }
 
-    const response = await saveDispatcher(
+    const response = await upsertDispatcher(
       dispatcherRegistrationData,
       companyUuid,
     );

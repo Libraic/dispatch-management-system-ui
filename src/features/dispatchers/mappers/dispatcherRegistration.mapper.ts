@@ -6,6 +6,7 @@ import type {
 export const createDispatcherRegistrationDataFromGetDispatcherByIdResponse = (
   dispatcher: GetDispatcherByIdResponse,
 ): DispatcherRegistrationData => ({
+  id: dispatcher.id,
   name: dispatcher.name,
   phoneNumber: dispatcher.phoneNumber,
   phoneCountryCode: dispatcher.phoneCountryCode,

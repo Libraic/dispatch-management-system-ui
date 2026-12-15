@@ -1,4 +1,6 @@
-export type CreateTrailerRequest = {
+export type UpsertTrailerRequest = {
+  /** Present when updating an existing trailer; omitted when creating one. */
+  id?: string;
   companyUuid?: string;
   trailerNumber?: string;
   vinNumber?: string;

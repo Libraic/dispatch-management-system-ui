@@ -1,4 +1,5 @@
 export type TruckRegistrationData = {
+  id?: string;
   truckNumber?: string;
   vinNumber?: string;
   model?: string;
