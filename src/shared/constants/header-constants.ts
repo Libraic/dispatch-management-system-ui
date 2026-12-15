@@ -23,6 +23,11 @@ export const DRIVERS_PAGE_HEADER = {
   subheader: "Manage your drivers",
 };
 
+export const DISPATCHERS_PAGE_HEADER = {
+  header: "Dispatchers",
+  subheader: "Manage your dispatchers",
+};
+
 export const LOADS_PAGE_HEADER = {
   header: "Loads List",
   subheader: "Manage your loads",

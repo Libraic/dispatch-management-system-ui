@@ -57,7 +57,7 @@ export const DriverRow: FC<DriverRowProps> = ({
         className={`
           grid cursor-pointer items-center ${DRIVERS_VIEW_COLUMNS_LAYOUT} h-[2.75rem] relative
           border-b border-gray-100
-          text-[0.9rem] text-gray-900
+          text-[0.9rem] text-gray-500
           transition-[background-color,box-shadow] duration-150 
           hover:z-[1] 
           hover:bg-gray-50 
@@ -72,7 +72,7 @@ export const DriverRow: FC<DriverRowProps> = ({
           </div>
           <TableCell data={driver.fullName} styles="font-medium" />
         </div>
-        <TableCell data={driver.dispatcherName} styles="text-gray-500" />
+        <TableCell data={driver.dispatcherName} />
         <TableCell data={driver.truckNumber} styles="tabular-nums" />
         <TableCell data={driver.trailerNumber} styles="tabular-nums" />
         <button

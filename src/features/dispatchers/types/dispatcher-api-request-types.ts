@@ -1,5 +1,6 @@
 export type CreateDispatcherRequest = {
-  name: string;
-  phoneNumber: string;
-  companyUuid: string;
+  name?: string;
+  phoneCountryCode?: string;
+  phoneNumber?: string;
+  companyUuid?: string;
 };

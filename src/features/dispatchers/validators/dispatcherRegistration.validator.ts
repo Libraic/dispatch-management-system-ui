@@ -1,16 +1,18 @@
 import type {
   DispatcherRegistrationData,
   DispatcherRegistrationErrorData,
-} from "#/features/dispatchers/types/dispatcher-registration-types";
+} from "#/features/dispatchers/api/dispatcher.api.types";
 import {
   validateMandatoryField,
   validatePhoneNumber,
 } from "#/shared/utils/registration-utils";
-import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
 
-export const validateDispatcherRegistrationData = (
+/**
+ * Validates everything the registration form needs; an empty object means the dispatcher can be saved.
+ */
+export const getDispatcherRegistrationErrors = (
   dispatcherRegistrationData: DispatcherRegistrationData,
-) => {
+): DispatcherRegistrationErrorData => {
   const errors: DispatcherRegistrationErrorData = {};
   const nameValidation = validateMandatoryField(
     dispatcherRegistrationData.name,
@@ -21,7 +23,7 @@ export const validateDispatcherRegistrationData = (
   }
 
   const phoneNumberValidation = validatePhoneNumber(
-    cleanPhoneNumber(dispatcherRegistrationData.phoneNumber),
+    dispatcherRegistrationData.phoneNumber,
     "mandatory",
     "phone number",
   );

@@ -5,6 +5,8 @@ import {
   COMPANY_REGISTRATION,
   DASHBOARD,
   DISPATCHERS,
+  DISPATCHER_EDITOR,
+  DISPATCHER_REGISTRATION,
   DRIVER_REGISTRATION,
   DRIVER_EDITOR,
   DRIVERS,
@@ -28,6 +30,7 @@ import { LandingPage } from "#/features/landing/pages/LandingPage";
 import { HomePage } from "#/features/home/pages/HomePage";
 import { PlannerPage } from "#/features/planner/pages/PlannerPage";
 import { DispatcherRegistrationPage } from "#/features/dispatchers/pages/DispatcherRegistrationPage";
+import { DispatchersPage } from "#/features/dispatchers/pages/DispatchersPage";
 import { SettingsPage } from "#/features/companies/pages/SettingsPage";
 import { AppLayout } from "#/layouts/AppLayout";
 import { LoginPage } from "#/features/authentication/pages/LoginPage";
@@ -66,6 +69,14 @@ export const AppRoutes = () => {
           />
           <Route
             path={`${COMPANY_BASE_ROUTE}${DISPATCHERS}`}
+            element={<DispatchersPage />}
+          />
+          <Route
+            path={`${COMPANY_BASE_ROUTE}${DISPATCHER_REGISTRATION}`}
+            element={<DispatcherRegistrationPage />}
+          />
+          <Route
+            path={`${COMPANY_BASE_ROUTE}${DISPATCHER_EDITOR}`}
             element={<DispatcherRegistrationPage />}
           />
           <Route

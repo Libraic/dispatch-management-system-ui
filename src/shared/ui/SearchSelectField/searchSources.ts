@@ -1,3 +1,4 @@
+import type { GetDispatcherByCriteriaResponse } from "#/features/dispatchers/api/dispatcher.api.types";
 import {
   DISPATCHERS_BASE_URL,
   TRAILERS_BASE_URL,
@@ -6,7 +7,6 @@ import {
 import type { SearchSource } from "#/shared/ui/SearchSelectField/SearchSelectField.types";
 import type { TruckData } from "#/features/trucks/types/truck-api-response-types";
 import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
-import type { DispatcherData } from "#/features/dispatchers/types/dispatcher-api-response-types";
 
 export const TRUCK_SEARCH_SOURCE: SearchSource<TruckData> = {
   endpoint: TRUCKS_BASE_URL,
@@ -22,9 +22,10 @@ export const TRAILER_SEARCH_SOURCE: SearchSource<TrailerData> = {
   getOptionLabel: (trailer) => trailer.trailerNumber,
 };
 
-export const DISPATCHER_SEARCH_SOURCE: SearchSource<DispatcherData> = {
-  endpoint: DISPATCHERS_BASE_URL,
-  searchField: "name",
-  getOptionKey: (dispatcher) => dispatcher.uuid,
-  getOptionLabel: (dispatcher) => dispatcher.name,
-};
+export const DISPATCHER_SEARCH_SOURCE: SearchSource<GetDispatcherByCriteriaResponse> =
+  {
+    endpoint: DISPATCHERS_BASE_URL,
+    searchField: "name",
+    getOptionKey: (dispatcher) => dispatcher.id,
+    getOptionLabel: (dispatcher) => dispatcher.name,
+  };

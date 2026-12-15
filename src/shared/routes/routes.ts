@@ -16,6 +16,10 @@ export const getDriverEditorRoute = (driverId: string) =>
   `/driver/${encodeURIComponent(driverId)}`;
 
 export const DISPATCHERS = "/dispatchers";
+export const DISPATCHER_REGISTRATION = "/dispatcher/registration";
+export const DISPATCHER_EDITOR = "/dispatcher/:dispatcherId";
+export const getDispatcherEditorRoute = (dispatcherId: string) =>
+  `/dispatcher/${encodeURIComponent(dispatcherId)}`;
 
 export const LOADS = "/loads";
 

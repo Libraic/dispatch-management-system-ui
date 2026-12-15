@@ -207,7 +207,7 @@ export const DriverRegistrationPage = () => {
                   setDriverRegistrationData((prev) => ({
                     ...prev,
                     dispatcherAssignmentData: {
-                      uuid: dispatcher.uuid,
+                      uuid: dispatcher.id,
                       name: dispatcher.name,
                     },
                   }))
