@@ -3,7 +3,6 @@ import type {
   CreateDriverRequest,
   GetDriverByIdResponse,
 } from "#/features/drivers/api/api.types";
-import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
 
 export const createCreateDriverRequestFromDriverRegistrationData = (
   driverRegistrationData: DriverRegistrationData,
@@ -14,9 +13,7 @@ export const createCreateDriverRequestFromDriverRegistrationData = (
     firstName: driverRegistrationData.firstName,
     lastName: driverRegistrationData.lastName,
     phoneCountryCode: driverRegistrationData.phoneCountryCode,
-    phoneNumber: driverRegistrationData.phoneNumber
-      ? cleanPhoneNumber(driverRegistrationData.phoneNumber)
-      : undefined,
+    phoneNumber: driverRegistrationData.phoneNumber,
     email: driverRegistrationData.email,
     companyUuid: companyUuid,
     trailerUuid: driverRegistrationData.trailerAssignmentData?.trailerUuid,

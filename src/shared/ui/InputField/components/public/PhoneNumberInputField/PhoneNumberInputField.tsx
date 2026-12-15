@@ -17,6 +17,7 @@ type PhoneNumberInputFieldProps = {
   isMandatory?: boolean;
   errorMessage?: string;
   onCountryChange: (country: PhoneCountry) => void;
+  /** Receives digits only, without formatting. */
   onPhoneNumberChange: (phoneNumber: string) => void;
 };
 
@@ -44,8 +45,12 @@ export const PhoneNumberInputField: FC<PhoneNumberInputFieldProps> = ({
     return () => document.removeEventListener("mousedown", closeOnOutsideClick);
   }, [isCountryListOpen]);
 
+  const formattedPhoneNumber = formatPhoneNumberInGroups(
+    phoneNumber ?? BLANK_STRING,
+    country.maxDigits,
+  );
+
   const isHighlighted = isFocused || isCountryListOpen;
-  // The error border is slightly thinner, so the red reads less heavy.
   const borderColor = errorMessage
     ? "border-[1.5px] border-error-red"
     : isHighlighted
@@ -99,12 +104,14 @@ export const PhoneNumberInputField: FC<PhoneNumberInputFieldProps> = ({
             autoComplete="off"
             name="phone-number"
             placeholder={isFocused ? BLANK_STRING : country.placeholder}
-            value={phoneNumber ?? BLANK_STRING}
+            value={formattedPhoneNumber}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
               onPhoneNumberChange(
-                formatPhoneNumberInGroups(e.target.value, country.maxDigits),
+                e.target.value
+                  .replace(/\D/g, BLANK_STRING)
+                  .slice(0, country.maxDigits),
               )
             }
           />
