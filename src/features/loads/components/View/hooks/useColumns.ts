@@ -19,7 +19,7 @@ export const useColumns = () => {
     };
 
     void getColumns();
-  }, []);
+  }, [showToast]);
 
   return columns;
 };
