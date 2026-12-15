@@ -2,11 +2,11 @@ import {
   VEHICLE_MAINTENANCE_BASE_URL,
   VEHICLE_MAINTENANCE_RELATIONS_URL,
 } from "#/shared/api/constants/apiPaths.constants";
-import type { UpsertVehicleMaintenanceRecordRequest } from "#/features/planner/types/vehicle-maintenance-api-request-types";
+import type { UpsertVehicleMaintenanceRecordRequest } from "#/features/planner/types/vehicleMaintenanceApiRequestTypes";
 import type {
   GetVehicleMaintenanceResponse,
   UpsertVehicleMaintenanceRecordResponse,
-} from "#/features/planner/types/vehicle-maintenance-api-response-types";
+} from "#/features/planner/types/vehicleMaintenanceApiResponseTypes";
 import type { ApiResponse, NoContentResponse } from "#/shared/types/api.types";
 import api from "#/shared/api/client/apiClient";
 

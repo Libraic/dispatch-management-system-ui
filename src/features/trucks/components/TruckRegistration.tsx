@@ -4,12 +4,12 @@ import { TextualInputField } from "#/shared/ui/InputField/components/public/Text
 import type {
   TruckRegistrationData,
   TruckRegistrationError,
-} from "#/features/trucks/types/truck-registration-types";
+} from "#/features/trucks/types/truckRegistrationTypes";
 import {
   getBlankTruckRegistrationErrors,
   setTruckDataField,
-} from "#/features/trucks/utils/truck-utils";
-import { validateTruckRegistrationData } from "#/features/trucks/validators/truck-validators";
+} from "#/features/trucks/utils/truckUtils";
+import { validateTruckRegistrationData } from "#/features/trucks/validators/truckValidators";
 import { getTruckById, upsertTruck } from "#/features/trucks/api/trucks.api";
 import { createTruckRegistrationDataFromGetTruckByIdResponse } from "#/features/trucks/mappers/truckRegistration.mapper";
 import { TruckProfileRenderer } from "#/features/trucks/components/TruckProfileRenderer";

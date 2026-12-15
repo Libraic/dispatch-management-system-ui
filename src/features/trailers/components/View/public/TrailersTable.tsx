@@ -2,8 +2,8 @@ import * as React from "react";
 import {
   TRAILERS_VIEW_COLUMNS,
   TRAILERS_VIEW_COLUMNS_LAYOUT,
-} from "#/features/trailers/constants/trailers-table-constants";
-import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
+} from "#/features/trailers/constants/trailersTableConstants";
+import type { TrailerData } from "#/features/trailers/types/trailerApiResponseTypes";
 import { TrailersTableContent } from "#/features/trailers/components/View/internal/TrailerTableContent";
 import type { Page } from "#/shared/types/api.types";
 

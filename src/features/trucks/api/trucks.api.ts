@@ -1,11 +1,11 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
-import { filterByCompany } from "#/shared/utils/api-query-utils";
+import { filterByCompany } from "#/shared/utils/apiQueryUtils";
 import { TRUCKS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
-import type { TruckData } from "#/features/trucks/types/truck-api-response-types";
+import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
 
 import type { ApiResponse, Page } from "#/shared/types/api.types";
-import { getUpsertTruckRequest } from "#/features/trucks/utils/truck-utils";
-import type { TruckRegistrationData } from "#/features/trucks/types/truck-registration-types";
+import { getUpsertTruckRequest } from "#/features/trucks/utils/truckUtils";
+import type { TruckRegistrationData } from "#/features/trucks/types/truckRegistrationTypes";
 import type {
   GetTruckByIdResponse,
   UpsertTruckResponse,

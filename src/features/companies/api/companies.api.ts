@@ -15,9 +15,9 @@ import {
   COMPANY_REGISTRATION_URL,
   COMPANY_TOKEN_REGISTRATION_VALIDATION,
 } from "#/shared/api/constants/apiPaths.constants";
-import type { CompanyData } from "#/features/companies/types/company-api-response-types";
-import { createCreateCompanyRequestFromCompanyRegistrationData } from "#/features/companies/utils/company-registration-utils";
-import type { CompanyRegistrationData } from "#/features/companies/types/company-registration-data";
+import type { CompanyData } from "#/features/companies/types/companyApiResponseTypes";
+import { createCreateCompanyRequestFromCompanyRegistrationData } from "#/features/companies/utils/companyRegistrationUtils";
+import type { CompanyRegistrationData } from "#/features/companies/types/companyRegistrationData";
 import api from "#/shared/api/client/apiClient";
 import type { AuthenticationResponse } from "#/features/authentication/api/api.types";
 

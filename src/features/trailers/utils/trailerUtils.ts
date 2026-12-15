@@ -1,10 +1,10 @@
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import * as React from "react";
 import {
   type TrailerRegistrationData,
   type TrailerRegistrationError,
-} from "#/features/trailers/types/trailer-registration-types";
-import type { UpsertTrailerRequest } from "#/features/trailers/types/trailer-api-request-types";
+} from "#/features/trailers/types/trailerRegistrationTypes";
+import type { UpsertTrailerRequest } from "#/features/trailers/types/trailerApiRequestTypes";
 
 export const getBlankTrailerRegistrationErrors =
   (): TrailerRegistrationError => {

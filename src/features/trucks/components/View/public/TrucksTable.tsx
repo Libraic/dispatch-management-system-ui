@@ -2,8 +2,8 @@ import * as React from "react";
 import {
   TRUCKS_VIEW_COLUMNS,
   TRUCKS_VIEW_COLUMNS_LAYOUT,
-} from "#/features/trucks/constants/trucks-table-constants";
-import type { TruckData } from "#/features/trucks/types/truck-api-response-types";
+} from "#/features/trucks/constants/trucksTableConstants";
+import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
 import { TrucksTableContent } from "#/features/trucks/components/View/internal/TrucksTableContent";
 import type { Page } from "#/shared/types/api.types";
 

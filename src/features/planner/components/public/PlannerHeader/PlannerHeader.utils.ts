@@ -1,4 +1,4 @@
-import { BLANK_SPACE, HYPHEN } from "#/shared/constants/global-constants";
+import { BLANK_SPACE, HYPHEN } from "#/shared/constants/globalConstants";
 
 export const isoDaysToPlannerHeaderDays = (days: string[]) =>
   days.map((day) => {

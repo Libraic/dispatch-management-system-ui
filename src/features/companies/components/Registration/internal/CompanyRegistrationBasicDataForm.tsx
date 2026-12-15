@@ -1,6 +1,6 @@
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
-import { setCompanyStringField } from "#/features/companies/utils/company-registration-utils";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { setCompanyStringField } from "#/features/companies/utils/companyRegistrationUtils";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { useContext } from "react";
 import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
 

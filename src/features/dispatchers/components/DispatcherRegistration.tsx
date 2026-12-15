@@ -15,7 +15,7 @@ import { DispatcherProfileRenderer } from "#/features/dispatchers/components/Dis
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
-import { setObjectStringField } from "#/shared/utils/registration-utils";
+import { setObjectStringField } from "#/shared/utils/registrationUtils";
 import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
 import {
   DEFAULT_PHONE_COUNTRY,

@@ -1,12 +1,12 @@
 import type {
   CompanyRegistrationData,
   CompanyRegistrationError,
-} from "#/features/companies/types/company-registration-data";
+} from "#/features/companies/types/companyRegistrationData";
 import {
   validateEmail,
   validateMandatoryField,
   validatePassword,
-} from "#/shared/utils/registration-utils";
+} from "#/shared/utils/registrationUtils";
 
 export const getCompanyRegistrationErrors = (
   companyRegistrationData: CompanyRegistrationData,

@@ -1,6 +1,6 @@
 import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
 import { TEXT_NORMAL_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
-import { PIPE } from "#/shared/constants/global-constants";
+import { PIPE } from "#/shared/constants/globalConstants";
 import React from "react";
 
 const loadCreationTypes: LoadCreationType[] = ["Ingestion", "Manual"];

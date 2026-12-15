@@ -2,7 +2,7 @@ import { type ChangeEvent, type FC, useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
 import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { Z_INDEX_6 } from "#/shared/constants/tailwind/tailwindLayout.constants";
 import {
   PHONE_COUNTRIES,

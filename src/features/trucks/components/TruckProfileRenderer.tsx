@@ -10,7 +10,7 @@ import {
   Truck,
   Weight,
 } from "lucide-react";
-import type { TruckRegistrationData } from "#/features/trucks/types/truck-registration-types";
+import type { TruckRegistrationData } from "#/features/trucks/types/truckRegistrationTypes";
 
 type ProfileDetail = {
   label: string;

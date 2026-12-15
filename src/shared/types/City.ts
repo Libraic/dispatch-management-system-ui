@@ -1,5 +1,5 @@
 import type { Renderable } from "./Renderable";
-import type { GetCityAndStateResponse } from "#/shared/types/city-api-responses";
+import type { GetCityAndStateResponse } from "#/shared/types/cityApiResponses";
 
 export class City implements Renderable {
   zip: string;

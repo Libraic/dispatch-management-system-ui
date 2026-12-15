@@ -2,14 +2,14 @@ import type {
   DispatchingRelation,
   DriverWorkforce,
   Time,
-} from "#/features/planner/types/planner-types";
-import { HYPHEN } from "#/shared/constants/global-constants";
-import { DEFAULT_LOCALE, WEEKDAYS } from "#/shared/constants/date-constants";
+} from "#/features/planner/types/plannerTypes";
+import { HYPHEN } from "#/shared/constants/globalConstants";
+import { DEFAULT_LOCALE, WEEKDAYS } from "#/shared/constants/dateConstants";
 import {
   DAY_CELL_WIDTH,
   METADATA_WIDTH,
-} from "#/features/planner/constants/planner-constants";
-import { timeToHHmm } from "#/shared/types/time-types";
+} from "#/features/planner/constants/plannerConstants";
+import { timeToHHmm } from "#/shared/types/timeTypes";
 import { Temporal } from "@js-temporal/polyfill";
 
 export const updateDriverField = <K extends keyof DriverWorkforce>(

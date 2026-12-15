@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useImperativeHandle } from "react";
 import type {
   SchedulableFormProps,
   SubmitSuccess,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import {
   getStartingPointLocation,
   ingestDocument,

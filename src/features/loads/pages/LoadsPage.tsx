@@ -5,14 +5,14 @@ import { usePagination } from "#/shared/hooks/usePagination";
 import { getLoads } from "#/features/planner/api/loads.api";
 import type { LoadsTableContextData } from "#/features/loads/context/context.types";
 import { TableHeader } from "#/shared/ui/Table/public/TableHeader";
-import { LOADS_PAGE_HEADER } from "#/shared/constants/header-constants";
+import { LOADS_PAGE_HEADER } from "#/shared/constants/headerConstants";
 import { PLANNER } from "#/shared/routes/routes";
 import { PaginationBar } from "#/shared/ui/PaginationBar/public/PaginationBar";
 import { LoadsTableContext } from "#/features/loads/context/LoadsTableContext";
 import { LoadsTable } from "#/features/loads/components/View/ui/LoadsTable";
 import type { Load } from "#/features/loads/components/View/view.types";
 import { useColumns } from "#/features/loads/components/View/hooks/useColumns";
-import { BLANK_SPACE, BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_SPACE, BLANK_STRING } from "#/shared/constants/globalConstants";
 import type { Column } from "#/shared/types/view.types";
 
 export const LoadsPage = () => {

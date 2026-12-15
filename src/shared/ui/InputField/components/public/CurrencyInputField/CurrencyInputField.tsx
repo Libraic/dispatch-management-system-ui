@@ -1,5 +1,5 @@
 import * as React from "react";
-import { BLANK_STRING, DOLLAR_SIGN } from "#/shared/constants/global-constants";
+import { BLANK_STRING, DOLLAR_SIGN } from "#/shared/constants/globalConstants";
 import { InputField } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputField";
 import { formatStringNumber } from "#/shared/ui/InputField/utils/InputField.utils";
 import { sanitizeCurrency } from "#/shared/ui/InputField/components/public/CurrencyInputField/CurrencyInputField.utils";

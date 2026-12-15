@@ -1,5 +1,5 @@
 import type { Renderable } from "#/shared/types/Renderable";
-import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
+import type { TrailerData } from "#/features/trailers/types/trailerApiResponseTypes";
 
 export class Trailer implements Renderable {
   trailerNumber: string;

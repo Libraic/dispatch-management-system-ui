@@ -2,10 +2,10 @@ import type {
   DaysOffPeriodData,
   DispatchingRelation,
   DriverWorkforce,
-} from "#/features/planner/types/planner-types";
-import { updateDriverField } from "./planner-utils";
-import { getCurrentDay } from "#/shared/utils/date-utils";
-import type { GetDaysOffPeriodResponse } from "#/features/planner/types/days-off-api-response-types";
+} from "#/features/planner/types/plannerTypes";
+import { updateDriverField } from "./plannerUtils";
+import { getCurrentDay } from "#/shared/utils/dateUtils";
+import type { GetDaysOffPeriodResponse } from "#/features/planner/types/daysOffApiResponseTypes";
 
 export const changeDaysOffPeriodData = (
   prevDispatchingRelations: DispatchingRelation[],

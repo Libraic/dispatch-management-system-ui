@@ -2,11 +2,11 @@ import {
   DAYS_OFF_BASE_URL,
   DAYS_OFF_RELATIONS_URL,
 } from "#/shared/api/constants/apiPaths.constants";
-import type { UpsertDayOffPeriodRequest } from "#/features/planner/types/days-off-api-request-types";
+import type { UpsertDayOffPeriodRequest } from "#/features/planner/types/daysOffApiRequestTypes";
 import type {
   GetDaysOffPeriodResponse,
   UpsertDaysOffPeriodResponse,
-} from "#/features/planner/types/days-off-api-response-types";
+} from "#/features/planner/types/daysOffApiResponseTypes";
 import type { ApiResponse, NoContentResponse } from "#/shared/types/api.types";
 import api from "#/shared/api/client/apiClient";
 

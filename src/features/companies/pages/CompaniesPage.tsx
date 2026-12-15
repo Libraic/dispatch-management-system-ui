@@ -4,12 +4,12 @@ import {
   getNameInitials,
   getPropertySafe,
   getSpentDays,
-} from "#/features/companies/utils/companies-list-utils";
+} from "#/features/companies/utils/companiesListUtils";
 import { HomeButton } from "#/features/companies/components/Companies/HomeButton";
 import { HOVER_BACKGROUND_NORMAL_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 import { getCompanies } from "#/features/companies/api/companies.api";
 import { usePage } from "#/shared/hooks/usePage";
-import type { CompanyData } from "#/features/companies/types/company-api-response-types";
+import type { CompanyData } from "#/features/companies/types/companyApiResponseTypes";
 
 export const CompaniesPage = () => {
   const navigate = useNavigate();

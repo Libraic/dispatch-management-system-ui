@@ -1,22 +1,22 @@
 import {
   type DriverWorkforce,
   type VehicleMaintenanceData,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import React, { useContext } from "react";
 import { SchedulableModal } from "#/features/planner/components/internal/forms/SchedulableModal";
 import { useActivator } from "#/shared/hooks/useActivator";
 import { useToast } from "#/shared/ui/Toast/useToast";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
-import { getStartingPointAndWidthOfBlock } from "#/features/planner/utils/planner-utils";
+import { getStartingPointAndWidthOfBlock } from "#/features/planner/utils/plannerUtils";
 import {
   deleteVehicleMaintenanceRecordByUuid,
   getVehicleMaintenanceData,
 } from "#/features/planner/api/vehicleMaintenanceService";
-import { getDeleteOption } from "#/shared/utils/context-menu-utils";
+import { getDeleteOption } from "#/shared/utils/contextMenuUtils";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
-import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/features/planner/utils/vehicle-maintenance-utils";
+import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/features/planner/utils/vehicleMaintenanceUtils";
 import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 
 export const VehicleMaintenanceBlock: React.FC<{

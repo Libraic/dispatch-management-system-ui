@@ -1,6 +1,6 @@
 import React from "react";
 import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 
 type ContextMenuActionProps = {
   item: ContextMenuActionItem;

@@ -1,6 +1,6 @@
 import { DaysOffPeriodBlock } from "#/features/planner/components/internal/blocks/DaysOffPeriodBlock";
 import React from "react";
-import type { DriverWorkforce } from "#/features/planner/types/planner-types";
+import type { DriverWorkforce } from "#/features/planner/types/plannerTypes";
 
 export const DaysOffBlocksRenderer: React.FC<{
   workforce: DriverWorkforce;

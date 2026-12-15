@@ -1,6 +1,6 @@
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
-import { COMPANY_EMAIL_PLACEHOLDER } from "#/shared/constants/placeholder-constants";
-import { setCompanyStringField } from "#/features/companies/utils/company-registration-utils";
+import { COMPANY_EMAIL_PLACEHOLDER } from "#/shared/constants/placeholderConstants";
+import { setCompanyStringField } from "#/features/companies/utils/companyRegistrationUtils";
 import { useContext } from "react";
 import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
 import { PasswordInputField } from "#/shared/ui/InputField/components/public/PasswordInputField";

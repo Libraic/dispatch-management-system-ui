@@ -1,5 +1,5 @@
 import type { Renderable } from "#/shared/types/Renderable";
-import { Entity, type SearchFilter } from "#/shared/types/api-query-types";
+import { Entity, type SearchFilter } from "#/shared/types/apiQueryTypes";
 import { BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 
 export type LiveSearchEndpointConfig = {

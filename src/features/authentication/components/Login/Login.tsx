@@ -4,7 +4,7 @@ import type {
   LoginData,
   LoginError,
 } from "#/features/authentication/components/Login/Login.types";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { PasswordInputField } from "#/shared/ui/InputField/components/public/PasswordInputField";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import {

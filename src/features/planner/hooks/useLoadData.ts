@@ -3,7 +3,7 @@ import type {
   DriverWorkforce,
   LoadData,
   LoadDataError,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
 import { getBlankLoadData } from "#/features/planner/utils/loads.utils";
 

@@ -1,12 +1,12 @@
 import React, { useContext } from "react";
 import { useActivator } from "#/shared/hooks/useActivator";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
 import {
   getChangeStatusOptions,
   getDeleteOption,
-} from "#/shared/utils/context-menu-utils";
+} from "#/shared/utils/contextMenuUtils";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
 import { SchedulableModal } from "#/features/planner/components/internal/forms/SchedulableModal";
 import { LOAD_STATUS_COLORS } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.constants";

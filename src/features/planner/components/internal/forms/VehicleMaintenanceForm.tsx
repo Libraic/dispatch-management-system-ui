@@ -6,15 +6,15 @@ import type {
   SubmitSuccess,
   VehicleMaintenanceData,
   VehicleMaintenanceErrors,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import { LiveSearchInputField } from "#/shared/ui/LiveSearchInputField/public/LiveSearchInputField/LiveSearchInputField";
 import type { Renderable } from "#/shared/types/Renderable";
-import { Entity } from "#/shared/types/api-query-types";
+import { Entity } from "#/shared/types/apiQueryTypes";
 import { City } from "#/shared/types/City";
 import { DateSelectorField } from "#/shared/ui/Selectors/DateSelectorField";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
-import { getBlankVehicleMaintenanceData } from "#/features/planner/utils/vehicle-maintenance-utils";
+import { getBlankVehicleMaintenanceData } from "#/features/planner/utils/vehicleMaintenanceUtils";
 import { LOCATION_REQUIRED } from "#/features/planner/constants/validationMessages.constants";
 
 const getInitialData = (

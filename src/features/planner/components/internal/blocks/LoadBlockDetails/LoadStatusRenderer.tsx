@@ -1,4 +1,4 @@
-import type { LoadStatus } from "#/features/planner/types/planner-types";
+import type { LoadStatus } from "#/features/planner/types/plannerTypes";
 import React from "react";
 
 type LoadStatusRendererProps = {

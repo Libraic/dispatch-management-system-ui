@@ -8,7 +8,7 @@ import {
 } from "react";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
 import { TimeSelector } from "#/shared/ui/TimePicker/internal/TimeSelector";
-import type { Time } from "#/features/planner/types/planner-types";
+import type { Time } from "#/features/planner/types/plannerTypes";
 import { useTimePartNavigation } from "#/shared/ui/TimePicker/public/useTimePartNavigation";
 import { TimeRenderer } from "#/shared/ui/TimePicker/internal/TimeRenderer";
 

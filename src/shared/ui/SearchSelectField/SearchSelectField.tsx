@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
 import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { DEFAULT_PAGE_SIZE } from "#/shared/api/constants/api.constants";
 import { Z_INDEX_6 } from "#/shared/constants/tailwind/tailwindLayout.constants";
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 import type { SearchSource } from "#/shared/ui/SearchSelectField/SearchSelectField.types";
 import { useSearchOptions } from "#/shared/ui/SearchSelectField/useSearchOptions";
 

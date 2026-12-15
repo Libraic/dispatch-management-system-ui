@@ -3,7 +3,7 @@ import type {
   DriverWorkforce,
   LoadData,
   VehicleMaintenanceData,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import type { DriverData } from "#/features/drivers/api/api.types";
 
 export type DispatchingContextData = {

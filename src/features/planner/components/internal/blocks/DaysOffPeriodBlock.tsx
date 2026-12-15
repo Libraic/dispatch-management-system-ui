@@ -1,22 +1,22 @@
-import { getStartingPointAndWidthOfBlock } from "#/features/planner/utils/planner-utils";
+import { getStartingPointAndWidthOfBlock } from "#/features/planner/utils/plannerUtils";
 import { useActivator } from "#/shared/hooks/useActivator";
 import { useToast } from "#/shared/ui/Toast/useToast";
 import React, { useContext } from "react";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
-import { getDeleteOption } from "#/shared/utils/context-menu-utils";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
+import { getDeleteOption } from "#/shared/utils/contextMenuUtils";
 import { SchedulableModal } from "#/features/planner/components/internal/forms/SchedulableModal";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
 import type {
   DaysOffPeriodData,
   DriverWorkforce,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import {
   deleteDaysOffPeriodByUuid,
   getDaysOffPeriodData,
 } from "#/features/planner/api/daysOffService";
-import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/features/planner/utils/days-off-utils";
+import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/features/planner/utils/daysOffUtils";
 import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 
 export const DaysOffPeriodBlock: React.FC<{

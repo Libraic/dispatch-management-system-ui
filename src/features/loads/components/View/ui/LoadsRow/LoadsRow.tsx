@@ -8,7 +8,7 @@ import type { Load } from "#/features/loads/components/View/view.types";
 import { LoadsTableContext } from "#/features/loads/context/LoadsTableContext";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { STYLES } from "#/features/loads/components/View/ui/LoadsRow/LoadsRow.constants";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { Checkbox } from "#/shared/ui/Checkbox/Checkbox";
 
 type LoadsRowProps = {

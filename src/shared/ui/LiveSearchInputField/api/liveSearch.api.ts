@@ -1,10 +1,10 @@
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 import {
   LIKE_CLAUSE,
   PAGE,
   SIZE,
 } from "#/shared/api/constants/apiQuery.constants";
-import { BLANK_STRING, COLON } from "#/shared/constants/global-constants";
+import { BLANK_STRING, COLON } from "#/shared/constants/globalConstants";
 import type { ApiResponse, Page } from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import api from "#/shared/api/client/apiClient";

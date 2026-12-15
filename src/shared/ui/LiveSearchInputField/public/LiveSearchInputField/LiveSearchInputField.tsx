@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BLANK_STRING, EMPTY_ARRAY } from "#/shared/constants/global-constants";
+import { BLANK_STRING, EMPTY_ARRAY } from "#/shared/constants/globalConstants";
 import type { Renderable } from "#/shared/types/Renderable";
 import { useLiveSearch } from "#/shared/ui/LiveSearchInputField/public/LiveSearchInputField/useLiveSearch";
 import { useUnfocus } from "#/shared/hooks/useUnfocus";

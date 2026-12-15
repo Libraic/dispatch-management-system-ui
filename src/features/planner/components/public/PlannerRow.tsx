@@ -1,10 +1,10 @@
 import { useActivator } from "#/shared/hooks/useActivator";
 import React from "react";
-import type { DispatchingRelation } from "#/features/planner/types/planner-types";
-import { BLANK_SPACE } from "#/shared/constants/global-constants";
+import type { DispatchingRelation } from "#/features/planner/types/plannerTypes";
+import { BLANK_SPACE } from "#/shared/constants/globalConstants";
 import { DispatcherRow } from "#/features/planner/components/internal/rows/DispatcherRow";
 import { PlannerWorkforceRow } from "#/features/planner/components/internal/rows/PlannerWorkforceRow";
-import { generateUuid } from "#/shared/utils/general-utils";
+import { generateUuid } from "#/shared/utils/generalUtils";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
 import type { DispatchingContextData } from "#/features/planner/context/DispatchingContextData";
 import { useDispatchingRelationActions } from "#/features/planner/hooks/useDispatchingRelationActions";

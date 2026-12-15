@@ -5,8 +5,8 @@ import {
   DOLLAR_SIGN,
   HYPHEN,
   OPEN_BRACKET,
-} from "#/shared/constants/global-constants";
-import { DEFAULT_LOCALE } from "#/shared/constants/date-constants";
+} from "#/shared/constants/globalConstants";
+import { DEFAULT_LOCALE } from "#/shared/constants/dateConstants";
 
 export const cleanPhoneNumber = (phoneNumber: string) => {
   return phoneNumber.replace(/[()\s-]/g, BLANK_STRING);

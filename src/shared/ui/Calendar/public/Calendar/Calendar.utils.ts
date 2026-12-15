@@ -3,7 +3,7 @@ import {
   type CalendarUnitType,
   CalendarUnitTypes,
 } from "#/shared/ui/Calendar/public/Calendar/Calendar.types";
-import type { DayOfMonth } from "#/shared/types/date-types";
+import type { DayOfMonth } from "#/shared/types/dateTypes";
 
 export const getDatesForTheTimeline = (
   timeline: CalendarTimeline,

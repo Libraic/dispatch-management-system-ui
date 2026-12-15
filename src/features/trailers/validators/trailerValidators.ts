@@ -1,8 +1,8 @@
 import type {
   TrailerRegistrationData,
   TrailerRegistrationError,
-} from "#/features/trailers/types/trailer-registration-types";
-import { getBlankTrailerRegistrationErrors } from "#/features/trailers/utils/trailer-utils";
+} from "#/features/trailers/types/trailerRegistrationTypes";
+import { getBlankTrailerRegistrationErrors } from "#/features/trailers/utils/trailerUtils";
 import {
   EQUIPMENT_SIZE_INVALID,
   EQUIPMENT_SIZE_IS_MANDATORY,
@@ -13,7 +13,7 @@ import {
   TRAILER_NUMBER_IS_MANDATORY,
   TRAILER_YEAR_INVALID,
   VIN_NUMBER_IS_MANDATORY,
-} from "#/shared/constants/error-message-constants";
+} from "#/shared/constants/errorMessageConstants";
 
 const isPositiveNumber = (value: string) => Number(value) > 0;
 

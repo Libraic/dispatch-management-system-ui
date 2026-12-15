@@ -1,5 +1,5 @@
 import type { GetTrailerByIdResponse } from "#/features/trailers/api/trailer.api.types";
-import type { TrailerRegistrationData } from "#/features/trailers/types/trailer-registration-types";
+import type { TrailerRegistrationData } from "#/features/trailers/types/trailerRegistrationTypes";
 
 const toOptionalString = (value?: number) =>
   value === undefined || value === null ? undefined : String(value);

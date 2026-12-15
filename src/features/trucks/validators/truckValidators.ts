@@ -1,14 +1,14 @@
-import { getBlankTruckRegistrationErrors } from "#/features/trucks/utils/truck-utils";
+import { getBlankTruckRegistrationErrors } from "#/features/trucks/utils/truckUtils";
 import {
   TRUCK_NUMBER_IS_MANDATORY,
   TRUCK_WEIGHT_INVALID,
   TRUCK_YEAR_INVALID,
   VIN_NUMBER_IS_MANDATORY,
-} from "#/shared/constants/error-message-constants";
+} from "#/shared/constants/errorMessageConstants";
 import type {
   TruckRegistrationData,
   TruckRegistrationError,
-} from "#/features/trucks/types/truck-registration-types";
+} from "#/features/trucks/types/truckRegistrationTypes";
 
 const isPositiveNumber = (value: string) => Number(value) > 0;
 

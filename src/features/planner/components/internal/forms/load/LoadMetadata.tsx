@@ -1,4 +1,4 @@
-import { setObjectStringField } from "#/shared/utils/registration-utils";
+import { setObjectStringField } from "#/shared/utils/registrationUtils";
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 import { useContext } from "react";
 import { LoadContext } from "#/features/planner/context/LoadContext";

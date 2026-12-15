@@ -1,6 +1,6 @@
 import { useOnClickOutside } from "#/shared/hooks/useClickOutside";
 import React, { useLayoutEffect, useRef, useState } from "react";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 import { ContextMenuAction } from "#/shared/ui/ContextMenu/internal/ContextMenuAction";
 
 type ContextMenuProps = {

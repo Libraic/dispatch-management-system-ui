@@ -5,7 +5,7 @@ import type {
 import {
   validateMandatoryField,
   validatePhoneNumber,
-} from "#/shared/utils/registration-utils";
+} from "#/shared/utils/registrationUtils";
 
 /**
  * Validates everything the registration form needs; an empty object means the dispatcher can be saved.

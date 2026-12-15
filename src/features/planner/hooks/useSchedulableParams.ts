@@ -1,6 +1,6 @@
 import { useCallback, useContext, useRef, useState } from "react";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
-import type { CalendarBookFormHandler } from "#/features/planner/types/planner-types";
+import type { CalendarBookFormHandler } from "#/features/planner/types/plannerTypes";
 
 export const useSchedulableParams = (deactivateFn: () => void) => {
   const [isSubmitting, setIsSubmitting] = useState(false);

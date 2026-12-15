@@ -11,7 +11,7 @@ import {
   Ruler,
   Weight,
 } from "lucide-react";
-import type { TrailerRegistrationData } from "#/features/trailers/types/trailer-registration-types";
+import type { TrailerRegistrationData } from "#/features/trailers/types/trailerRegistrationTypes";
 
 type ProfileDetail = {
   label: string;

@@ -7,7 +7,7 @@ import { getDispatcherEditorRoute } from "#/shared/routes/routes";
 import type { GetDispatcherByCriteriaResponse } from "#/features/dispatchers/api/dispatcher.api.types";
 import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
 import { PHONE_COUNTRIES } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
-import { BLANK_SPACE } from "#/shared/constants/global-constants";
+import { BLANK_SPACE } from "#/shared/constants/globalConstants";
 
 type DispatcherRowProps = {
   dispatcher: GetDispatcherByCriteriaResponse;

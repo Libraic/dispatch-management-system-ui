@@ -2,8 +2,8 @@ import * as React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getTrailerEditorRoute } from "#/shared/routes/routes";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
-import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
-import { TRAILERS_VIEW_COLUMNS_LAYOUT } from "#/features/trailers/constants/trailers-table-constants";
+import type { TrailerData } from "#/features/trailers/types/trailerApiResponseTypes";
+import { TRAILERS_VIEW_COLUMNS_LAYOUT } from "#/features/trailers/constants/trailersTableConstants";
 import type { Page } from "#/shared/types/api.types";
 
 export const TrailersTableContent: React.FC<{

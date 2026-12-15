@@ -1,10 +1,10 @@
 import type {
   CompanyRegistrationData,
   CreateCompanyRequest,
-} from "#/features/companies/types/company-registration-data";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+} from "#/features/companies/types/companyRegistrationData";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import * as React from "react";
-import { getCurrentDay } from "#/shared/utils/date-utils";
+import { getCurrentDay } from "#/shared/utils/dateUtils";
 import { DEFAULT_TIMEZONE_DATA } from "#/features/companies/components/CompanySettings/TimezoneSettings/TimezoneSettings.constants";
 
 export const getBlankCompanyRegistrationData = (): CompanyRegistrationData => {

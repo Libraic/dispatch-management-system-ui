@@ -10,7 +10,7 @@ import {
   CalendarUnitTypes,
   type WeekIndexer,
 } from "#/shared/ui/Calendar/public/Calendar/Calendar.types";
-import type { DayOfMonth } from "#/shared/types/date-types";
+import type { DayOfMonth } from "#/shared/types/dateTypes";
 
 type CalendarBodyProps = {
   unitType: CalendarUnitType;

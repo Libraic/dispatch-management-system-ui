@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import type { DriverWorkforce } from "#/features/planner/types/planner-types";
+import type { DriverWorkforce } from "#/features/planner/types/plannerTypes";
 import { PlannerCalendarCell } from "#/features/planner/components/internal/PlannerCalendarCell";
 import { TABLE_BORDER_BASE_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 import clsx from "clsx";
@@ -7,7 +7,7 @@ import {
   PLANNER_GRID_LAYOUT,
   PLANNER_ROW_HEIGHT,
   PLANNER_TEXT_SIZE,
-} from "#/features/planner/constants/planner-constants";
+} from "#/features/planner/constants/plannerConstants";
 import { DriverRowMetadata } from "#/features/planner/components/internal/DriverRowMetadata";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
 import { LoadBlocksRenderer } from "./LoadBlocksRenderer";

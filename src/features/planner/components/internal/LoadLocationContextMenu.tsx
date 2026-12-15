@@ -3,13 +3,13 @@ import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
 import type {
   LoadLocationData,
   LocationLabel,
-} from "#/features/planner/types/planner-types";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+} from "#/features/planner/types/plannerTypes";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
 import { createPortal } from "react-dom";
 import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 import { LoadContext } from "#/features/planner/context/LoadContext";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 
 const iconsResources: Record<LocationLabel, string> = {
   "Pick Up": "box",

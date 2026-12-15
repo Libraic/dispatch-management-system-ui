@@ -1,5 +1,5 @@
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
-import { type LoadStatus } from "#/features/planner/types/planner-types";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
+import { type LoadStatus } from "#/features/planner/types/plannerTypes";
 
 export const getDeleteOption = (action: () => void): ContextMenuActionItem => {
   return {

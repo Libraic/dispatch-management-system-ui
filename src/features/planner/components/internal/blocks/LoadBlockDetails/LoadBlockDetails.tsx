@@ -1,8 +1,8 @@
 import React from "react";
 import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { LoadStatusRenderer } from "#/features/planner/components/internal/blocks/LoadBlockDetails/LoadStatusRenderer";
-import type { LoadData } from "#/features/planner/types/planner-types";
+import type { LoadData } from "#/features/planner/types/plannerTypes";
 import type { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
 
 type LoadBlockDetailsProps = {

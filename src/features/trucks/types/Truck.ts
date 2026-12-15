@@ -1,5 +1,5 @@
 import type { Renderable } from "#/shared/types/Renderable";
-import type { TruckData } from "#/features/trucks/types/truck-api-response-types";
+import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
 
 export class Truck implements Renderable {
   uuid: string;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import type { ToastData, ToastType } from "#/shared/ui/Toast/types";
 
 export const useToast = (): ToastData => {

@@ -17,14 +17,14 @@ import { createDriverRegistrationDataFromGetDriverByIdResponse } from "#/feature
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
-import { setObjectStringField } from "#/shared/utils/registration-utils";
+import { setObjectStringField } from "#/shared/utils/registrationUtils";
 import { SearchSelectField } from "#/shared/ui/SearchSelectField/SearchSelectField";
 import {
   DISPATCHER_SEARCH_SOURCE,
   TRAILER_SEARCH_SOURCE,
   TRUCK_SEARCH_SOURCE,
 } from "#/shared/ui/SearchSelectField/searchSources";
-import { filterByCompany } from "#/shared/utils/api-query-utils";
+import { filterByCompany } from "#/shared/utils/apiQueryUtils";
 import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
 import {
   DEFAULT_PHONE_COUNTRY,

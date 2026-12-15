@@ -1,14 +1,14 @@
-import { MONTHS, WEEKDAYS } from "#/shared/constants/date-constants";
+import { MONTHS, WEEKDAYS } from "#/shared/constants/dateConstants";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import {
   getDaysOfMonthGroupedByWeek,
   getListOfNYears,
-} from "#/shared/utils/date-utils";
+} from "#/shared/utils/dateUtils";
 import { CalendarTimeUnitSelector } from "#/shared/ui/Calendar/internal/CalendarTimeUnitSelector";
 import { CalendarBody } from "#/shared/ui/Calendar/internal/CalendarBody";
 import { useOnClickOutside } from "#/shared/hooks/useClickOutside";
-import type { DayOfMonth } from "#/shared/types/date-types";
+import type { DayOfMonth } from "#/shared/types/dateTypes";
 import type {
   CalendarProps,
   CalendarTimeline,

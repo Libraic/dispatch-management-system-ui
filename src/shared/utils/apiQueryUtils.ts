@@ -2,7 +2,7 @@ import {
   COMPANY_UUID_FIELD,
   LOAD_COMPANY_UUID_FIELD,
 } from "#/shared/api/constants/apiQuery.constants";
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 
 /** Limits a search of drivers, dispatchers, trucks or trailers to one company. */
 export const filterByCompany = (companyUuid: string): SearchFilter => ({

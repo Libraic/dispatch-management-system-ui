@@ -1,4 +1,4 @@
-import { BLANK_SPACE, BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_SPACE, BLANK_STRING } from "#/shared/constants/globalConstants";
 
 const AVATAR_PALETTE = [
   "bg-blue-50 text-blue-700",

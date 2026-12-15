@@ -2,7 +2,7 @@ import type { FC } from "react";
 import {
   BLANK_STRING,
   NOT_AVAILABLE,
-} from "#/shared/constants/global-constants";
+} from "#/shared/constants/globalConstants";
 
 type TableCellProps = {
   data?: string | number;

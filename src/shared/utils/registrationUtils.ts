@@ -1,6 +1,6 @@
 import * as React from "react";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
-import type { FieldRequirement } from "#/shared/types/props-types";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
+import type { FieldRequirement } from "#/shared/types/propsTypes";
 
 export const setObjectStringField = <T>(
   setData: React.Dispatch<React.SetStateAction<T>>,

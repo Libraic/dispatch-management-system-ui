@@ -1,5 +1,5 @@
 import type { Renderable } from "#/shared/types/Renderable";
-import type { DispatcherData } from "#/features/dispatchers/types/dispatcher-api-response-types";
+import type { DispatcherData } from "#/features/dispatchers/types/dispatcherApiResponseTypes";
 
 export class Dispatcher implements Renderable {
   uuid: string;

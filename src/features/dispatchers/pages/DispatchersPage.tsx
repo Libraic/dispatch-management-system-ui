@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { PaginationBar } from "#/shared/ui/PaginationBar/public/PaginationBar";
 import { TableHeader } from "#/shared/ui/Table/public/TableHeader";
 import { DISPATCHER_REGISTRATION } from "#/shared/routes/routes";
-import { DISPATCHERS_PAGE_HEADER } from "#/shared/constants/header-constants";
+import { DISPATCHERS_PAGE_HEADER } from "#/shared/constants/headerConstants";
 import { usePagination } from "#/shared/hooks/usePagination";
 import { usePage } from "#/shared/hooks/usePage";
 import { getDispatchersByCriteria } from "#/features/dispatchers/api/dispatchers.api";

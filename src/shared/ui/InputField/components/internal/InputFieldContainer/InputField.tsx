@@ -1,6 +1,6 @@
 import { type ChangeEvent, forwardRef, useState } from "react";
 import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
 import type { InputFieldContainerProps } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.types";
 import { getInputTagNameFromLabel } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.utils";

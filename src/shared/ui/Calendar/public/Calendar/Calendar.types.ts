@@ -1,6 +1,6 @@
 import { type RefObject } from "react";
 import type { Activator } from "#/shared/hooks/useActivator";
-import type { DayOfMonth } from "#/shared/types/date-types";
+import type { DayOfMonth } from "#/shared/types/dateTypes";
 
 export type CalendarUnitType =
   (typeof CalendarUnitTypes)[keyof typeof CalendarUnitTypes];

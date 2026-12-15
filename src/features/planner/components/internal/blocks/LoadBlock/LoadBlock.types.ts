@@ -2,7 +2,7 @@ import type {
   DriverWorkforce,
   LoadData,
   LoadStatus,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 
 export type DisplayMode = "full" | "compact" | "minimal" | "hidden";
 

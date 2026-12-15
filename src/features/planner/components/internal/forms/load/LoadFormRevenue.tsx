@@ -1,5 +1,5 @@
-import { setObjectStringField } from "#/shared/utils/registration-utils";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { setObjectStringField } from "#/shared/utils/registrationUtils";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { useContext } from "react";
 import { CurrencyInputField } from "#/shared/ui/InputField/components/public/CurrencyInputField/CurrencyInputField";
 import { NumericInputField } from "#/shared/ui/InputField/components/public/NumericInputField/NumericInputField";

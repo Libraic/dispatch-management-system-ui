@@ -1,9 +1,9 @@
 import { useContext, useEffect, useState } from "react";
 import { debounce } from "lodash";
-import { DEBOUNCING_TIME } from "#/shared/constants/global-constants";
+import { DEBOUNCING_TIME } from "#/shared/constants/globalConstants";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { fetchSearchOptions } from "#/shared/ui/SearchSelectField/searchSelect.api";
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 import type { SearchSource } from "#/shared/ui/SearchSelectField/SearchSelectField.types";
 
 type UseSearchOptionsParams<T> = {

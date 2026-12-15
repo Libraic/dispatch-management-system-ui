@@ -1,10 +1,10 @@
 import { PlannerHeader } from "#/features/planner/components/public/PlannerHeader/PlannerHeader";
 import { PageHeader } from "#/shared/ui/PageHeader/PageHeader";
-import { PLANNER_HEADER } from "#/shared/constants/header-constants";
+import { PLANNER_HEADER } from "#/shared/constants/headerConstants";
 import { useParams } from "react-router-dom";
 import { PlannerRow } from "#/features/planner/components/public/PlannerRow";
 import { PlannerMenu } from "#/features/planner/components/public/PlannerMenu/PlannerMenu";
-import { PLANNER_VERTICAL_MARGIN } from "#/features/planner/constants/planner-constants";
+import { PLANNER_VERTICAL_MARGIN } from "#/features/planner/constants/plannerConstants";
 import { TimelineCursor } from "#/features/planner/components/internal/TimelineCursor";
 import { usePlanner } from "#/features/planner/hooks/usePlanner";
 import React from "react";

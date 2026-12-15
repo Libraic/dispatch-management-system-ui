@@ -4,12 +4,12 @@ import { TextualInputField } from "#/shared/ui/InputField/components/public/Text
 import type {
   TrailerRegistrationData,
   TrailerRegistrationError,
-} from "#/features/trailers/types/trailer-registration-types";
+} from "#/features/trailers/types/trailerRegistrationTypes";
 import {
   getBlankTrailerRegistrationErrors,
   setTrailerDataField,
-} from "#/features/trailers/utils/trailer-utils";
-import { validateTrailerRegistrationData } from "#/features/trailers/validators/trailer-validators";
+} from "#/features/trailers/utils/trailerUtils";
+import { validateTrailerRegistrationData } from "#/features/trailers/validators/trailerValidators";
 import {
   getTrailerById,
   upsertTrailer,

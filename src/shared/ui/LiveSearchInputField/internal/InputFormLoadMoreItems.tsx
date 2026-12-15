@@ -1,6 +1,6 @@
 import * as React from "react";
 import { HOVER_TEXT_SOLID_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
-import { LOAD_MORE_ELEMENTS } from "#/shared/constants/global-constants";
+import { LOAD_MORE_ELEMENTS } from "#/shared/constants/globalConstants";
 import type { Pagination } from "#/shared/hooks/usePagination";
 
 type InputFormLoadMoreItemsProps = {

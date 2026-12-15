@@ -1,4 +1,4 @@
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 
 const PHONE_NUMBER_GROUP_SIZE = 3;
 

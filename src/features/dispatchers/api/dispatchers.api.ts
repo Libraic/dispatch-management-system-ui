@@ -6,8 +6,8 @@ import type {
 } from "#/features/dispatchers/api/dispatcher.api.types";
 import type { ApiResponse, Page } from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
-import { filterByCompany } from "#/shared/utils/api-query-utils";
-import type { UpsertDispatcherRequest } from "#/features/dispatchers/types/dispatcher-api-request-types";
+import { filterByCompany } from "#/shared/utils/apiQueryUtils";
+import type { UpsertDispatcherRequest } from "#/features/dispatchers/types/dispatcherApiRequestTypes";
 import { DISPATCHERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
 import api from "#/shared/api/client/apiClient";
 

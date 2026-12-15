@@ -5,14 +5,14 @@ import { type FC, Fragment, useContext } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getDriverEditorRoute } from "#/shared/routes/routes";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
-import { getDeleteOption } from "#/shared/utils/context-menu-utils";
-import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
+import { getDeleteOption } from "#/shared/utils/contextMenuUtils";
+import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
 import { deleteDriverById } from "#/features/drivers/api/drivers.api";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { DriversTableContext } from "#/features/drivers/context/DriversTableContext";
 import type { GetDriverByCriteriaResponse } from "#/features/drivers/api/api.types";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 
 type DriverRowProps = {
   driver: GetDriverByCriteriaResponse;

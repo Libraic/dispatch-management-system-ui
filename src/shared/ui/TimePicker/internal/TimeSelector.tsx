@@ -3,7 +3,7 @@ import { PeriodButton } from "./PeriodButton";
 import { type FC, type RefObject, useState } from "react";
 import { createPortal } from "react-dom";
 import { Z_INDEX_6 } from "#/shared/constants/tailwind/tailwindLayout.constants";
-import type { Period, Time } from "#/features/planner/types/planner-types";
+import type { Period, Time } from "#/features/planner/types/plannerTypes";
 
 const HOURS: string[] = Array.from({ length: 12 }, (_, i) =>
   String(i + 1).padStart(2, "0"),

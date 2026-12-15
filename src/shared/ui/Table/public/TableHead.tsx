@@ -1,6 +1,6 @@
 import { type FC, Fragment } from "react";
 import type { Column } from "#/shared/types/view.types";
-import { BLANK_SPACE, BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_SPACE, BLANK_STRING } from "#/shared/constants/globalConstants";
 
 type TableHeadProps = {
   columns: Column[];

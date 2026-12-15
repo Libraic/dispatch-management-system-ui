@@ -1,10 +1,10 @@
 import React from "react";
 import { useActivator } from "#/shared/hooks/useActivator";
-import { type SchedulableFormProps } from "#/features/planner/types/planner-types";
+import { type SchedulableFormProps } from "#/features/planner/types/plannerTypes";
 import { SchedulableModal } from "./forms/SchedulableModal";
 import { useToast } from "#/shared/ui/Toast/useToast";
 import { ToastRenderer } from "#/shared/ui/Toast/ToastRenderer";
-import { PLANNER_ROW_HEIGHT } from "#/features/planner/constants/planner-constants";
+import { PLANNER_ROW_HEIGHT } from "#/features/planner/constants/plannerConstants";
 import { TABLE_BORDER_BASE_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 
 type PlannerCalendarCellProps = {

@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import {
   type CalendarBookFormHandler,
   type SchedulableFormProps,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import { ManualLoad } from "./ManualLoad";
 import { IngestionLoad } from "./IngestionLoad";
 import { useLoadForm } from "#/features/planner/hooks/useLoadForm";

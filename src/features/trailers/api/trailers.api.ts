@@ -1,11 +1,11 @@
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
-import { filterByCompany } from "#/shared/utils/api-query-utils";
+import { filterByCompany } from "#/shared/utils/apiQueryUtils";
 import { TRAILERS_BASE_URL } from "#/shared/api/constants/apiPaths.constants";
-import type { TrailerData } from "#/features/trailers/types/trailer-api-response-types";
+import type { TrailerData } from "#/features/trailers/types/trailerApiResponseTypes";
 
 import type { ApiResponse, Page } from "#/shared/types/api.types";
-import type { TrailerRegistrationData } from "#/features/trailers/types/trailer-registration-types";
-import { getUpsertTrailerRequest } from "#/features/trailers/utils/trailer-utils";
+import type { TrailerRegistrationData } from "#/features/trailers/types/trailerRegistrationTypes";
+import { getUpsertTrailerRequest } from "#/features/trailers/utils/trailerUtils";
 import type {
   GetTrailerByIdResponse,
   UpsertTrailerResponse,

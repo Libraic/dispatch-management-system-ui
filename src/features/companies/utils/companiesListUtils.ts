@@ -2,7 +2,7 @@ import {
   BLANK_SPACE,
   BLANK_STRING,
   NOT_AVAILABLE,
-} from "#/shared/constants/global-constants";
+} from "#/shared/constants/globalConstants";
 
 export const getNameInitials = (name: string) => {
   if (name === BLANK_STRING) {

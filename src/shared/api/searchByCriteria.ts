@@ -1,6 +1,6 @@
 import api from "#/shared/api/client/apiClient";
 import type { ApiResponse, Page } from "#/shared/types/api.types";
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 import {
   PAGE,
   SEARCH_PATH,

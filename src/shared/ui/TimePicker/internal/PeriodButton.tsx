@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { Z_INDEX_6 } from "#/shared/constants/tailwind/tailwindLayout.constants";
 import { BORDER_NORMAL_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
-import type { Period } from "#/features/planner/types/planner-types";
+import type { Period } from "#/features/planner/types/plannerTypes";
 
 type PeriodButtonProps = {
   label: Period;

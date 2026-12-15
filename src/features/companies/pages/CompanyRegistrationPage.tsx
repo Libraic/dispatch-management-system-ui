@@ -1,16 +1,16 @@
-import { getBlankCompanyRegistrationData } from "#/features/companies/utils/company-registration-utils";
+import { getBlankCompanyRegistrationData } from "#/features/companies/utils/companyRegistrationUtils";
 import * as React from "react";
 import { useContext, useState } from "react";
 import type {
   CompanyRegistrationData,
   CompanyRegistrationError,
-} from "#/features/companies/types/company-registration-data";
+} from "#/features/companies/types/companyRegistrationData";
 import { PageHeader } from "#/shared/ui/PageHeader/PageHeader";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { DASHBOARD, LANDING } from "#/shared/routes/routes";
-import { getCompanyRegistrationErrors } from "#/features/companies/utils/company-registration-errors";
+import { getCompanyRegistrationErrors } from "#/features/companies/utils/companyRegistrationErrors";
 import { useToast } from "#/shared/ui/Toast/useToast";
-import { COMPANY_REGISTRATION_HEADER } from "#/shared/constants/header-constants";
+import { COMPANY_REGISTRATION_HEADER } from "#/shared/constants/headerConstants";
 import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
 import { ToastRenderer } from "#/shared/ui/Toast/ToastRenderer";
 import { RegistrationButtons } from "#/features/companies/components/Registration/public/RegistrationButtons";

@@ -2,8 +2,8 @@ import * as React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getTruckEditorRoute } from "#/shared/routes/routes";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
-import type { TruckData } from "#/features/trucks/types/truck-api-response-types";
-import { TRUCKS_VIEW_COLUMNS_LAYOUT } from "#/features/trucks/constants/trucks-table-constants";
+import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
+import { TRUCKS_VIEW_COLUMNS_LAYOUT } from "#/features/trucks/constants/trucksTableConstants";
 import type { Page } from "#/shared/types/api.types";
 
 export const TrucksTableContent: React.FC<{ trucks: Page<TruckData> }> = ({

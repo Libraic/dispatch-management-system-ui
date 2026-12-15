@@ -1,4 +1,4 @@
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 
 export const sanitizeCurrency = (input: string) => {
   const commasOmittedInput = input.replace(/[,$\s]/g, BLANK_STRING);

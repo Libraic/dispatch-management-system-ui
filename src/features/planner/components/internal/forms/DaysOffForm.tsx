@@ -4,10 +4,10 @@ import type {
   DaysOffPeriodData,
   SchedulableFormProps,
   SubmitSuccess,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import { DateSelectorField } from "#/shared/ui/Selectors/DateSelectorField";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
-import { getInitialData } from "#/features/planner/utils/days-off-utils";
+import { getInitialData } from "#/features/planner/utils/daysOffUtils";
 
 export const DaysOffForm = forwardRef<
   CalendarBookFormHandler,

@@ -1,10 +1,10 @@
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import * as React from "react";
 import type {
   TruckRegistrationData,
   TruckRegistrationError,
-} from "#/features/trucks/types/truck-registration-types";
-import type { UpsertTruckRequest } from "#/features/trucks/types/truck-api-request-types";
+} from "#/features/trucks/types/truckRegistrationTypes";
+import type { UpsertTruckRequest } from "#/features/trucks/types/truckApiRequestTypes";
 
 export const getBlankTruckRegistrationErrors = (): TruckRegistrationError => {
   return {

@@ -1,5 +1,5 @@
-import { BLANK_STRING, DOT } from "#/shared/constants/global-constants";
-import { DEFAULT_LOCALE } from "#/shared/constants/date-constants";
+import { BLANK_STRING, DOT } from "#/shared/constants/globalConstants";
+import { DEFAULT_LOCALE } from "#/shared/constants/dateConstants";
 
 export const formatStringNumber = (number: string) => {
   if (number === BLANK_STRING) {

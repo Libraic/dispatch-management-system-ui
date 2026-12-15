@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { PageHeaderData } from "#/shared/types/page-types";
+import type { PageHeaderData } from "#/shared/types/pageTypes";
 
 type TableNameProps = {
   headerData: PageHeaderData;

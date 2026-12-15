@@ -1,4 +1,4 @@
-import type { Period, Time } from "#/features/planner/types/planner-types";
+import type { Period, Time } from "#/features/planner/types/plannerTypes";
 
 export const timeToHHmm = (time?: Time) => {
   if (!time) {

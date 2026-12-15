@@ -1,15 +1,15 @@
 import type {
   LoadLocationData,
   LocationLabel,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import type { LocationDetails } from "#/features/planner/types/location.types";
-import { generateUuid } from "#/shared/utils/general-utils";
-import { hhmmToTime } from "#/shared/types/time-types";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+import { generateUuid } from "#/shared/utils/generalUtils";
+import { hhmmToTime } from "#/shared/types/timeTypes";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import {
   getCurrentDay,
   getNextDayFromCurrentDate,
-} from "#/shared/utils/date-utils";
+} from "#/shared/utils/dateUtils";
 import type { ApiLoadLocation } from "#/features/planner/types/load.api.types";
 import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
 import { DEFAULT_TIMEZONE_DATA } from "#/features/companies/components/CompanySettings/TimezoneSettings/TimezoneSettings.constants";

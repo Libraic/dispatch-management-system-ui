@@ -1,7 +1,7 @@
 import type {
   LoadData,
   LoadDataError,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import React, { createContext } from "react";
 
 interface LoadContextData {

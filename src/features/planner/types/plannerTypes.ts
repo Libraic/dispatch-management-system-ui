@@ -1,4 +1,4 @@
-import type { DispatcherData } from "#/features/dispatchers/types/dispatcher-api-response-types";
+import type { DispatcherData } from "#/features/dispatchers/types/dispatcherApiResponseTypes";
 import type { DriverData } from "#/features/drivers/api/api.types";
 
 export type LoadStatus =

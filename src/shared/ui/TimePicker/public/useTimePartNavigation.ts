@@ -5,8 +5,8 @@ import {
   useEffect,
   useState,
 } from "react";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
-import type { Period, Time } from "#/features/planner/types/planner-types";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
+import type { Period, Time } from "#/features/planner/types/plannerTypes";
 import type { ActiveTimePart } from "#/shared/ui/TimePicker/public/TimePicker.types";
 
 type UseTimePartNavigationProps = {

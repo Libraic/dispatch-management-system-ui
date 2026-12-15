@@ -3,7 +3,7 @@ import { Phone } from "lucide-react";
 import type { DispatcherRegistrationData } from "#/features/dispatchers/api/dispatcher.api.types";
 import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
 import { PHONE_COUNTRIES } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
-import { BLANK_SPACE } from "#/shared/constants/global-constants";
+import { BLANK_SPACE } from "#/shared/constants/globalConstants";
 
 // Placeholder photo until dispatchers can upload their own.
 const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=32";

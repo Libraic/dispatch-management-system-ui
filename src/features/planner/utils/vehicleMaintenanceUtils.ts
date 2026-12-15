@@ -1,11 +1,11 @@
 import type {
   DispatchingRelation,
   VehicleMaintenanceData,
-} from "#/features/planner/types/planner-types";
-import { updateDriverField } from "./planner-utils";
-import type { GetVehicleMaintenanceResponse } from "#/features/planner/types/vehicle-maintenance-api-response-types";
-import { getCurrentDay } from "#/shared/utils/date-utils";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
+} from "#/features/planner/types/plannerTypes";
+import { updateDriverField } from "./plannerUtils";
+import type { GetVehicleMaintenanceResponse } from "#/features/planner/types/vehicleMaintenanceApiResponseTypes";
+import { getCurrentDay } from "#/shared/utils/dateUtils";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 
 export const changeWorkforceVehicleMaintenanceData = (
   prevDispatchingRelations: DispatchingRelation[],

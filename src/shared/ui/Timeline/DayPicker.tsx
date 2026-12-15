@@ -3,7 +3,7 @@ import { Calendar } from "#/shared/ui/Calendar/public/Calendar/Calendar";
 import * as React from "react";
 import { useRef } from "react";
 import { useActivator } from "#/shared/hooks/useActivator";
-import { formatDate } from "#/shared/utils/date-utils";
+import { formatDate } from "#/shared/utils/dateUtils";
 import { CalendarUnitTypes } from "#/shared/ui/Calendar/public/Calendar/Calendar.types";
 
 export const DayPicker: React.FC<{

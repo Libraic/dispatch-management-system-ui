@@ -1,4 +1,4 @@
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 
 /**
  * Describes where a SearchSelectField fetches its options from and how it shows them.

@@ -1,6 +1,6 @@
-import { TRAILING_ZERO } from "#/shared/constants/global-constants";
-import type { DayOfMonth } from "#/shared/types/date-types";
-import { DEFAULT_LOCALE } from "#/shared/constants/date-constants";
+import { TRAILING_ZERO } from "#/shared/constants/globalConstants";
+import type { DayOfMonth } from "#/shared/types/dateTypes";
+import { DEFAULT_LOCALE } from "#/shared/constants/dateConstants";
 import type { WeekIndexer } from "#/shared/ui/Calendar/public/Calendar/Calendar.types";
 import dayjs from "dayjs";
 

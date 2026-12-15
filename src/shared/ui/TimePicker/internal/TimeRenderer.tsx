@@ -1,6 +1,6 @@
 import type { ActiveTimePart } from "#/shared/ui/TimePicker/public/TimePicker.types";
-import { BLANK_STRING } from "#/shared/constants/global-constants";
-import type { Time } from "#/features/planner/types/planner-types";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
+import type { Time } from "#/features/planner/types/plannerTypes";
 import type { FC } from "react";
 
 const renderTimeUnit = (isEditMode: boolean, rawValue: string) => {

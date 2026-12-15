@@ -1,5 +1,5 @@
 import type { Renderable } from "#/shared/types/Renderable";
-import type { CompanyData } from "#/features/companies/types/company-api-response-types";
+import type { CompanyData } from "#/features/companies/types/companyApiResponseTypes";
 
 export class Company implements Renderable {
   uuid: string;

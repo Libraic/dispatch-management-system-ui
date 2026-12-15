@@ -1,8 +1,8 @@
 import { useContext, useEffect, useState } from "react";
 import { debounce } from "lodash";
 import { getContent } from "#/shared/ui/LiveSearchInputField/api/liveSearch.api";
-import { DEBOUNCING_TIME } from "#/shared/constants/global-constants";
-import type { SearchFilter } from "#/shared/types/api-query-types";
+import { DEBOUNCING_TIME } from "#/shared/constants/globalConstants";
+import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 import type { Page } from "#/shared/types/api.types";
 import { DEFAULT_PAGE_SIZE } from "#/shared/api/constants/api.constants";
 import { getEmptyPage } from "#/shared/utils/api.utils";

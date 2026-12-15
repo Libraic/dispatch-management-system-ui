@@ -10,7 +10,7 @@ import type {
   DriverWorkforce,
   LoadData,
   LoadStatus,
-} from "#/features/planner/types/planner-types";
+} from "#/features/planner/types/plannerTypes";
 import { fromGetLoadResponseToLoadData } from "#/features/planner/utils/loads.utils";
 
 export function useLoadBlock(load: LoadData, driverLoadData: DriverWorkforce) {

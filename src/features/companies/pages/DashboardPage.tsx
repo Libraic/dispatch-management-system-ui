@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
-import type { CompanyData } from "#/features/companies/types/company-api-response-types";
+import type { CompanyData } from "#/features/companies/types/companyApiResponseTypes";
 import { getCompanyByUuid } from "#/features/companies/api/companies.api";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 

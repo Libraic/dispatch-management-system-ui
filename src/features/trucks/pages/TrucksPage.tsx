@@ -3,10 +3,10 @@ import { TRUCK_REGISTRATION } from "#/shared/routes/routes";
 import { useParams } from "react-router-dom";
 import { TrucksTable } from "#/features/trucks/components/View/public/TrucksTable";
 import { PaginationBar } from "#/shared/ui/PaginationBar/public/PaginationBar";
-import { TRUCKS_PAGE_HEADER } from "#/shared/constants/header-constants";
+import { TRUCKS_PAGE_HEADER } from "#/shared/constants/headerConstants";
 import { usePagination } from "#/shared/hooks/usePagination";
 import { usePage } from "#/shared/hooks/usePage";
-import type { TruckData } from "#/features/trucks/types/truck-api-response-types";
+import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
 import { getTrucks } from "#/features/trucks/api/trucks.api";
 import { useCallback } from "react";
 
