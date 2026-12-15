@@ -6,6 +6,7 @@ import {
   DASHBOARD,
   DISPATCHERS,
   DRIVER_REGISTRATION,
+  DRIVER_EDITOR,
   DRIVERS,
   HOME,
   LANDING,
@@ -69,6 +70,10 @@ export const AppRoutes = () => {
           />
           <Route
             path={`${COMPANY_BASE_ROUTE}${DRIVER_REGISTRATION}`}
+            element={<DriverRegistrationPage />}
+          />
+          <Route
+            path={`${COMPANY_BASE_ROUTE}${DRIVER_EDITOR}`}
             element={<DriverRegistrationPage />}
           />
           <Route

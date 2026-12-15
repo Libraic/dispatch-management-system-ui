@@ -10,22 +10,23 @@ import { createCreateDriverRequestFromDriverRegistrationData } from "#/features/
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
 
 import type {
-  DriverData,
   GetDriverByCriteriaResponse,
+  GetDriverByIdResponse,
+  UpsertDriverResponse,
 } from "#/features/drivers/api/api.types";
 import api from "#/shared/api/client/apiClient";
 
-export const saveDriver = async (
+export const upsertDriver = async (
   driverRegistrationData: DriverRegistrationData,
   companyId: string,
-): ApiResponse<DriverData> => {
+): ApiResponse<UpsertDriverResponse> => {
   const createDriverRequest =
     createCreateDriverRequestFromDriverRegistrationData(
       driverRegistrationData,
       companyId,
     );
 
-  return api.post<DriverData>(DRIVERS_BASE_URL, createDriverRequest);
+  return api.post(DRIVERS_BASE_URL, createDriverRequest);
 };
 
 export const getDriversByCriteria = (
@@ -37,6 +38,11 @@ export const getDriversByCriteria = (
     [filterByCompany(companyUuid)],
     { page },
   );
+
+export const getDriverById = (
+  driverId: string,
+): ApiResponse<GetDriverByIdResponse> =>
+  api.get(DRIVERS_BASE_URL + `/${encodeURIComponent(driverId)}`);
 
 export const deleteDriverById = async (
   driverId: string,

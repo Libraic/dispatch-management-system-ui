@@ -14,6 +14,7 @@ export interface DispatcherAssignmentData {
 }
 
 export interface DriverRegistrationData {
+  id?: string;
   firstName?: string;
   lastName?: string;
   phoneNumber?: string;

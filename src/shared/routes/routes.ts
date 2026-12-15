@@ -11,6 +11,9 @@ export const PLANNER = "/planner";
 
 export const DRIVER_REGISTRATION = "/driver/registration";
 export const DRIVERS = "/drivers";
+export const DRIVER_EDITOR = "/driver/:driverId";
+export const getDriverEditorRoute = (driverId: string) =>
+  `/driver/${encodeURIComponent(driverId)}`;
 
 export const DISPATCHERS = "/dispatchers";
 

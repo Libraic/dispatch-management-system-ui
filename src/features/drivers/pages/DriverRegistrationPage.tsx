@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { PageTitleBar } from "#/shared/ui/PageTitleBar/PageTitleBar";
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
@@ -9,7 +9,11 @@ import type {
   DriverRegistrationError,
 } from "#/features/drivers/components/Registration/types/driverRegistration.types";
 import { getDriverRegistrationErrors } from "#/features/drivers/validators/driverRegistration.validator";
-import { saveDriver } from "#/features/drivers/api/drivers.api";
+import {
+  getDriverById,
+  upsertDriver,
+} from "#/features/drivers/api/drivers.api";
+import { createDriverRegistrationDataFromGetDriverByIdResponse } from "#/features/drivers/mappers/driverRegistration.mapper";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
@@ -28,7 +32,8 @@ import {
 } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 
 export const DriverRegistrationPage = () => {
-  const { companyUuid } = useParams();
+  const { companyUuid, driverId } = useParams();
+  const isEditMode = driverId !== undefined;
   const [driverRegistrationData, setDriverRegistrationData] =
     useState<DriverRegistrationData>({
       phoneCountryCode: DEFAULT_PHONE_COUNTRY.isoCode,
@@ -39,6 +44,30 @@ export const DriverRegistrationPage = () => {
   const { showToast } = useContext(ToastContext);
   const driversRoute = `/${companyUuid!}${DRIVERS}`;
 
+  useEffect(() => {
+    if (!driverId) {
+      return;
+    }
+
+    let isCancelled = false;
+    void getDriverById(driverId).then((response) => {
+      if (isCancelled) {
+        return;
+      }
+      if (response.ok) {
+        setDriverRegistrationData(
+          createDriverRegistrationDataFromGetDriverByIdResponse(response.data),
+        );
+      } else {
+        showToast(response.error.message);
+      }
+    });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [driverId, showToast]);
+
   const registerDriver = async () => {
     const registrationErrors = getDriverRegistrationErrors(
       driverRegistrationData,
@@ -48,9 +77,12 @@ export const DriverRegistrationPage = () => {
       return;
     }
 
-    const response = await saveDriver(driverRegistrationData, companyUuid!);
+    const response = await upsertDriver(driverRegistrationData, companyUuid!);
     if (response.ok) {
-      navigate(driversRoute);
+      const message = isEditMode
+        ? "The driver was successfully updated"
+        : "The driver was successfully registered";
+      showToast(message, "SUCCESS");
       return;
     }
 
@@ -70,7 +102,10 @@ export const DriverRegistrationPage = () => {
 
   return (
     <div className="flex flex-col h-full">
-      <PageTitleBar title="Driver Registration" backRoute={driversRoute} />
+      <PageTitleBar
+        title={isEditMode ? "Edit Driver" : "Driver Registration"}
+        backRoute={driversRoute}
+      />
       <div className="flex flex-1 min-h-0">
         <div className="flex-1 flex flex-col gap-y-2 px-6 py-6">
           <section className="flex flex-col gap-y-5">
@@ -241,7 +276,10 @@ export const DriverRegistrationPage = () => {
               actionText="Cancel"
               action={() => navigate(driversRoute)}
             />
-            <SubmitButton actionText="Register" action={registerDriver} />
+            <SubmitButton
+              actionText={isEditMode ? "Save" : "Register"}
+              action={registerDriver}
+            />
           </div>
         </div>
         <aside className="w-[18rem] shrink-0 flex justify-center px-6 py-8 border-l border-sidebar-divider">

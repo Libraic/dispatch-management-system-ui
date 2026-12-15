@@ -2,6 +2,8 @@ import { DRIVERS_VIEW_COLUMNS_LAYOUT } from "#/features/drivers/components/View/
 import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { type FC, Fragment, useContext } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { getDriverEditorRoute } from "#/shared/routes/routes";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
 import { getDeleteOption } from "#/shared/utils/context-menu-utils";
 import type { ContextMenuActionItem } from "#/shared/types/context-menu-types";
@@ -10,6 +12,7 @@ import { deleteDriverById } from "#/features/drivers/api/drivers.api";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { DriversTableContext } from "#/features/drivers/context/DriversTableContext";
 import type { GetDriverByCriteriaResponse } from "#/features/drivers/api/api.types";
+import { BLANK_STRING } from "#/shared/constants/global-constants";
 
 type DriverRowProps = {
   driver: GetDriverByCriteriaResponse;
@@ -37,17 +40,33 @@ export const DriverRow: FC<DriverRowProps> = ({
     context.fetchFn(pageToFetch);
   };
 
+  const navigate = useNavigate();
+  const { companyUuid } = useParams();
+  const openDriverEditor = () =>
+    navigate(`/${companyUuid!}${getDriverEditorRoute(driver.id)}`);
+
   const contextMenu = useContextMenu();
   const actionItems: ContextMenuActionItem[] = [getDeleteOption(deleteDriver)];
 
   return (
     <Fragment>
       <div
-        className={`grid items-center ${DRIVERS_VIEW_COLUMNS_LAYOUT} h-[2.75rem] border-b border-gray-100 text-[0.9rem] text-gray-900 relative transition-[background-color,box-shadow] duration-150 hover:z-[1] hover:bg-gray-50 hover:shadow-[0_2px_8px_rgba(16,24,40,0.08)]`}
+        role="button"
+        tabIndex={0}
+        onClick={openDriverEditor}
+        className={`
+          grid cursor-pointer items-center ${DRIVERS_VIEW_COLUMNS_LAYOUT} h-[2.75rem] relative
+          border-b border-gray-100
+          text-[0.9rem] text-gray-900
+          transition-[background-color,box-shadow] duration-150 
+          hover:z-[1] 
+          hover:bg-gray-50 
+          hover:shadow-[0_2px_8px_rgba(16,24,40,0.08)]
+        `}
       >
         <div className="flex min-w-0 items-center gap-3">
           <div
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-semibold ${getAvatarColor(driver.fullName ?? "")}`}
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-semibold ${getAvatarColor(driver.fullName ?? BLANK_STRING)}`}
           >
             {getInitials(driver.fullName ?? "")}
           </div>
@@ -60,7 +79,10 @@ export const DriverRow: FC<DriverRowProps> = ({
           type="button"
           aria-label="Driver actions"
           className="flex h-8 w-8 items-center justify-center rounded-md text-gray-400 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-700"
-          onClick={contextMenu.open}
+          onClick={(event) => {
+            event.stopPropagation();
+            contextMenu.open(event);
+          }}
         >
           •••
         </button>
