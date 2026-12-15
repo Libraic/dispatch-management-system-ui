@@ -4,7 +4,7 @@ import type {
   LoadData,
   LoadDataError,
 } from "#/features/planner/types/plannerTypes";
-import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
+import { LoadCreationType } from "#/features/planner/types/plannerTypes";
 import { getBlankLoadData } from "#/features/planner/utils/loads.utils";
 
 export const useLoadData = (
@@ -19,7 +19,7 @@ export const useLoadData = (
   const [loadDataErrors, setLoadDataErrors] = useState<LoadDataError>({});
   const [file, setFile] = useState<File | null>(null);
   const [loadCreationType, setLoadCreationType] = useState<LoadCreationType>(
-    id ? "Manual" : "Ingestion",
+    id ? LoadCreationType.Manual : LoadCreationType.Ingestion,
   );
   const [loadData, setLoadData] = useState<LoadData>(initialLoadData);
   return {

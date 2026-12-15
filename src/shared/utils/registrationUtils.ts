@@ -1,6 +1,6 @@
 import * as React from "react";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
-import type { FieldRequirement } from "#/shared/types/propsTypes";
+import { FieldRequirement } from "#/shared/types/propsTypes";
 
 export const setObjectStringField = <T>(
   setData: React.Dispatch<React.SetStateAction<T>>,
@@ -68,7 +68,7 @@ export const validatePhoneNumber = (
   fieldRequirement: FieldRequirement,
   fieldName?: string,
 ) => {
-  if (fieldRequirement === "mandatory") {
+  if (fieldRequirement === FieldRequirement.Mandatory) {
     const fieldNameToDisplay = fieldName ? fieldName : "phone number";
     return validateMandatoryField(value, fieldNameToDisplay);
   }

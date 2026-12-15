@@ -6,8 +6,9 @@ import {
   useState,
 } from "react";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
-import type { Period, Time } from "#/features/planner/types/plannerTypes";
-import type { ActiveTimePart } from "#/shared/ui/TimePicker/public/TimePicker.types";
+import type { Time } from "#/features/planner/types/plannerTypes";
+import { Period } from "#/features/planner/types/plannerTypes";
+import { ActiveTimePart } from "#/shared/ui/TimePicker/public/TimePicker.types";
 
 type UseTimePartNavigationProps = {
   time: Time;
@@ -53,7 +54,9 @@ export const useTimePartNavigation = ({
   onStartInlineEditing,
 }: UseTimePartNavigationProps) => {
   const [editMode, setEditMode] = useState<boolean>(false);
-  const [activePart, setActivePart] = useState<ActiveTimePart>("hour");
+  const [activePart, setActivePart] = useState<ActiveTimePart>(
+    ActiveTimePart.Hour,
+  );
   const [draftTime, setDraftTime] = useState<Time>(time);
   const [activeInput, setActiveInput] = useState<string>(BLANK_STRING);
 
@@ -75,7 +78,7 @@ export const useTimePartNavigation = ({
   const enterInlineEditing = useCallback((): void => {
     onStartInlineEditing?.();
     setDraftTime(time);
-    setActivePart("hour");
+    setActivePart(ActiveTimePart.Hour);
     setActiveInput(BLANK_STRING);
     setEditMode(true);
     inputRef.current?.focus();
@@ -91,7 +94,7 @@ export const useTimePartNavigation = ({
       ...currentTime,
       hour: normalizedHour,
     }));
-    moveToNextPart("minute");
+    moveToNextPart(ActiveTimePart.Minute);
     return true;
   };
 
@@ -105,7 +108,7 @@ export const useTimePartNavigation = ({
       ...currentTime,
       minute: normalizedMinute,
     }));
-    moveToNextPart("period");
+    moveToNextPart(ActiveTimePart.Period);
     return true;
   };
 
@@ -122,7 +125,7 @@ export const useTimePartNavigation = ({
       return draftTime;
     }
 
-    if (activePart === "hour") {
+    if (activePart === ActiveTimePart.Hour) {
       const normalizedHour = normalizeHour(activeInput);
       if (normalizedHour === null) {
         return draftTime;
@@ -134,7 +137,7 @@ export const useTimePartNavigation = ({
       };
     }
 
-    if (activePart === "minute") {
+    if (activePart === ActiveTimePart.Minute) {
       const normalizedMinute = normalizeMinute(activeInput);
       if (normalizedMinute === null) {
         return draftTime;
@@ -197,9 +200,9 @@ export const useTimePartNavigation = ({
 
     if (e.key === "Enter") {
       claimEvent();
-      if (activePart === "hour") {
+      if (activePart === ActiveTimePart.Hour) {
         commitHour(activeInput || draftTime.hour);
-      } else if (activePart === "minute") {
+      } else if (activePart === ActiveTimePart.Minute) {
         commitMinute(activeInput || draftTime.minute);
       } else {
         finishInlineEditing();
@@ -207,11 +210,11 @@ export const useTimePartNavigation = ({
       return;
     }
 
-    if (activePart === "period") {
+    if (activePart === ActiveTimePart.Period) {
       const periodKey = e.key.toUpperCase();
       if (periodKey === "A" || periodKey === "P") {
         claimEvent();
-        commitPeriod(periodKey === "A" ? "AM" : "PM");
+        commitPeriod(periodKey === "A" ? Period.AM : Period.PM);
       }
       return;
     }
@@ -228,9 +231,9 @@ export const useTimePartNavigation = ({
       return;
     }
 
-    if (activePart === "hour") {
+    if (activePart === ActiveTimePart.Hour) {
       commitHour(nextInput);
-    } else if (activePart === "minute") {
+    } else if (activePart === ActiveTimePart.Minute) {
       commitMinute(nextInput);
     }
   };

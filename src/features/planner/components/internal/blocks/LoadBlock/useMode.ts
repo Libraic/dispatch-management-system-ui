@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
+import { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
 import { useOnClickOutside } from "#/shared/hooks/useClickOutside";
 
 export const useMode = () => {
@@ -8,7 +8,7 @@ export const useMode = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   useOnClickOutside(modeRef, () => setIsExpanded(false));
 
-  const [mode, setMode] = useState<DisplayMode>("full");
+  const [mode, setMode] = useState<DisplayMode>(DisplayMode.Full);
 
   useEffect(() => {
     if (!modeRef.current || !childRef.current) return;
@@ -18,13 +18,13 @@ export const useMode = () => {
       const fullWidth = childRef.current!.scrollWidth;
 
       if (fullWidth <= containerWidth) {
-        setMode("full");
+        setMode(DisplayMode.Full);
       } else if (containerWidth > 180) {
-        setMode("compact");
+        setMode(DisplayMode.Compact);
       } else if (containerWidth > 70) {
-        setMode("minimal");
+        setMode(DisplayMode.Minimal);
       } else {
-        setMode("hidden");
+        setMode(DisplayMode.Hidden);
       }
     });
 

@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import * as React from "react";
 import { type FC } from "react";
-import type { SidebarState } from "#/shared/ui/Sidebar/Sidebar.types";
+import { SidebarState } from "#/shared/ui/Sidebar/Sidebar.types";
 import { SidebarPrimaryActions } from "#/shared/ui/Sidebar/internal/SidebarPrimaryActions";
 import { SidebarSystemActions } from "#/shared/ui/Sidebar/internal/SidebarSystemActions";
 import { SidebarDivider } from "#/shared/ui/Sidebar/internal/SidebarDivider";
@@ -22,7 +22,7 @@ export const Sidebar: FC<SidebarProps> = ({
     <div
       className={`
         flex justify-between flex-col 
-        ${sidebarState === "open" ? "w-[12rem] overflow-hidden" : "w-[4rem]"}
+        ${sidebarState === SidebarState.Open ? "w-[12rem] overflow-hidden" : "w-[4rem]"}
         whitespace-nowrap
         transition-[width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[width]
         pt-3 pb-5 h-full

@@ -1,3 +1,4 @@
+import { SearchOperation } from "#/shared/types/apiQueryTypes";
 import type { ApiResponse, Page } from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import type {
@@ -17,7 +18,7 @@ export const fetchSearchOptions = <T>(
         ? [
             {
               field: source.searchField,
-              operation: "startsWith" as const,
+              operation: SearchOperation.StartsWith,
               value: value.trim(),
             },
           ]

@@ -1,9 +1,7 @@
 import React, { useContext } from "react";
 import { ContextMenu } from "#/shared/ui/ContextMenu/public/ContextMenu";
-import type {
-  LoadLocationData,
-  LocationLabel,
-} from "#/features/planner/types/plannerTypes";
+import type { LoadLocationData } from "#/features/planner/types/plannerTypes";
+import { LocationLabel } from "#/features/planner/types/plannerTypes";
 import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
 import { createPortal } from "react-dom";
@@ -12,10 +10,10 @@ import { LoadContext } from "#/features/planner/context/LoadContext";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
 
 const iconsResources: Record<LocationLabel, string> = {
-  "Pick Up": "box",
-  Delivery: "location_on",
-  "Starting Point": "start",
-  "Ending Point": "flag_2",
+  [LocationLabel.PickUp]: "box",
+  [LocationLabel.Delivery]: "location_on",
+  [LocationLabel.StartingPoint]: "start",
+  [LocationLabel.EndingPoint]: "flag_2",
 };
 
 export const LoadLocationContextMenu: React.FC<{
@@ -57,25 +55,25 @@ export const LoadLocationContextMenu: React.FC<{
     {
       icon: "arrow_forward",
       label: "Starting Point",
-      action: () => labelSetterFunction("Starting Point"),
+      action: () => labelSetterFunction(LocationLabel.StartingPoint),
       level: 1,
     },
     {
       icon: "inventory_2",
       label: "Pick Up",
-      action: () => labelSetterFunction("Pick Up"),
+      action: () => labelSetterFunction(LocationLabel.PickUp),
       level: 1,
     },
     {
       icon: "location_on",
       label: "Delivery",
-      action: () => labelSetterFunction("Delivery"),
+      action: () => labelSetterFunction(LocationLabel.Delivery),
       level: 1,
     },
     {
       icon: "flag",
       label: "Ending Point",
-      action: () => labelSetterFunction("Ending Point"),
+      action: () => labelSetterFunction(LocationLabel.EndingPoint),
       level: 1,
     },
     {
@@ -92,7 +90,7 @@ export const LoadLocationContextMenu: React.FC<{
         <div
           className={`
             flex items-center justify-center mb-[2.8rem] text-text-muted 
-            ${loadLocation.label === "Pick Up" || loadLocation.label === "Delivery" ? "hover:text-light-blue" : BLANK_STRING}
+            ${loadLocation.label === LocationLabel.PickUp || loadLocation.label === LocationLabel.Delivery ? "hover:text-light-blue" : BLANK_STRING}
           `}
         >
           <GoogleIcon code={iconCode} size={2} weight={300} />

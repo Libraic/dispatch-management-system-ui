@@ -3,8 +3,8 @@ import type {
   CalendarBookFormHandler,
   DaysOffPeriodData,
   SchedulableFormProps,
-  SubmitSuccess,
 } from "#/features/planner/types/plannerTypes";
+import { SubmitSuccess } from "#/features/planner/types/plannerTypes";
 import { DateSelectorField } from "#/shared/ui/Selectors/DateSelectorField";
 import { DispatchingContext } from "#/features/planner/context/DispatchingContext";
 import { getInitialData } from "#/features/planner/utils/daysOffUtils";
@@ -30,7 +30,7 @@ export const DaysOffForm = forwardRef<
       throw new Error(errorMessage);
     }
 
-    return "close-modal";
+    return SubmitSuccess.CloseModal;
   };
 
   useImperativeHandle(ref, () => ({

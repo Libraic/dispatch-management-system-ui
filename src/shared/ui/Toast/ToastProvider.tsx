@@ -1,6 +1,6 @@
 import React, { type FC, useCallback, useMemo, useState } from "react";
 import { Toast } from "#/shared/ui/Toast/ToastComponent/Toast";
-import type { ToastType } from "#/shared/ui/Toast/types";
+import { ToastType } from "#/shared/ui/Toast/types";
 import { ToastContext } from "./context/ToastContext";
 
 type ToastData = {
@@ -19,7 +19,7 @@ export const ToastProvider: FC<ToastProviderProps> = ({ children }) => {
   const showToast = useCallback((message: string, type?: ToastType) => {
     setToast({
       message,
-      type: type ?? "ERROR",
+      type: type ?? ToastType.Error,
       id: Date.now(),
     });
   }, []);

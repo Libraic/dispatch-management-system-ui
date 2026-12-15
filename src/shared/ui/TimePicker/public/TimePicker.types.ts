@@ -1,1 +1,5 @@
-export type ActiveTimePart = "hour" | "minute" | "period";
+export enum ActiveTimePart {
+  Hour = "hour",
+  Minute = "minute",
+  Period = "period",
+}

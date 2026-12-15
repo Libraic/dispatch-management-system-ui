@@ -1,3 +1,4 @@
+import { SubmitSuccess } from "#/features/planner/types/plannerTypes";
 import { useCallback, useContext, useRef, useState } from "react";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import type { CalendarBookFormHandler } from "#/features/planner/types/plannerTypes";
@@ -19,7 +20,7 @@ export const useSchedulableParams = (deactivateFn: () => void) => {
     try {
       const result = await formRef.current?.submit();
 
-      if (result === "close-modal") {
+      if (result === SubmitSuccess.CloseModal) {
         setClosing(true);
         setTimeout(deactivateFn, 220);
       }

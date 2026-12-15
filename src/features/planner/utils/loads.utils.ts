@@ -1,3 +1,5 @@
+import { LocationLabel } from "#/features/planner/types/plannerTypes";
+import { LoadStatus } from "#/features/planner/types/plannerTypes";
 import type {
   DispatchingRelation,
   DriverWorkforce,
@@ -14,7 +16,7 @@ import {
   getNextDayFromCurrentDate,
 } from "#/shared/utils/dateUtils";
 import type { LocationDetails } from "#/features/planner/types/location.types";
-import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
+import type { LoadCreationType } from "#/features/planner/types/plannerTypes";
 import type { GetLoadResponse } from "#/features/planner/types/load.api.types";
 import type { DriverData } from "#/features/drivers/api/api.types";
 
@@ -172,7 +174,7 @@ export const fromGetLoadResponseToLoadData = (
     broker: loadResponse.broker ?? BLANK_STRING,
     representative: loadResponse.representative ?? undefined,
     representativeContactNumber: loadResponse.representativeContactNumber,
-    loadStatus: loadResponse.loadStatus ?? "Booked",
+    loadStatus: loadResponse.loadStatus ?? LoadStatus.Booked,
     startDate: startDate,
     endDate: endDate,
     locations: fromApiLoadLocationsToLoadLocationsData(
@@ -196,14 +198,14 @@ export const getBlankLoadData = (
     endDate: endDate,
     revenue: BLANK_STRING,
     loadedMiles: BLANK_STRING,
-    loadStatus: "Dispatched",
+    loadStatus: LoadStatus.Dispatched,
     locations: getInitialLoadLocations(startDate, locationDetails),
   };
 };
 
 export const getFirstPickUpLocation = (locations: LoadLocationData[]) => {
   for (const location of locations) {
-    if (location.label === "Pick Up") {
+    if (location.label === LocationLabel.PickUp) {
       return location;
     }
   }
@@ -213,7 +215,7 @@ export const getFirstPickUpLocation = (locations: LoadLocationData[]) => {
 
 export const getLastDeliveryLocation = (locations: LoadLocationData[]) => {
   for (let i = locations.length - 1; i >= 0; i--) {
-    if (locations[i].label === "Delivery") {
+    if (locations[i].label === LocationLabel.Delivery) {
       return locations[i];
     }
   }

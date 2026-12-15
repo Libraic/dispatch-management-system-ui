@@ -4,7 +4,12 @@ import type {
   LoadStatus,
 } from "#/features/planner/types/plannerTypes";
 
-export type DisplayMode = "full" | "compact" | "minimal" | "hidden";
+export enum DisplayMode {
+  Full = "full",
+  Compact = "compact",
+  Minimal = "minimal",
+  Hidden = "hidden",
+}
 
 export type LoadBlockProps = {
   driverLoadData: DriverWorkforce;

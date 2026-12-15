@@ -1,8 +1,7 @@
+import { LoadCreationType } from "#/features/planner/types/plannerTypes";
 import React, { useContext, useEffect, useImperativeHandle } from "react";
-import type {
-  SchedulableFormProps,
-  SubmitSuccess,
-} from "#/features/planner/types/plannerTypes";
+import type { SchedulableFormProps } from "#/features/planner/types/plannerTypes";
+import { SubmitSuccess } from "#/features/planner/types/plannerTypes";
 import {
   getStartingPointLocation,
   ingestDocument,
@@ -43,7 +42,7 @@ export function useLoadForm(
       setLoadDataErrors({
         ingestionError: MISSING_DOCUMENT_ERROR,
       });
-      return "stay-open";
+      return SubmitSuccess.StayOpen;
     }
 
     const response = await ingestDocument(file);
@@ -55,13 +54,13 @@ export function useLoadForm(
     const ingestedLoadData = fromGetLoadResponseToLoadData(
       response.data,
       undefined,
-      "Ingestion",
+      LoadCreationType.Ingestion,
     );
 
     setLoadData(ingestedLoadData);
-    setLoadCreationType("Manual");
+    setLoadCreationType(LoadCreationType.Manual);
 
-    return "stay-open";
+    return SubmitSuccess.StayOpen;
   };
 
   const handleManualSubmit = async (): Promise<SubmitSuccess> => {
@@ -69,7 +68,7 @@ export function useLoadForm(
 
     if (Object.keys(loadErrors).length !== 0) {
       setLoadDataErrors(loadErrors);
-      return "stay-open";
+      return SubmitSuccess.StayOpen;
     }
 
     const response = await upsertLoad(loadData, workforce.relationId);
@@ -82,11 +81,11 @@ export function useLoadForm(
 
     context.upsertLoadFn(workforce, upsertedLoadData);
 
-    return "close-modal";
+    return SubmitSuccess.CloseModal;
   };
 
   const submit = async (): Promise<SubmitSuccess> => {
-    if (loadCreationType === "Ingestion") {
+    if (loadCreationType === LoadCreationType.Ingestion) {
       return handleIngestion();
     }
 

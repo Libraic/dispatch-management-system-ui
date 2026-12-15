@@ -1,5 +1,10 @@
 /** The operations the backend's search endpoints support. */
-export type SearchOperation = "equals" | "startsWith" | "contains" | "isNull";
+export enum SearchOperation {
+  Equals = "equals",
+  StartsWith = "startsWith",
+  Contains = "contains",
+  IsNull = "isNull",
+}
 
 /** One condition of a search; nested fields use dots, e.g. "company.uuid". */
 export type SearchFilter = {

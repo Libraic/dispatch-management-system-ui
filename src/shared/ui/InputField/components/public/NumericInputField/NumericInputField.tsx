@@ -1,3 +1,4 @@
+import { InputMode } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.types";
 import * as React from "react";
 import { InputField } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputField";
 import { sanitizeNumber } from "#/shared/ui/InputField/components/public/NumericInputField/NumericInputField.utils";
@@ -33,7 +34,7 @@ export const NumericInputField: React.FC<NumericInputFieldProps> = ({
       label={label}
       placeholder={placeholder}
       inputFieldValue={formatStringNumber(inputFieldValue)}
-      inputMode="decimal"
+      inputMode={InputMode.Decimal}
       type="text"
       saveInputData={saveInputData}
       isMandatory={isMandatory}

@@ -1,3 +1,4 @@
+import { InputMode } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.types";
 import { forwardRef } from "react";
 import { InputField } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputField";
 import type { BaseInputFieldProps } from "#/shared/ui/InputField/types/InputField.types";
@@ -28,7 +29,7 @@ export const TextualInputField = forwardRef<
         label={label}
         placeholder={placeholder}
         inputFieldValue={inputFieldValue}
-        inputMode="text"
+        inputMode={InputMode.Text}
         type="text"
         saveInputData={saveInputData}
         isMandatory={isMandatory}

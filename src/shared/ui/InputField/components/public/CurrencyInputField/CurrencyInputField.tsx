@@ -1,3 +1,4 @@
+import { InputMode } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.types";
 import * as React from "react";
 import { BLANK_STRING, DOLLAR_SIGN } from "#/shared/constants/globalConstants";
 import { InputField } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputField";
@@ -36,7 +37,7 @@ export const CurrencyInputField: React.FC<CurrencyInputFieldProps> = ({
           ? `${DOLLAR_SIGN} ${formatStringNumber(inputFieldValue)}`
           : `${formatStringNumber(inputFieldValue)}`
       }
-      inputMode="decimal"
+      inputMode={InputMode.Decimal}
       type="text"
       saveInputData={saveInputData}
       isMandatory={isMandatory}

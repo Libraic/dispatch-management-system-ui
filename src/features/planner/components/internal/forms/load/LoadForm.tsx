@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import {
   type CalendarBookFormHandler,
+  LoadCreationType,
   type SchedulableFormProps,
 } from "#/features/planner/types/plannerTypes";
 import { ManualLoad } from "./ManualLoad";
@@ -8,8 +9,6 @@ import { IngestionLoad } from "./IngestionLoad";
 import { useLoadForm } from "#/features/planner/hooks/useLoadForm";
 import { LoadCreationTabs } from "#/features/planner/components/internal/forms/load/LoadCreationTabs";
 import { LoadContext } from "#/features/planner/context/LoadContext";
-
-export type LoadCreationType = "Manual" | "Ingestion";
 
 export const LoadForm = forwardRef<
   CalendarBookFormHandler,
@@ -32,7 +31,7 @@ export const LoadForm = forwardRef<
         onChange={setLoadCreationType}
       />
 
-      {loadCreationType === "Ingestion" ? (
+      {loadCreationType === LoadCreationType.Ingestion ? (
         <IngestionLoad
           file={file}
           setFile={setFile}

@@ -6,4 +6,7 @@ export type StateData<D, E> = {
   setData: React.Dispatch<React.SetStateAction<D>>;
 };
 
-export type FieldRequirement = "mandatory" | "optional";
+export enum FieldRequirement {
+  Mandatory = "mandatory",
+  Optional = "optional",
+}

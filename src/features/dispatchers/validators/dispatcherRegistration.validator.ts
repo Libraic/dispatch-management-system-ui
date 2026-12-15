@@ -1,3 +1,4 @@
+import { FieldRequirement } from "#/shared/types/propsTypes";
 import type {
   DispatcherRegistrationData,
   DispatcherRegistrationErrorData,
@@ -24,7 +25,7 @@ export const getDispatcherRegistrationErrors = (
 
   const phoneNumberValidation = validatePhoneNumber(
     dispatcherRegistrationData.phoneNumber,
-    "mandatory",
+    FieldRequirement.Mandatory,
     "phone number",
   );
   if (phoneNumberValidation) {

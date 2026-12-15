@@ -1,5 +1,5 @@
 import type { ContextMenuActionItem } from "#/shared/types/contextMenuTypes";
-import { type LoadStatus } from "#/features/planner/types/plannerTypes";
+import { LoadStatus } from "#/features/planner/types/plannerTypes";
 
 export const getDeleteOption = (action: () => void): ContextMenuActionItem => {
   return {
@@ -18,43 +18,43 @@ export const getChangeStatusOptions = (
     {
       icon: "event_available",
       label: "Booked",
-      action: () => action("Booked"),
+      action: () => action(LoadStatus.Booked),
       level: level,
     },
     {
       icon: "local_shipping",
       label: "Dispatched",
-      action: () => action("Dispatched"),
+      action: () => action(LoadStatus.Dispatched),
       level: level,
     },
     {
       icon: "alt_route",
       label: "Transit",
-      action: () => action("Transit"),
+      action: () => action(LoadStatus.Transit),
       level: level,
     },
     {
       icon: "task_alt",
       label: "Delivered",
-      action: () => action("Delivered"),
+      action: () => action(LoadStatus.Delivered),
       level: level,
     },
     {
       icon: "description",
       label: "Docs Sent",
-      action: () => action("Docs Sent"),
+      action: () => action(LoadStatus.DocsSent),
       level: level,
     },
     {
       icon: "receipt_long",
       label: "Invoiced",
-      action: () => action("Invoiced"),
+      action: () => action(LoadStatus.Invoiced),
       level: level,
     },
     {
       icon: "paid",
       label: "Paid",
-      action: () => action("Paid"),
+      action: () => action(LoadStatus.Paid),
       level: level,
     },
   ];

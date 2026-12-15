@@ -7,12 +7,13 @@ export interface InputFieldContainerProps extends BaseInputFieldProps {
   isReadOnly?: boolean;
 }
 
-export type InputMode =
-  | "none"
-  | "text"
-  | "tel"
-  | "url"
-  | "email"
-  | "numeric"
-  | "decimal"
-  | "search";
+export enum InputMode {
+  None = "none",
+  Text = "text",
+  Tel = "tel",
+  Url = "url",
+  Email = "email",
+  Numeric = "numeric",
+  Decimal = "decimal",
+  Search = "search",
+}

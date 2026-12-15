@@ -1,22 +1,27 @@
 import type { DispatcherData } from "#/features/dispatchers/types/dispatcherApiResponseTypes";
 import type { DriverData } from "#/features/drivers/api/api.types";
 
-export type LoadStatus =
-  | "Booked"
-  | "Dispatched"
-  | "Transit"
-  | "Delivered"
-  | "Docs Sent"
-  | "Invoiced"
-  | "Paid";
+export enum LoadStatus {
+  Booked = "Booked",
+  Dispatched = "Dispatched",
+  Transit = "Transit",
+  Delivered = "Delivered",
+  DocsSent = "Docs Sent",
+  Invoiced = "Invoiced",
+  Paid = "Paid",
+}
 
-export type LocationLabel =
-  | "Pick Up"
-  | "Delivery"
-  | "Starting Point"
-  | "Ending Point";
+export enum LocationLabel {
+  PickUp = "Pick Up",
+  Delivery = "Delivery",
+  StartingPoint = "Starting Point",
+  EndingPoint = "Ending Point",
+}
 
-export type Period = "AM" | "PM";
+export enum Period {
+  AM = "AM",
+  PM = "PM",
+}
 
 export interface Time {
   hour: string;
@@ -101,7 +106,10 @@ export type DispatchingRelation = {
   workforceUnits: DriverWorkforce[];
 };
 
-export type SubmitSuccess = "close-modal" | "stay-open";
+export enum SubmitSuccess {
+  CloseModal = "close-modal",
+  StayOpen = "stay-open",
+}
 
 export interface CalendarBookFormHandler {
   submit: () => Promise<SubmitSuccess>;
@@ -137,3 +145,8 @@ export const LOAD_FORM_METADATA: Record<
     description: "Complete the details of your Day Off",
   },
 };
+
+export enum LoadCreationType {
+  Manual = "Manual",
+  Ingestion = "Ingestion",
+}

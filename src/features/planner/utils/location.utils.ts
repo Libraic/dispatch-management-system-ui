@@ -1,7 +1,5 @@
-import type {
-  LoadLocationData,
-  LocationLabel,
-} from "#/features/planner/types/plannerTypes";
+import type { LoadLocationData } from "#/features/planner/types/plannerTypes";
+import { LocationLabel } from "#/features/planner/types/plannerTypes";
 import type { LocationDetails } from "#/features/planner/types/location.types";
 import { generateUuid } from "#/shared/utils/generalUtils";
 import { hhmmToTime } from "#/shared/types/timeTypes";
@@ -11,7 +9,7 @@ import {
   getNextDayFromCurrentDate,
 } from "#/shared/utils/dateUtils";
 import type { ApiLoadLocation } from "#/features/planner/types/load.api.types";
-import type { LoadCreationType } from "#/features/planner/components/internal/forms/load/LoadForm";
+import { LoadCreationType } from "#/features/planner/types/plannerTypes";
 import { DEFAULT_TIMEZONE_DATA } from "#/features/companies/components/CompanySettings/TimezoneSettings/TimezoneSettings.constants";
 
 export const fromApiLoadLocationsToLoadLocationsData = (
@@ -21,7 +19,7 @@ export const fromApiLoadLocationsToLoadLocationsData = (
 ): LoadLocationData[] => {
   const loadLocations: LoadLocationData[] = [];
   if (!locations || locations.length === 0) {
-    if (loadCreationType === "Ingestion") {
+    if (loadCreationType === LoadCreationType.Ingestion) {
       return getInitialLoadLocations(day ?? getCurrentDay());
     }
 
@@ -31,14 +29,14 @@ export const fromApiLoadLocationsToLoadLocationsData = (
   for (let i = 0; i < locations.length; i++) {
     const location = locations[i];
     if (
-      loadCreationType === "Ingestion" &&
+      loadCreationType === LoadCreationType.Ingestion &&
       i === 0 &&
-      location.label !== "Starting Point"
+      location.label !== LocationLabel.StartingPoint
     ) {
       const startingPoint = getBlankLocation(
         location.date ?? getCurrentDay(),
         loadLocations.length,
-        "Starting Point",
+        LocationLabel.StartingPoint,
         {
           location: location.location,
           address: location.address,
@@ -73,7 +71,7 @@ export const getBlankLocation = (
 ): LoadLocationData => {
   return {
     uuid: generateUuid(),
-    label: label ?? "Pick Up",
+    label: label ?? LocationLabel.PickUp,
     date: date,
     time: hhmmToTime(getCurrentTime()),
     location: locationDetails?.location ?? BLANK_STRING,
@@ -90,14 +88,19 @@ export const getInitialLoadLocations = (
   const startingPoint = getBlankLocation(
     date,
     0,
-    "Starting Point",
+    LocationLabel.StartingPoint,
     locationDetails,
   );
-  const pickUpLocation = getBlankLocation(date, 1, "Pick Up", locationDetails);
+  const pickUpLocation = getBlankLocation(
+    date,
+    1,
+    LocationLabel.PickUp,
+    locationDetails,
+  );
   const deliveryLocation = getBlankLocation(
     getNextDayFromCurrentDate(date),
     2,
-    "Delivery",
+    LocationLabel.Delivery,
   );
   return [startingPoint, pickUpLocation, deliveryLocation];
 };

@@ -3,7 +3,8 @@ import { PeriodButton } from "./PeriodButton";
 import { type FC, type RefObject, useState } from "react";
 import { createPortal } from "react-dom";
 import { Z_INDEX_6 } from "#/shared/constants/tailwind/tailwindLayout.constants";
-import type { Period, Time } from "#/features/planner/types/plannerTypes";
+import type { Time } from "#/features/planner/types/plannerTypes";
+import { Period } from "#/features/planner/types/plannerTypes";
 
 const HOURS: string[] = Array.from({ length: 12 }, (_, i) =>
   String(i + 1).padStart(2, "0"),
@@ -24,7 +25,7 @@ export const TimeSelector: FC<{
   closePopover,
   setTime,
   anchorRect,
-  timeValue = { hour: "12", minute: "00", period: "PM" },
+  timeValue = { hour: "12", minute: "00", period: Period.PM },
 }) => {
   const [hour, setHour] = useState<string>(timeValue.hour);
   const [minute, setMinute] = useState<string>(timeValue.minute);

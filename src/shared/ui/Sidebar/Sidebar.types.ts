@@ -1,1 +1,4 @@
-export type SidebarState = "open" | "closed";
+export enum SidebarState {
+  Open = "open",
+  Closed = "closed",
+}

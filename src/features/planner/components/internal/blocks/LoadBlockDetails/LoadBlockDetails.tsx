@@ -3,7 +3,7 @@ import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { LoadStatusRenderer } from "#/features/planner/components/internal/blocks/LoadBlockDetails/LoadStatusRenderer";
 import type { LoadData } from "#/features/planner/types/plannerTypes";
-import type { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
+import { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
 
 type LoadBlockDetailsProps = {
   textColor: string;
@@ -30,7 +30,7 @@ export const LoadBlockDetails: React.FC<LoadBlockDetailsProps> = ({
         className={`
           flex items-center w-full 
           ${
-            mode !== "full"
+            mode !== DisplayMode.Full
               ? "absolute opacity-0 pointer-events-none"
               : BLANK_STRING
           }
@@ -73,7 +73,7 @@ export const LoadBlockDetails: React.FC<LoadBlockDetailsProps> = ({
         </div>
       </div>
 
-      {mode === "compact" && (
+      {mode === DisplayMode.Compact && (
         <div className="flex flex-col justify-center items-center w-full text-[0.7rem]">
           <LoadStatusRenderer
             loadStatus={load.loadStatus}
@@ -85,7 +85,7 @@ export const LoadBlockDetails: React.FC<LoadBlockDetailsProps> = ({
         </div>
       )}
 
-      {mode === "minimal" && (
+      {mode === DisplayMode.Minimal && (
         <div className="flex justify-center items-center w-full text-[0.7rem]">
           <LoadStatusRenderer
             loadStatus={load.loadStatus}
@@ -94,7 +94,7 @@ export const LoadBlockDetails: React.FC<LoadBlockDetailsProps> = ({
         </div>
       )}
 
-      {mode === "hidden" && null}
+      {mode === DisplayMode.Hidden && null}
     </div>
   );
 };

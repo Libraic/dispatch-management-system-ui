@@ -1,3 +1,4 @@
+import { SearchOperation } from "#/shared/types/apiQueryTypes";
 import type { SearchFilter } from "#/shared/types/apiQueryTypes";
 import {
   LIKE_CLAUSE,
@@ -25,7 +26,11 @@ export const getContent = async <T>(
   if (usesSearchEndpoint) {
     const filters: SearchFilter[] = [...customSearchFilters];
     if (value !== BLANK_STRING) {
-      filters.push({ field: searchField, operation: "contains", value });
+      filters.push({
+        field: searchField,
+        operation: SearchOperation.Contains,
+        value,
+      });
     }
     return searchByCriteria<T>(endpoint, filters, { page: 0, size });
   }

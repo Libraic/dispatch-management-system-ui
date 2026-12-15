@@ -4,11 +4,8 @@ import {
   HTTP_STATUS_FORBIDDEN,
   UNKNOWN_ERROR,
 } from "#/shared/api/constants/api.constants";
-import type {
-  ApiError,
-  ErrorType,
-  HandleApiErrorOptions,
-} from "#/shared/types/api.types";
+import type { ApiError, HandleApiErrorOptions } from "#/shared/types/api.types";
+import { ErrorType } from "#/shared/types/api.types";
 
 /**
  * Converts any request failure (HTTP error response, network error, cancelled request) into an {@link ApiError}.
@@ -24,7 +21,7 @@ export const toApiError = (error: unknown): ApiError => {
   const fallbackMessage =
     httpStatus === HTTP_STATUS_FORBIDDEN ? FORBIDDEN_ERROR : UNKNOWN_ERROR;
   const message = axiosError.response?.data?.message || fallbackMessage;
-  const type = axiosError.response?.data?.errorType || "GENERAL";
+  const type = axiosError.response?.data?.errorType || ErrorType.General;
   const errors = axiosError.response?.data?.errors;
   return { message, type, httpStatus, errors };
 };
@@ -42,7 +39,7 @@ export function handleApiError<TFieldErrors extends Record<string, string>>({
     return null;
   }
 
-  if (error.type === "VALIDATION" && error.errors && setFieldErrors) {
+  if (error.type === ErrorType.Validation && error.errors && setFieldErrors) {
     setFieldErrors(error.errors as TFieldErrors);
     return error.errors as TFieldErrors;
   }

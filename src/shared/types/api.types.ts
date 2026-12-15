@@ -5,7 +5,11 @@ export interface ApiError {
   errors?: Record<string, string>;
 }
 
-export type ErrorType = "VALIDATION" | "GENERAL" | "SYSTEM";
+export enum ErrorType {
+  Validation = "VALIDATION",
+  General = "GENERAL",
+  System = "SYSTEM",
+}
 
 export interface HandleApiErrorOptions<TFieldErrors> {
   error: ApiError;

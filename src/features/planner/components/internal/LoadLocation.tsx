@@ -1,3 +1,4 @@
+import { LocationLabel } from "#/features/planner/types/plannerTypes";
 import type { Renderable } from "#/shared/types/Renderable";
 import { Entity } from "#/shared/types/apiQueryTypes";
 import { City } from "#/shared/types/City";
@@ -59,7 +60,8 @@ export const LoadLocation: React.FC<LoadLocationProps> = ({ loadLocation }) => {
   };
 
   const isDeliveryOrPickUp =
-    loadLocation.label === "Pick Up" || loadLocation.label === "Delivery";
+    loadLocation.label === LocationLabel.PickUp ||
+    loadLocation.label === LocationLabel.Delivery;
 
   return (
     <div

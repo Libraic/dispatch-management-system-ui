@@ -1,3 +1,4 @@
+import { FieldRequirement } from "#/shared/types/propsTypes";
 import type {
   LoadData,
   LoadDataError,
@@ -36,7 +37,7 @@ export const getErrorsIfPresent = (loadData: LoadData) => {
     : BLANK_STRING;
   const representativeContactNumberValidation = validatePhoneNumber(
     representativeContactNumber,
-    "optional",
+    FieldRequirement.Optional,
   );
   if (representativeContactNumberValidation !== BLANK_STRING) {
     loadErrors.representativeContactNumberError =

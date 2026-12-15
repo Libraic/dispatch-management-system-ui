@@ -6,4 +6,7 @@ export interface ToastData {
   getOperationResult: () => ToastType;
 }
 
-export type ToastType = "ERROR" | "SUCCESS";
+export enum ToastType {
+  Error = "ERROR",
+  Success = "SUCCESS",
+}

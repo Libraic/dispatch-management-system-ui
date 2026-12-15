@@ -1,3 +1,4 @@
+import { InputMode } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.types";
 import * as React from "react";
 import { InputField } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputField";
 import { PASSWORD_PLACEHOLDER } from "#/shared/constants/placeholderConstants";
@@ -28,7 +29,7 @@ export const PasswordInputField: React.FC<PasswordInputFieldProps> = ({
       label={label}
       placeholder={PASSWORD_PLACEHOLDER}
       inputFieldValue={inputFieldValue}
-      inputMode="text"
+      inputMode={InputMode.Text}
       type="password"
       saveInputData={saveInputData}
       isMandatory={isMandatory}

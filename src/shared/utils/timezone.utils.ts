@@ -1,3 +1,4 @@
+import { Period } from "#/features/planner/types/plannerTypes";
 import {
   DEFAULT_TIMEZONE_DATA,
   US_TIMEZONES,
@@ -65,7 +66,7 @@ export const getZonedIsoDate = (date: Date, timezone: string) => {
 export const to24Hour = (time?: Time): number => {
   if (!time) return 0;
   const hour12 = Number(time.hour);
-  if (time.period === "AM") {
+  if (time.period === Period.AM) {
     return hour12 === 12 ? 0 : hour12;
   }
 

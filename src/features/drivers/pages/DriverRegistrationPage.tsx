@@ -1,3 +1,5 @@
+import { ToastType } from "#/shared/ui/Toast/types";
+import { ErrorType } from "#/shared/types/api.types";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { PageTitleBar } from "#/shared/ui/PageTitleBar/PageTitleBar";
@@ -82,12 +84,12 @@ export const DriverRegistrationPage = () => {
       const message = isEditMode
         ? "The driver was successfully updated"
         : "The driver was successfully registered";
-      showToast(message, "SUCCESS");
+      showToast(message, ToastType.Success);
       return;
     }
 
     const error = response.error;
-    if (error.type === "VALIDATION" && error.errors) {
+    if (error.type === ErrorType.Validation && error.errors) {
       setDriverRegistrationErrors(error.errors);
     } else {
       showToast(error.message);

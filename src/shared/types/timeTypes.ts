@@ -1,4 +1,5 @@
-import type { Period, Time } from "#/features/planner/types/plannerTypes";
+import type { Time } from "#/features/planner/types/plannerTypes";
+import { Period } from "#/features/planner/types/plannerTypes";
 
 export const timeToHHmm = (time?: Time) => {
   if (!time) {
@@ -7,7 +8,7 @@ export const timeToHHmm = (time?: Time) => {
 
   let hour = parseInt(time.hour, 10);
 
-  if (time.period === "AM") {
+  if (time.period === Period.AM) {
     if (hour === 12) {
       hour = 0;
     }
@@ -30,7 +31,7 @@ export const hhmmToTime = (hhmm?: string): Time | undefined => {
   const [hourStr, minuteStr] = hhmm.split(":");
   let hour = parseInt(hourStr, 10);
 
-  const period: Period = hour < 12 ? "AM" : "PM";
+  const period: Period = hour < 12 ? Period.AM : Period.PM;
 
   if (hour === 0) {
     hour = 12;

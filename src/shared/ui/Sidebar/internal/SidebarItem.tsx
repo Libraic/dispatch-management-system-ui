@@ -1,6 +1,6 @@
 import { type FC, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import type { SidebarState } from "#/shared/ui/Sidebar/Sidebar.types";
+import { SidebarState } from "#/shared/ui/Sidebar/Sidebar.types";
 import type { LucideIcon } from "lucide-react";
 import {
   SIDEBAR_ICON_SIZE,
@@ -24,7 +24,7 @@ export const SidebarItem: FC<SidebarItemProps> = ({
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [isHovered, setIsHovered] = useState(false);
-  const isOpen = sidebarState === "open";
+  const isOpen = sidebarState === SidebarState.Open;
   const isActive = pathname === route || pathname.startsWith(`${route}/`);
 
   return (

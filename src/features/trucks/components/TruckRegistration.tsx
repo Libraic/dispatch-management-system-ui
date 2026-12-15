@@ -1,3 +1,4 @@
+import { ToastType } from "#/shared/ui/Toast/types";
 import { type FC, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
@@ -80,7 +81,7 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
       const message = isEditMode
         ? "The truck was successfully updated"
         : "The truck was successfully registered";
-      showToast(message, "SUCCESS");
+      showToast(message, ToastType.Success);
       return;
     }
 

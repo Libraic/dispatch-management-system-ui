@@ -1,12 +1,14 @@
 import React, { type ReactNode, useState } from "react";
 import { Sidebar } from "#/shared/ui/Sidebar/public/Sidebar";
-import type { SidebarState } from "#/shared/ui/Sidebar/Sidebar.types";
+import { SidebarState } from "#/shared/ui/Sidebar/Sidebar.types";
 import { Z_INDEX_4 } from "#/shared/constants/tailwind/tailwindLayout.constants";
 
 export const SidebarWrapper: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const [sidebarState, setSidebarState] = useState<SidebarState>("closed");
+  const [sidebarState, setSidebarState] = useState<SidebarState>(
+    SidebarState.Closed,
+  );
 
   return (
     <div className="h-screen w-screen flex bg-sidebar-background">
@@ -15,7 +17,7 @@ export const SidebarWrapper: React.FC<{ children: ReactNode }> = ({
           relative
           h-[100vh]
           shrink-0
-          ${sidebarState === "open" ? "w-[12rem]" : "w-[4rem]"}
+          ${sidebarState === SidebarState.Open ? "w-[12rem]" : "w-[4rem]"}
           transition-[width]
           duration-300
           ease-[cubic-bezier(0.4,0,0.2,1)]

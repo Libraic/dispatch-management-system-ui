@@ -1,3 +1,4 @@
+import { FieldRequirement } from "#/shared/types/propsTypes";
 import type {
   DriverRegistrationData,
   DriverRegistrationError,
@@ -40,7 +41,7 @@ export const validateGeneralSection = (
 
   const phoneNumberValidation = validatePhoneNumber(
     driverRegistrationData.phoneNumber,
-    "mandatory",
+    FieldRequirement.Mandatory,
     "phone number",
   );
   if (phoneNumberValidation) {

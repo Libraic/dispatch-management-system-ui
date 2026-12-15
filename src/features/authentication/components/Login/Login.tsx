@@ -1,3 +1,4 @@
+import { ErrorType } from "#/shared/types/api.types";
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 import { useContext, useState } from "react";
 import type {
@@ -33,7 +34,7 @@ export const Login = () => {
   const authenticationFailedToast = () => {
     const error = {
       message: "Authentication failed.",
-      type: "GENERAL",
+      type: ErrorType.General,
     } as ApiError;
     handleApiError({
       error: error,

@@ -3,10 +3,10 @@ import type {
   CalendarBookFormHandler,
   DriverWorkforce,
   SchedulableFormProps,
-  SubmitSuccess,
   VehicleMaintenanceData,
   VehicleMaintenanceErrors,
 } from "#/features/planner/types/plannerTypes";
+import { SubmitSuccess } from "#/features/planner/types/plannerTypes";
 import { LiveSearchInputField } from "#/shared/ui/LiveSearchInputField/public/LiveSearchInputField/LiveSearchInputField";
 import type { Renderable } from "#/shared/types/Renderable";
 import { Entity } from "#/shared/types/apiQueryTypes";
@@ -44,7 +44,7 @@ export const VehicleMaintenanceForm = forwardRef<
   const submit = async (): Promise<SubmitSuccess> => {
     if (shopData.location === BLANK_STRING) {
       setShopErrors({ locationError: LOCATION_REQUIRED });
-      return "stay-open";
+      return SubmitSuccess.StayOpen;
     }
 
     const errorMessage = await context!!.upsertVehicleMaintenanceRecordFn(
@@ -57,7 +57,7 @@ export const VehicleMaintenanceForm = forwardRef<
       throw new Error(errorMessage);
     }
 
-    return "close-modal";
+    return SubmitSuccess.CloseModal;
   };
 
   useImperativeHandle(ref, () => ({

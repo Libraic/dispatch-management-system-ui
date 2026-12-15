@@ -1,3 +1,4 @@
+import { ErrorType } from "#/shared/types/api.types";
 import { getBlankCompanyRegistrationData } from "#/features/companies/utils/companyRegistrationUtils";
 import * as React from "react";
 import { useContext, useState } from "react";
@@ -70,7 +71,7 @@ export const CompanyRegistrationPage = () => {
       const token = response.data.token;
       const error = {
         message: "Something went wrong.",
-        type: "GENERAL",
+        type: ErrorType.General,
       } as ApiError;
       if (!token) {
         showToast(error);

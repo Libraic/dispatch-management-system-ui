@@ -1,3 +1,4 @@
+import { DisplayMode } from "#/features/planner/components/internal/blocks/LoadBlock/LoadBlock.types";
 import React, { useContext } from "react";
 import { useActivator } from "#/shared/hooks/useActivator";
 import { useContextMenu } from "#/shared/hooks/useContextMenu";
@@ -83,7 +84,7 @@ export const LoadBlock: React.FC<LoadBlockProps> = ({
       style={{
         left: `${startingPoint}rem`,
         width: isExpanded
-          ? mode !== "full"
+          ? mode !== DisplayMode.Full
             ? "18rem"
             : "fit-content"
           : `${width}rem`,
@@ -91,7 +92,7 @@ export const LoadBlock: React.FC<LoadBlockProps> = ({
     >
       <div
         onMouseEnter={() => {
-          if (mode !== "full") {
+          if (mode !== DisplayMode.Full) {
             setIsExpanded(true);
           }
         }}
