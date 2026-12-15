@@ -9,4 +9,4 @@ export const TRUCKS_VIEW_COLUMNS: Column[] = [
 ];
 
 export const TRUCKS_VIEW_COLUMNS_LAYOUT =
-  "grid-cols-[minmax(16rem,1fr)_minmax(16rem,1fr)_minmax(16rem,1fr)_minmax(16rem,1fr)_minmax(20rem,2fr)_1rem]";
+  "grid-cols-[minmax(8rem,1fr)_minmax(12rem,1.6fr)_minmax(7rem,1fr)_minmax(7rem,1fr)_minmax(8rem,1fr)_2.5rem] gap-x-6 px-6";
