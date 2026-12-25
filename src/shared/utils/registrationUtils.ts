@@ -22,12 +22,13 @@ export const validateEmail = (
   }
 
   const parts = value.split("@");
-  if (parts.length !== 2) {
+  if (parts.length !== 2 || !parts[0] || /\s/.test(value)) {
     return "The format of the e-mail is invalid";
   }
 
-  const anotherPart = parts[1].split(".");
-  if (anotherPart.length !== 2) {
+  // The domain can have any number of parts (e.g. company.co.uk), but none of them can be empty.
+  const domainParts = parts[1].split(".");
+  if (domainParts.length < 2 || domainParts.some((part) => !part)) {
     return "The domain of the e-mail is invalid";
   }
 
