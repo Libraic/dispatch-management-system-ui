@@ -9,10 +9,7 @@ export const DispatcherRegistrationPage = () => {
 
   return (
     <div className="flex flex-col h-full">
-      <PageTitleBar
-        title={dispatcherId ? "Edit Dispatcher" : "Dispatcher Registration"}
-        backRoute={backRoute}
-      />
+      <PageTitleBar title="Dispatcher Profile" backRoute={backRoute} />
       <DispatcherRegistration
         companyUuid={companyUuid!}
         backRoute={backRoute}

@@ -1,7 +1,7 @@
 import { type FC } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { DISPATCHERS_VIEW_COLUMNS_LAYOUT } from "#/features/dispatchers/components/dispatchersTable.constants";
-import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
+import { Avatar } from "#/shared/ui/Avatar/Avatar";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { getDispatcherEditorRoute } from "#/shared/routes/routes";
 import type { GetDispatcherByCriteriaResponse } from "#/features/dispatchers/api/dispatcher.api.types";
@@ -33,11 +33,11 @@ export const DispatcherRow: FC<DispatcherRowProps> = ({ dispatcher }) => {
       `}
     >
       <div className="flex min-w-0 items-center gap-3">
-        <div
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-semibold ${getAvatarColor(dispatcher.name)}`}
-        >
-          {getInitials(dispatcher.name)}
-        </div>
+        <Avatar
+          name={dispatcher.name}
+          imageUrl={dispatcher.avatarUrl}
+          styles="h-7 w-7 text-[0.7rem]"
+        />
         <TableCell data={dispatcher.name} styles="font-medium" />
       </div>
       <TableCell

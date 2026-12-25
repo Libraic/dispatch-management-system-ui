@@ -1,13 +1,15 @@
 import { type FC } from "react";
 import { Phone } from "lucide-react";
 import type { DispatcherRegistrationData } from "#/features/dispatchers/api/dispatcher.api.types";
+import { AvatarPicker } from "#/shared/ui/Avatar/AvatarPicker";
+import type { AvatarChange } from "#/shared/ui/Avatar/Avatar.types";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
-
-// Placeholder photo until dispatchers can upload their own.
-const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=32";
 
 type DispatcherProfileRendererProps = {
   dispatcher: DispatcherRegistrationData;
+  avatarChange: AvatarChange;
+  onAvatarChange: (avatarChange: AvatarChange) => void;
 };
 
 /**
@@ -15,15 +17,18 @@ type DispatcherProfileRendererProps = {
  */
 export const DispatcherProfileRenderer: FC<DispatcherProfileRendererProps> = ({
   dispatcher,
+  avatarChange,
+  onAvatarChange,
 }) => {
   const phoneNumber = formatPhoneNumberInGroups(dispatcher.phoneNumber);
 
   return (
     <div className="flex flex-col items-center gap-y-4 w-full">
-      <img
-        src={PLACEHOLDER_PROFILE_IMAGE}
-        alt="Dispatcher profile"
-        className="w-[7.5rem] h-[7.5rem] rounded-full object-cover border border-sidebar-divider"
+      <AvatarPicker
+        name={dispatcher.name ?? BLANK_STRING}
+        savedImageUrl={dispatcher.avatarUrl}
+        change={avatarChange}
+        onChange={onAvatarChange}
       />
       {dispatcher.name && (
         <p className="text-[0.95rem] font-semibold tracking-wide text-center break-words max-w-full text-sidebar-item-active">

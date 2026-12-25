@@ -2,9 +2,14 @@ import type {
   DispatcherRegistrationData,
   GetDispatcherByCriteriaResponse,
   GetDispatcherByIdResponse,
+  UploadDispatcherAvatarResponse,
   UpsertDispatcherResponse,
 } from "#/features/dispatchers/api/dispatcher.api.types";
-import type { ApiResponse, Page } from "#/shared/types/api.types";
+import type {
+  ApiResponse,
+  NoContentResponse,
+  Page,
+} from "#/shared/types/api.types";
 import { searchByCriteria } from "#/shared/api/searchByCriteria";
 import { filterByCompany } from "#/shared/utils/apiQueryUtils";
 import type { UpsertDispatcherRequest } from "#/features/dispatchers/types/dispatcherApiRequestTypes";
@@ -39,3 +44,20 @@ export const getDispatchersByCriteria = (
     [filterByCompany(companyUuid)],
     { page },
   );
+
+const getDispatcherAvatarUrl = (dispatcherId: string) =>
+  `${DISPATCHERS_BASE_URL}/${encodeURIComponent(dispatcherId)}/avatar`;
+
+export const uploadDispatcherAvatar = (
+  dispatcherId: string,
+  file: File,
+): ApiResponse<UploadDispatcherAvatarResponse> => {
+  const formData = new FormData();
+  formData.append("file", file);
+  return api.post(getDispatcherAvatarUrl(dispatcherId), formData);
+};
+
+export const deleteDispatcherAvatar = (
+  dispatcherId: string,
+): ApiResponse<NoContentResponse> =>
+  api.delete(getDispatcherAvatarUrl(dispatcherId));

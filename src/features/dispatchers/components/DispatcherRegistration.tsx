@@ -5,10 +5,13 @@ import { TextualInputField } from "#/shared/ui/InputField/components/public/Text
 import type {
   DispatcherRegistrationData,
   DispatcherRegistrationErrorData,
+  UploadDispatcherAvatarResponse,
 } from "#/features/dispatchers/api/dispatcher.api.types";
 import { getDispatcherRegistrationErrors } from "#/features/dispatchers/validators/dispatcherRegistration.validator";
 import {
+  deleteDispatcherAvatar,
   getDispatcherById,
+  uploadDispatcherAvatar,
   upsertDispatcher,
 } from "#/features/dispatchers/api/dispatchers.api";
 import { createDispatcherRegistrationDataFromGetDispatcherByIdResponse } from "#/features/dispatchers/mappers/dispatcherRegistration.mapper";
@@ -17,6 +20,9 @@ import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
 import { setObjectStringField } from "#/shared/utils/registrationUtils";
+import type { ApiResponse } from "#/shared/types/api.types";
+import type { AvatarChange } from "#/shared/ui/Avatar/Avatar.types";
+import { getDispatcherEditorRoute } from "#/shared/routes/routes";
 import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
 
 type DispatcherRegistrationProps = {
@@ -39,6 +45,8 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
     useState<DispatcherRegistrationData>({});
   const [dispatcherRegistrationErrors, setDispatcherRegistrationErrors] =
     useState<DispatcherRegistrationErrorData>({});
+  const [avatarChange, setAvatarChange] = useState<AvatarChange>();
+  const [isSaving, setIsSaving] = useState(false);
   const navigate = useNavigate();
   const { showToast } = useContext(ToastContext);
 
@@ -68,6 +76,32 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
     };
   }, [dispatcherId, showToast]);
 
+  /**
+   * Returns whether the avatar is up to date. A failed change is kept, so saving again retries it.
+   */
+  const saveAvatar = async (savedDispatcherId: string): Promise<boolean> => {
+    if (avatarChange === undefined) {
+      return true;
+    }
+
+    const response: Awaited<
+      ApiResponse<Partial<UploadDispatcherAvatarResponse>>
+    > = avatarChange
+      ? await uploadDispatcherAvatar(savedDispatcherId, avatarChange)
+      : await deleteDispatcherAvatar(savedDispatcherId);
+    if (!response.ok) {
+      showToast(
+        `The dispatcher was saved, but the photo was not: ${response.error.message}`,
+      );
+      return false;
+    }
+
+    const avatarUrl = response.data.avatarUrl;
+    setDispatcherRegistrationData((prev) => ({ ...prev, avatarUrl }));
+    setAvatarChange(undefined);
+    return true;
+  };
+
   const registerDispatcher = async () => {
     const registrationErrors = getDispatcherRegistrationErrors(
       dispatcherRegistrationData,
@@ -77,11 +111,30 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
       return;
     }
 
+    setIsSaving(true);
+    await saveDispatcher();
+    setIsSaving(false);
+  };
+
+  const saveDispatcher = async () => {
     const response = await upsertDispatcher(
       dispatcherRegistrationData,
       companyUuid,
     );
     if (response.ok) {
+      const savedDispatcherId = response.data.id;
+      const isAvatarSaved = await saveAvatar(savedDispatcherId);
+      if (!isEditMode) {
+        // From here on the dispatcher exists, so saving again has to update it instead of registering it twice.
+        navigate(
+          `/${companyUuid}${getDispatcherEditorRoute(savedDispatcherId)}`,
+          { replace: true },
+        );
+      }
+      if (!isAvatarSaved) {
+        return;
+      }
+
       const message = isEditMode
         ? "The dispatcher was successfully updated"
         : "The dispatcher was successfully registered";
@@ -135,13 +188,18 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
             action={() => navigate(backRoute)}
           />
           <SubmitButton
-            actionText={isEditMode ? "Save" : "Register"}
+            actionText="Save"
             action={registerDispatcher}
+            isInteractable={!isSaving}
           />
         </div>
       </div>
       <aside className="w-[18rem] shrink-0 flex justify-center px-6 py-8 border-l border-sidebar-divider">
-        <DispatcherProfileRenderer dispatcher={dispatcherRegistrationData} />
+        <DispatcherProfileRenderer
+          dispatcher={dispatcherRegistrationData}
+          avatarChange={avatarChange}
+          onAvatarChange={setAvatarChange}
+        />
       </aside>
     </div>
   );
