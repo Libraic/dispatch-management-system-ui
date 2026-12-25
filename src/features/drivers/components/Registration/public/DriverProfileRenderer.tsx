@@ -8,9 +8,8 @@ import {
   Truck,
 } from "lucide-react";
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
-import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
-import { PHONE_COUNTRIES } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 import { BLANK_SPACE } from "#/shared/constants/globalConstants";
+import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
 
 // Placeholder photo until drivers can upload their own.
 const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=12";
@@ -34,26 +33,14 @@ export const DriverProfileRenderer: FC<DriverProfileRendererProps> = ({
   const fullName = [driver.firstName, driver.lastName]
     .filter(Boolean)
     .join(BLANK_SPACE);
-  const phoneCountry = PHONE_COUNTRIES.find(
-    (country) => country.isoCode === driver.phoneCountryCode,
-  );
-  const phoneNumber = driver.phoneNumber
-    ? [
-        phoneCountry?.dialCode,
-        phoneCountry
-          ? formatPhoneNumberInGroups(
-              driver.phoneNumber,
-              phoneCountry.maxDigits,
-            )
-          : driver.phoneNumber,
-      ]
-        .filter(Boolean)
-        .join(BLANK_SPACE)
-    : undefined;
 
   const details: ProfileDetail[] = [
     { label: "E-mail", icon: Mail, value: driver.email },
-    { label: "Phone number", icon: Phone, value: phoneNumber },
+    {
+      label: "Phone number",
+      icon: Phone,
+      value: formatPhoneNumberInGroups(driver.phoneNumber),
+    },
     {
       label: "Dispatcher",
       icon: Headset,

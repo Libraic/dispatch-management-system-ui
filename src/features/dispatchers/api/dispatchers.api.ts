@@ -18,7 +18,6 @@ export const upsertDispatcher = async (
   const request: UpsertDispatcherRequest = {
     id: dispatcherData.id,
     name: dispatcherData.name,
-    phoneCountryCode: dispatcherData.phoneCountryCode,
     phoneNumber: dispatcherData.phoneNumber,
     companyUuid: companyUuid,
   };

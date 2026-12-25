@@ -2,7 +2,6 @@ export type DispatcherRegistrationData = {
   id?: string;
   name?: string;
   phoneNumber?: string;
-  phoneCountryCode?: string;
 };
 
 export type UpsertDispatcherResponse = {
@@ -13,7 +12,6 @@ export type GetDispatcherByIdResponse = {
   id: string;
   name: string;
   phoneNumber: string;
-  phoneCountryCode: string;
 };
 
 export type DispatcherRegistrationErrorData = {
@@ -24,6 +22,5 @@ export type DispatcherRegistrationErrorData = {
 export type GetDispatcherByCriteriaResponse = {
   id: string;
   name: string;
-  phoneCountryCode?: string;
   phoneNumber?: string;
 };

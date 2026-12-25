@@ -2,8 +2,6 @@ import { type FC } from "react";
 import { Phone } from "lucide-react";
 import type { DispatcherRegistrationData } from "#/features/dispatchers/api/dispatcher.api.types";
 import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
-import { PHONE_COUNTRIES } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
-import { BLANK_SPACE } from "#/shared/constants/globalConstants";
 
 // Placeholder photo until dispatchers can upload their own.
 const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=32";
@@ -18,22 +16,7 @@ type DispatcherProfileRendererProps = {
 export const DispatcherProfileRenderer: FC<DispatcherProfileRendererProps> = ({
   dispatcher,
 }) => {
-  const phoneCountry = PHONE_COUNTRIES.find(
-    (country) => country.isoCode === dispatcher.phoneCountryCode,
-  );
-  const phoneNumber = dispatcher.phoneNumber
-    ? [
-        phoneCountry?.dialCode,
-        phoneCountry
-          ? formatPhoneNumberInGroups(
-              dispatcher.phoneNumber,
-              phoneCountry.maxDigits,
-            )
-          : dispatcher.phoneNumber,
-      ]
-        .filter(Boolean)
-        .join(BLANK_SPACE)
-    : undefined;
+  const phoneNumber = formatPhoneNumberInGroups(dispatcher.phoneNumber);
 
   return (
     <div className="flex flex-col items-center gap-y-4 w-full">
@@ -61,7 +44,7 @@ export const DispatcherProfileRenderer: FC<DispatcherProfileRendererProps> = ({
               title={phoneNumber}
               className="text-[0.85rem] font-light tracking-wide truncate text-sidebar-item-hover"
             >
-              {phoneNumber}
+              {formatPhoneNumberInGroups(phoneNumber)}
             </span>
           </li>
         </ul>

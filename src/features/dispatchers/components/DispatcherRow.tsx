@@ -6,32 +6,9 @@ import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { getDispatcherEditorRoute } from "#/shared/routes/routes";
 import type { GetDispatcherByCriteriaResponse } from "#/features/dispatchers/api/dispatcher.api.types";
 import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
-import { PHONE_COUNTRIES } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
-import { BLANK_SPACE } from "#/shared/constants/globalConstants";
 
 type DispatcherRowProps = {
   dispatcher: GetDispatcherByCriteriaResponse;
-};
-
-const formatDispatcherPhoneNumber = ({
-  phoneCountryCode,
-  phoneNumber,
-}: GetDispatcherByCriteriaResponse) => {
-  if (!phoneNumber) {
-    return undefined;
-  }
-  const country = PHONE_COUNTRIES.find(
-    (phoneCountry) => phoneCountry.isoCode === phoneCountryCode,
-  );
-  if (!country) {
-    return phoneNumber;
-  }
-  // e.g. "🇺🇸 (+1) 123 456 789 0"
-  return [
-    country.flag,
-    `(${country.dialCode})`,
-    formatPhoneNumberInGroups(phoneNumber, country.maxDigits),
-  ].join(BLANK_SPACE);
 };
 
 export const DispatcherRow: FC<DispatcherRowProps> = ({ dispatcher }) => {
@@ -64,7 +41,7 @@ export const DispatcherRow: FC<DispatcherRowProps> = ({ dispatcher }) => {
         <TableCell data={dispatcher.name} styles="font-medium" />
       </div>
       <TableCell
-        data={formatDispatcherPhoneNumber(dispatcher)}
+        data={formatPhoneNumberInGroups(dispatcher.phoneNumber)}
         styles="tabular-nums"
       />
     </div>

@@ -28,18 +28,12 @@ import {
 } from "#/shared/ui/SearchSelectField/searchSources";
 import { filterByCompany } from "#/shared/utils/apiQueryUtils";
 import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
-import {
-  DEFAULT_PHONE_COUNTRY,
-  PHONE_COUNTRIES,
-} from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 
 export const DriverRegistrationPage = () => {
   const { companyUuid, driverId } = useParams();
   const isEditMode = driverId !== undefined;
   const [driverRegistrationData, setDriverRegistrationData] =
-    useState<DriverRegistrationData>({
-      phoneCountryCode: DEFAULT_PHONE_COUNTRY.isoCode,
-    });
+    useState<DriverRegistrationData>({});
   const [driverRegistrationErrors, setDriverRegistrationErrors] =
     useState<DriverRegistrationError>({});
   const navigate = useNavigate();
@@ -97,10 +91,6 @@ export const DriverRegistrationPage = () => {
   };
 
   const companySearchFilters = [filterByCompany(companyUuid!)];
-  const phoneCountry =
-    PHONE_COUNTRIES.find(
-      (country) => country.isoCode === driverRegistrationData.phoneCountryCode,
-    ) ?? DEFAULT_PHONE_COUNTRY;
 
   return (
     <div className="flex flex-col h-full">
@@ -166,20 +156,9 @@ export const DriverRegistrationPage = () => {
               />
               <PhoneNumberInputField
                 label="Phone Number"
-                errorMessage={
-                  driverRegistrationErrors.phoneNumber ??
-                  driverRegistrationErrors.phoneCountryCode
-                }
-                country={phoneCountry}
+                errorMessage={driverRegistrationErrors.phoneNumber}
                 phoneNumber={driverRegistrationData.phoneNumber}
                 isMandatory={true}
-                onCountryChange={(country) =>
-                  setObjectStringField(
-                    setDriverRegistrationData,
-                    "phoneCountryCode",
-                    country.isoCode,
-                  )
-                }
                 onPhoneNumberChange={(phoneNumber: string) =>
                   setObjectStringField(
                     setDriverRegistrationData,

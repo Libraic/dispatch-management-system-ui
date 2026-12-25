@@ -18,10 +18,6 @@ import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
 import { setObjectStringField } from "#/shared/utils/registrationUtils";
 import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
-import {
-  DEFAULT_PHONE_COUNTRY,
-  PHONE_COUNTRIES,
-} from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
 
 type DispatcherRegistrationProps = {
   companyUuid: string;
@@ -40,9 +36,7 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
 }) => {
   const isEditMode = dispatcherId !== undefined;
   const [dispatcherRegistrationData, setDispatcherRegistrationData] =
-    useState<DispatcherRegistrationData>({
-      phoneCountryCode: DEFAULT_PHONE_COUNTRY.isoCode,
-    });
+    useState<DispatcherRegistrationData>({});
   const [dispatcherRegistrationErrors, setDispatcherRegistrationErrors] =
     useState<DispatcherRegistrationErrorData>({});
   const navigate = useNavigate();
@@ -98,12 +92,6 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
     showToast(response.error.message);
   };
 
-  const phoneCountry =
-    PHONE_COUNTRIES.find(
-      (country) =>
-        country.isoCode === dispatcherRegistrationData.phoneCountryCode,
-    ) ?? DEFAULT_PHONE_COUNTRY;
-
   return (
     <div className="flex flex-1 min-h-0">
       <div className="flex-1 flex flex-col gap-y-2 px-6 py-6">
@@ -129,16 +117,8 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
             <PhoneNumberInputField
               label="Phone Number"
               errorMessage={dispatcherRegistrationErrors.phoneNumber}
-              country={phoneCountry}
               phoneNumber={dispatcherRegistrationData.phoneNumber}
               isMandatory={true}
-              onCountryChange={(country) =>
-                setObjectStringField(
-                  setDispatcherRegistrationData,
-                  "phoneCountryCode",
-                  country.isoCode,
-                )
-              }
               onPhoneNumberChange={(phoneNumber: string) =>
                 setObjectStringField(
                   setDispatcherRegistrationData,

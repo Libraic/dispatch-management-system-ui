@@ -12,7 +12,6 @@ export const createCreateDriverRequestFromDriverRegistrationData = (
     id: driverRegistrationData.id,
     firstName: driverRegistrationData.firstName,
     lastName: driverRegistrationData.lastName,
-    phoneCountryCode: driverRegistrationData.phoneCountryCode,
     phoneNumber: driverRegistrationData.phoneNumber,
     email: driverRegistrationData.email,
     companyUuid: companyUuid,
@@ -29,7 +28,6 @@ export const createDriverRegistrationDataFromGetDriverByIdResponse = (
   firstName: driver.firstName,
   lastName: driver.lastName,
   email: driver.email,
-  phoneCountryCode: driver.countryCode,
   phoneNumber: driver.phoneNumber,
   dispatcherAssignmentData: driver.dispatcher
     ? { uuid: driver.dispatcher.id, name: driver.dispatcher.name }

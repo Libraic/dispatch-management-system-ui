@@ -18,7 +18,6 @@ export interface DriverRegistrationData {
   firstName?: string;
   lastName?: string;
   phoneNumber?: string;
-  phoneCountryCode?: string;
   email?: string;
   truckAssignmentData?: TruckAssignmentData;
   trailerAssignmentData?: TrailerAssignmentData;
@@ -28,7 +27,6 @@ export interface DriverRegistrationData {
 export interface DriverRegistrationError {
   firstName?: string;
   lastName?: string;
-  phoneCountryCode?: string;
   phoneNumber?: string;
   email?: string;
   truckNumber?: string;

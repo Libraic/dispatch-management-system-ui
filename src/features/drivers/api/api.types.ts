@@ -2,7 +2,6 @@ export type CreateDriverRequest = {
   id?: string;
   firstName?: string;
   lastName?: string;
-  phoneCountryCode?: string;
   phoneNumber?: string;
   email?: string;
   companyUuid?: string;
@@ -42,7 +41,6 @@ export type GetDriverByIdResponse = {
   id: string;
   firstName: string;
   lastName: string;
-  countryCode: string;
   phoneNumber: string;
   email: string;
   dispatcher?: GetDispatcherData;
@@ -57,7 +55,6 @@ export type DriverData = {
   fullName: string;
   truckNumber: string;
   trailerNumber: string;
-  phoneCountryCode: string;
   phoneNumber: string;
   state: string;
   city: string;
