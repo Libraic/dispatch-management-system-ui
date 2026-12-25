@@ -1,1 +1,0 @@
-export const USA_PHONE_NUMBER_MAX_DIGITS = 10;

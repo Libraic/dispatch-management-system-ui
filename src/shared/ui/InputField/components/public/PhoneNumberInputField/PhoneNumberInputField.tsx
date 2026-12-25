@@ -6,7 +6,7 @@ import { PHONE_NUMBER_PLACEHOLDER } from "#/shared/constants/placeholderConstant
 import {
   extractPhoneNumberDigits,
   formatPhoneNumberInGroups,
-} from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
+} from "#/shared/utils/phoneNumber.utils";
 
 type PhoneNumberInputFieldProps = {
   label: string;

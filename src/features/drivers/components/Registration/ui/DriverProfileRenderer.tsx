@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { DriverRegistrationData } from "#/features/drivers/components/Registration/types/driverRegistration.types";
 import { BLANK_SPACE } from "#/shared/constants/globalConstants";
-import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
 
 // Placeholder photo until drivers can upload their own.
 const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=12";

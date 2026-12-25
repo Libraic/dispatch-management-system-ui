@@ -1,7 +1,7 @@
 import { type FC } from "react";
 import { Phone } from "lucide-react";
 import type { DispatcherRegistrationData } from "#/features/dispatchers/api/dispatcher.api.types";
-import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
 
 // Placeholder photo until dispatchers can upload their own.
 const PLACEHOLDER_PROFILE_IMAGE = "https://i.pravatar.cc/240?img=32";

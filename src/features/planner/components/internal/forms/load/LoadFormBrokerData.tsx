@@ -2,11 +2,7 @@ import { useContext } from "react";
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
 import { setObjectStringField } from "#/shared/utils/registrationUtils";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
-import { PHONE_NUMBER_PLACEHOLDER } from "#/shared/constants/placeholderConstants";
-import {
-  formatPhoneNumber,
-  isPhoneNumberValid,
-} from "#/shared/utils/inputField.utils";
+import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
 import { LoadContext } from "#/features/planner/context/LoadContext";
 
 export const LoadFormBrokerData = () => {
@@ -37,22 +33,16 @@ export const LoadFormBrokerData = () => {
         }
         tailwindProperties={{ maxWidth: "max-w-[11.40rem]" }}
       />
-      <TextualInputField
+      <PhoneNumberInputField
         label="Contact Number"
-        placeholder={PHONE_NUMBER_PLACEHOLDER}
-        inputFieldValue={
-          loadContext.loadData.representativeContactNumber ?? BLANK_STRING
-        }
-        saveInputData={(representativeContactNumber: string) =>
+        phoneNumber={loadContext.loadData.representativeContactNumber}
+        onPhoneNumberChange={(representativeContactNumber: string) =>
           setObjectStringField(
             loadContext.setLoadData,
             "representativeContactNumber",
             representativeContactNumber,
           )
         }
-        formatter={formatPhoneNumber}
-        validator={isPhoneNumberValid}
-        tailwindProperties={{ maxWidth: "max-w-[11.40rem]" }}
         errorMessage={
           loadContext.loadDataErrors.representativeContactNumberError
         }

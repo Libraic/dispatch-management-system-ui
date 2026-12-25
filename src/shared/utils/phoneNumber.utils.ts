@@ -1,5 +1,6 @@
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
-import { USA_PHONE_NUMBER_MAX_DIGITS } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.constants";
+
+const USA_PHONE_NUMBER_MAX_DIGITS = 10;
 
 // Keeps only the digits, dropping the US country code: "+1 (415) 345-6789" -> "4153456789".
 // The leading 1 is dropped only when there are too many digits, so that editing the start of a

@@ -8,11 +8,8 @@ import {
   PLANNER_TEXT_SIZE,
 } from "#/features/planner/constants/plannerConstants";
 import { GoogleIcon } from "#/shared/ui/GoogleIcon/GoogleIcon";
-import {
-  formatCurrency,
-  formatNumber,
-  formatPhoneNumber,
-} from "#/shared/utils/inputField.utils";
+import { formatCurrency, formatNumber } from "#/shared/utils/inputField.utils";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
 import { divide } from "#/shared/utils/number.utils";
 
 export const DispatcherRow: React.FC<{
@@ -54,7 +51,9 @@ export const DispatcherRow: React.FC<{
           </p>
           <p className="text-gray-500">
             {dispatchingRelation.dispatcher &&
-              formatPhoneNumber(dispatchingRelation.dispatcher.phoneNumber)}
+              formatPhoneNumberInGroups(
+                dispatchingRelation.dispatcher.phoneNumber,
+              )}
           </p>
         </div>
         <div

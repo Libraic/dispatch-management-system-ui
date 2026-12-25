@@ -5,7 +5,7 @@ import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { getDispatcherEditorRoute } from "#/shared/routes/routes";
 import type { GetDispatcherByCriteriaResponse } from "#/features/dispatchers/api/dispatcher.api.types";
-import { formatPhoneNumberInGroups } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField.utils";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
 
 type DispatcherRowProps = {
   dispatcher: GetDispatcherByCriteriaResponse;

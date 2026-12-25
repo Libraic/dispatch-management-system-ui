@@ -14,7 +14,7 @@ import {
   MILES_REQUIRED_ERROR,
   REVENUE_REQUIRED_ERROR,
 } from "#/features/planner/constants/validationMessages.constants";
-import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
+import { extractPhoneNumberDigits } from "#/shared/utils/phoneNumber.utils";
 
 export const getErrorsIfPresent = (loadData: LoadData) => {
   const loadErrors: LoadDataError = {};
@@ -33,7 +33,7 @@ export const getErrorsIfPresent = (loadData: LoadData) => {
   }
 
   const representativeContactNumber = loadData.representativeContactNumber
-    ? cleanPhoneNumber(loadData.representativeContactNumber)
+    ? extractPhoneNumberDigits(loadData.representativeContactNumber)
     : BLANK_STRING;
   const representativeContactNumberValidation = validatePhoneNumber(
     representativeContactNumber,

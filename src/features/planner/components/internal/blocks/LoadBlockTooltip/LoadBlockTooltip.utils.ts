@@ -3,7 +3,7 @@ import type {
   LoadLocationData,
 } from "#/features/planner/types/plannerTypes";
 import { divideNumbersAsStrings } from "#/shared/utils/number.utils";
-import { formatPhoneNumber } from "#/shared/utils/inputField.utils";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
 
 export const getLoadBlockTooltipData = (
   driverFullName: string,
@@ -23,11 +23,11 @@ export const getLoadBlockTooltipData = (
   if (load.representative) {
     data.set("Representative", load.representative);
   }
-  if (load.representativeContactNumber) {
-    data.set(
-      "Contact Number",
-      formatPhoneNumber(load.representativeContactNumber),
-    );
+  const contactNumber = formatPhoneNumberInGroups(
+    load.representativeContactNumber,
+  );
+  if (contactNumber) {
+    data.set("Contact Number", contactNumber);
   }
   data.set("Pick Up Location", firstLocation.location);
   data.set("Pick Up Date", firstLocation.date);

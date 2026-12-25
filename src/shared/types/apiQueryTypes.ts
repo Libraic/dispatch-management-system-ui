@@ -13,16 +13,6 @@ export type SearchFilter = {
   value?: string;
 };
 
-/** The body of a POST <entity>/search request; all filters must match. */
-export type SearchCriteria = {
-  filters: SearchFilter[];
-};
-
-export type PaginationData = {
-  size: number;
-  pages: number;
-};
-
 export enum Entity {
   DISPATCHER = "Dispatcher",
   DRIVER = "Driver",

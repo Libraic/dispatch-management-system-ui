@@ -13,7 +13,7 @@ import { ZERO } from "#/shared/constants/globalConstants";
 import { fromGetVehicleMaintenanceRecordToVehicleMaintenanceData } from "#/features/planner/utils/vehicleMaintenanceUtils";
 import { fromGetDaysOffPeriodResponseToDaysOffPeriodData } from "#/features/planner/utils/daysOffUtils";
 import { v4 as uuidv4 } from "uuid";
-import { cleanPhoneNumber } from "#/shared/utils/inputField.utils";
+import { extractPhoneNumberDigits } from "#/shared/utils/phoneNumber.utils";
 import { timeToHHmm } from "#/shared/types/timeTypes";
 import {
   fromGetLoadResponseToLoadData,
@@ -91,7 +91,7 @@ export const toUpsertLoadRequest = (
   relationId: string,
 ): UpsertLoadRequest => {
   const representativeContactNumber = loadData.representativeContactNumber
-    ? cleanPhoneNumber(loadData.representativeContactNumber)
+    ? extractPhoneNumberDigits(loadData.representativeContactNumber)
     : undefined;
   return {
     loadUuid: loadData.id,

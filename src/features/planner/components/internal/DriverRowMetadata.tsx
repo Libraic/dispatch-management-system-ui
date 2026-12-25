@@ -1,11 +1,8 @@
 import { TABLE_BORDER_BASE_COLOR } from "#/shared/constants/tailwind/tailwindColors.constants";
 import React from "react";
 import type { DriverWorkforce } from "#/features/planner/types/plannerTypes";
-import {
-  formatCurrency,
-  formatNumber,
-  formatPhoneNumber,
-} from "#/shared/utils/inputField.utils";
+import { formatCurrency, formatNumber } from "#/shared/utils/inputField.utils";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
 import { divide } from "#/shared/utils/number.utils";
 import { DriverRowCellContainer } from "#/features/planner/components/internal/DriverRowCellContainer";
 
@@ -24,7 +21,7 @@ export const DriverRowMetadata: React.FC<DriverRowMetadataProps> = ({
         <p>{driverLoadData.driver && driverLoadData.driver.fullName}</p>
         <p className="text-gray-500">
           {driverLoadData.driver &&
-            formatPhoneNumber(driverLoadData.driver.phoneNumber)}
+            formatPhoneNumberInGroups(driverLoadData.driver.phoneNumber)}
         </p>
       </div>
       <DriverRowCellContainer
