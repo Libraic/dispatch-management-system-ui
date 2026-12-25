@@ -6,13 +6,10 @@ import type { DriverRegistrationData } from "#/features/drivers/components/Regis
 import { getDriverById } from "#/features/drivers/api/drivers.api";
 import { createDriverRegistrationDataFromGetDriverByIdResponse } from "#/features/drivers/mappers/driverRegistration.mapper";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
-import { RegistrationForm } from "#/features/drivers/components/Registration/ui/RegistrationForm";
-import { ActionType } from "#/shared/types/ui.types";
+import { DriverRegistrationForm } from "#/features/drivers/components/Registration/ui/DriverRegistrationForm";
 
 export const DriverRegistrationPage = () => {
   const { companyUuid, driverId } = useParams();
-  const actionType =
-    driverId !== undefined ? ActionType.Edit : ActionType.Registration;
   const [driverRegistrationData, setDriverRegistrationData] =
     useState<DriverRegistrationData>({});
   const { showToast } = useContext(ToastContext);
@@ -44,17 +41,11 @@ export const DriverRegistrationPage = () => {
 
   return (
     <div className="flex flex-col h-full">
-      <PageTitleBar
-        title={
-          actionType === ActionType.Edit ? "Edit Driver" : "Driver Registration"
-        }
-        backRoute={driversRoute}
-      />
-      <RegistrationForm
+      <PageTitleBar title="Driver Profile" backRoute={driversRoute} />
+      <DriverRegistrationForm
         driverRegistrationData={driverRegistrationData}
         setDriverRegistrationData={setDriverRegistrationData}
         companyUuid={companyUuid!!}
-        actionType={actionType}
       />
     </div>
   );

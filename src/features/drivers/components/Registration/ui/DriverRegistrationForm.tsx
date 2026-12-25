@@ -40,15 +40,17 @@ type RegistrationFormProps = {
   driverRegistrationData: DriverRegistrationData;
   setDriverRegistrationData: Dispatch<SetStateAction<DriverRegistrationData>>;
   companyUuid: string;
-  actionType: ActionType;
 };
 
-export function RegistrationForm({
+export function DriverRegistrationForm({
   driverRegistrationData,
   setDriverRegistrationData,
   companyUuid,
-  actionType,
 }: RegistrationFormProps) {
+  const actionType =
+    driverRegistrationData.id !== undefined
+      ? ActionType.Edit
+      : ActionType.Registration;
   const navigate = useNavigate();
   const [driverRegistrationErrors, setDriverRegistrationErrors] =
     useState<DriverRegistrationError>({});
@@ -172,16 +174,6 @@ export function RegistrationForm({
             Contact Details
           </h2>
           <div className="grid grid-cols-2 gap-x-10 gap-y-5 w-fit">
-            <TextualInputField
-              label="E-mail"
-              errorMessage={driverRegistrationErrors.email}
-              placeholder="john.doe@gmail.com"
-              inputFieldValue={driverRegistrationData.email}
-              isMandatory={true}
-              saveInputData={(email: string) =>
-                setObjectStringField(setDriverRegistrationData, "email", email)
-              }
-            />
             <PhoneNumberInputField
               label="Phone Number"
               errorMessage={driverRegistrationErrors.phoneNumber}
@@ -193,6 +185,16 @@ export function RegistrationForm({
                   "phoneNumber",
                   phoneNumber,
                 )
+              }
+            />
+            <TextualInputField
+              label="E-mail"
+              errorMessage={driverRegistrationErrors.email}
+              placeholder="john.doe@gmail.com"
+              inputFieldValue={driverRegistrationData.email}
+              isMandatory={true}
+              saveInputData={(email: string) =>
+                setObjectStringField(setDriverRegistrationData, "email", email)
               }
             />
           </div>
@@ -286,7 +288,7 @@ export function RegistrationForm({
             action={() => navigate(driversRoute)}
           />
           <SubmitButton
-            actionText={actionType === ActionType.Edit ? "Save" : "Register"}
+            actionText="Save"
             action={registerDriver}
             isInteractable={!isSaving}
           />
