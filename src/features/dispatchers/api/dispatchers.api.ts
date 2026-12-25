@@ -24,6 +24,7 @@ export const upsertDispatcher = async (
     id: dispatcherData.id,
     name: dispatcherData.name,
     phoneNumber: dispatcherData.phoneNumber,
+    email: dispatcherData.email,
     companyUuid: companyUuid,
   };
 

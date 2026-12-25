@@ -1,10 +1,16 @@
 import { type FC } from "react";
-import { Phone } from "lucide-react";
+import { type LucideIcon, Mail, Phone } from "lucide-react";
 import type { DispatcherRegistrationData } from "#/features/dispatchers/api/dispatcher.api.types";
 import { AvatarPicker } from "#/shared/ui/Avatar/AvatarPicker";
 import type { AvatarChange } from "#/shared/ui/Avatar/Avatar.types";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
+
+type ProfileDetail = {
+  label: string;
+  icon: LucideIcon;
+  value?: string;
+};
 
 type DispatcherProfileRendererProps = {
   dispatcher: DispatcherRegistrationData;
@@ -20,7 +26,15 @@ export const DispatcherProfileRenderer: FC<DispatcherProfileRendererProps> = ({
   avatarChange,
   onAvatarChange,
 }) => {
-  const phoneNumber = formatPhoneNumberInGroups(dispatcher.phoneNumber);
+  const details: ProfileDetail[] = [
+    {
+      label: "Phone number",
+      icon: Phone,
+      value: formatPhoneNumberInGroups(dispatcher.phoneNumber),
+    },
+    { label: "E-mail", icon: Mail, value: dispatcher.email },
+  ];
+  const filledDetails = details.filter((detail) => detail.value);
 
   return (
     <div className="flex flex-col items-center gap-y-4 w-full">
@@ -36,22 +50,24 @@ export const DispatcherProfileRenderer: FC<DispatcherProfileRendererProps> = ({
         </p>
       )}
 
-      {phoneNumber && (
+      {filledDetails.length > 0 && (
         <ul className="flex flex-col gap-y-3 w-full pt-4 border-t border-sidebar-divider">
-          <li className="flex items-center gap-x-3 min-w-0">
-            <Phone
-              size={16}
-              strokeWidth={1.75}
-              className="shrink-0 text-sidebar-item"
-              aria-label="Phone number"
-            />
-            <span
-              title={phoneNumber}
-              className="text-[0.85rem] font-light tracking-wide truncate text-sidebar-item-hover"
-            >
-              {formatPhoneNumberInGroups(phoneNumber)}
-            </span>
-          </li>
+          {filledDetails.map(({ label, icon: Icon, value }) => (
+            <li key={label} className="flex items-center gap-x-3 min-w-0">
+              <Icon
+                size={16}
+                strokeWidth={1.75}
+                className="shrink-0 text-sidebar-item"
+                aria-label={label}
+              />
+              <span
+                title={value}
+                className="text-[0.85rem] font-light tracking-wide truncate text-sidebar-item-hover"
+              >
+                {value}
+              </span>
+            </li>
+          ))}
         </ul>
       )}
     </div>

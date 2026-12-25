@@ -4,6 +4,7 @@ import type {
   DispatcherRegistrationErrorData,
 } from "#/features/dispatchers/api/dispatcher.api.types";
 import {
+  validateEmail,
   validateMandatoryField,
   validatePhoneNumber,
 } from "#/shared/utils/registrationUtils";
@@ -30,6 +31,14 @@ export const getDispatcherRegistrationErrors = (
   );
   if (phoneNumberValidation) {
     errors.phoneNumber = phoneNumberValidation;
+  }
+
+  const emailValidation = validateEmail(
+    dispatcherRegistrationData.email,
+    false,
+  );
+  if (emailValidation) {
+    errors.email = emailValidation;
   }
 
   return errors;

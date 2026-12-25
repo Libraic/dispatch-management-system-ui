@@ -20,7 +20,7 @@ import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
 import { setObjectStringField } from "#/shared/utils/registrationUtils";
-import type { ApiResponse } from "#/shared/types/api.types";
+import { type ApiResponse, ErrorType } from "#/shared/types/api.types";
 import type { AvatarChange } from "#/shared/ui/Avatar/Avatar.types";
 import { getDispatcherEditorRoute } from "#/shared/routes/routes";
 import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/PhoneNumberInputField/PhoneNumberInputField";
@@ -142,7 +142,12 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
       return;
     }
 
-    showToast(response.error.message);
+    const error = response.error;
+    if (error.type === ErrorType.Validation && error.errors) {
+      setDispatcherRegistrationErrors(error.errors);
+    } else {
+      showToast(error.message);
+    }
   };
 
   return (
@@ -167,16 +172,31 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
                 )
               }
             />
-            <PhoneNumberInputField
-              label="Phone Number"
-              errorMessage={dispatcherRegistrationErrors.phoneNumber}
-              phoneNumber={dispatcherRegistrationData.phoneNumber}
-              isMandatory={true}
-              onPhoneNumberChange={(phoneNumber: string) =>
+            <div className="col-start-1">
+              <PhoneNumberInputField
+                label="Phone Number"
+                errorMessage={dispatcherRegistrationErrors.phoneNumber}
+                phoneNumber={dispatcherRegistrationData.phoneNumber}
+                isMandatory={true}
+                onPhoneNumberChange={(phoneNumber: string) =>
+                  setObjectStringField(
+                    setDispatcherRegistrationData,
+                    "phoneNumber",
+                    phoneNumber,
+                  )
+                }
+              />
+            </div>
+            <TextualInputField
+              label="E-mail"
+              errorMessage={dispatcherRegistrationErrors.email}
+              placeholder="john.doe@gmail.com"
+              inputFieldValue={dispatcherRegistrationData.email}
+              saveInputData={(email: string) =>
                 setObjectStringField(
                   setDispatcherRegistrationData,
-                  "phoneNumber",
-                  phoneNumber,
+                  "email",
+                  email,
                 )
               }
             />

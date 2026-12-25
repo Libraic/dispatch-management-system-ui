@@ -9,5 +9,6 @@ export const createDispatcherRegistrationDataFromGetDispatcherByIdResponse = (
   id: dispatcher.id,
   name: dispatcher.name,
   phoneNumber: dispatcher.phoneNumber,
+  email: dispatcher.email,
   avatarUrl: dispatcher.avatarUrl,
 });

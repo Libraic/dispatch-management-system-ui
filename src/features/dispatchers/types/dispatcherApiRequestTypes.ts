@@ -3,5 +3,6 @@ export type UpsertDispatcherRequest = {
   id?: string;
   name?: string;
   phoneNumber?: string;
+  email?: string;
   companyUuid?: string;
 };
