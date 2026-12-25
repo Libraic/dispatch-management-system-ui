@@ -13,7 +13,5 @@ export const createTruckRegistrationDataFromGetTruckByIdResponse = (
   model: truck.model,
   truckYear: toOptionalString(truck.truckYear),
   truckMake: truck.truckMake,
-  fuelType: truck.fuelType,
   color: truck.color,
-  weight: toOptionalString(truck.weight),
 });

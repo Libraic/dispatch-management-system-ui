@@ -2,10 +2,10 @@ export const INTERNAL_SERVER_ERROR =
   "An internal server error occurred. Please try again later";
 
 // Truck
-export const TRUCK_NUMBER_IS_MANDATORY = "The planner number cannot be empty";
+export const TRUCK_NUMBER_IS_MANDATORY = "The truck number cannot be empty";
 export const VIN_NUMBER_IS_MANDATORY = "The VIN number cannot be empty";
-export const TRUCK_YEAR_INVALID = "The planner year is not valid";
-export const TRUCK_WEIGHT_INVALID = "The planner weight is not valid";
+export const TRUCK_MAKE_IS_MANDATORY = "The truck make cannot be empty";
+export const TRUCK_YEAR_INVALID = "The truck year is not valid";
 
 // Trailer
 export const TRAILER_NUMBER_IS_MANDATORY = "The trailer number cannot be empty";

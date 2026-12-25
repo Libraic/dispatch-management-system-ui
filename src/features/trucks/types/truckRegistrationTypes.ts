@@ -5,14 +5,12 @@ export type TruckRegistrationData = {
   model?: string;
   truckYear?: string;
   truckMake?: string;
-  fuelType?: string;
   color?: string;
-  weight?: string;
 };
 
 export type TruckRegistrationError = {
   truckNumber: string;
   vinNumber: string;
   truckYear: string;
-  weight: string;
+  truckMake: string;
 };

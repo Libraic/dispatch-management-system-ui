@@ -103,7 +103,7 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
           <h2 className="text-[1rem] font-semibold tracking-wide text-sidebar-item-hover">
             Truck Information
           </h2>
-          <div className="grid grid-cols-3 gap-x-10 gap-y-5 w-fit">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-1 w-fit">
             <TextualInputField
               label="Truck Number"
               errorMessage={truckRegistrationErrors.truckNumber}
@@ -117,29 +117,36 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
                 )
               }
             />
-            <TextualInputField
-              label="VIN Number"
-              errorMessage={truckRegistrationErrors.vinNumber}
-              inputFieldValue={truckRegistrationData.vinNumber}
-              isMandatory={true}
-              saveInputData={(value: string) =>
-                setTruckDataField(setTruckRegistrationData, "vinNumber", value)
-              }
-            />
-            <TextualInputField
-              label="Truck Make"
-              inputFieldValue={truckRegistrationData.truckMake}
-              isMandatory={false}
-              saveInputData={(value: string) =>
-                setTruckDataField(setTruckRegistrationData, "truckMake", value)
-              }
-            />
+            <div className="col-start-1">
+              <TextualInputField
+                label="Truck Make"
+                errorMessage={truckRegistrationErrors.truckMake}
+                inputFieldValue={truckRegistrationData.truckMake}
+                isMandatory={true}
+                saveInputData={(value: string) =>
+                  setTruckDataField(
+                    setTruckRegistrationData,
+                    "truckMake",
+                    value,
+                  )
+                }
+              />
+            </div>
             <TextualInputField
               label="Model"
               inputFieldValue={truckRegistrationData.model}
               isMandatory={false}
               saveInputData={(value: string) =>
                 setTruckDataField(setTruckRegistrationData, "model", value)
+              }
+            />
+            <TextualInputField
+              label="VIN Number"
+              errorMessage={truckRegistrationErrors.vinNumber}
+              inputFieldValue={truckRegistrationData.vinNumber}
+              isMandatory={false}
+              saveInputData={(value: string) =>
+                setTruckDataField(setTruckRegistrationData, "vinNumber", value)
               }
             />
             <TextualInputField
@@ -157,30 +164,13 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
           <h2 className="text-[1rem] font-semibold tracking-wide text-sidebar-item-hover">
             Specifications
           </h2>
-          <div className="grid grid-cols-3 gap-x-10 gap-y-5 w-fit">
-            <TextualInputField
-              label="Fuel Type"
-              inputFieldValue={truckRegistrationData.fuelType}
-              isMandatory={false}
-              saveInputData={(value: string) =>
-                setTruckDataField(setTruckRegistrationData, "fuelType", value)
-              }
-            />
+          <div className="grid grid-cols-2 gap-x-10 gap-y-5 w-fit">
             <TextualInputField
               label="Color"
               inputFieldValue={truckRegistrationData.color}
               isMandatory={false}
               saveInputData={(value: string) =>
                 setTruckDataField(setTruckRegistrationData, "color", value)
-              }
-            />
-            <TextualInputField
-              label="Weight (lbs)"
-              errorMessage={truckRegistrationErrors.weight}
-              inputFieldValue={truckRegistrationData.weight}
-              isMandatory={false}
-              saveInputData={(value: string) =>
-                setTruckDataField(setTruckRegistrationData, "weight", value)
               }
             />
           </div>

@@ -11,7 +11,7 @@ export const getBlankTruckRegistrationErrors = (): TruckRegistrationError => {
     truckNumber: BLANK_STRING,
     vinNumber: BLANK_STRING,
     truckYear: BLANK_STRING,
-    weight: BLANK_STRING,
+    truckMake: BLANK_STRING,
   };
 };
 
@@ -31,12 +31,10 @@ export const getUpsertTruckRequest = (
     id: truckData.id,
     companyUuid: companyUuid,
     truckNumber: truckData.truckNumber,
-    vinNumber: truckData.vinNumber,
+    vinNumber: truckData.vinNumber?.trim(),
     model: truckData.model,
     truckYear: truckData.truckYear,
     truckMake: truckData.truckMake,
-    fuelType: truckData.fuelType,
     color: truckData.color,
-    weight: truckData.weight,
   };
 };

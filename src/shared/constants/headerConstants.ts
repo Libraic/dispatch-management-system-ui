@@ -35,7 +35,7 @@ export const LOADS_PAGE_HEADER = {
 
 export const TRUCKS_PAGE_HEADER = {
   header: "Trucks List",
-  subheader: "Manage your planner",
+  subheader: "Manage your trucks",
 };
 
 export const TRAILERS_PAGE_HEADER = {

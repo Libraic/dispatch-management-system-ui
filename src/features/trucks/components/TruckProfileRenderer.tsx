@@ -3,12 +3,10 @@ import {
   Calendar,
   Factory,
   Fingerprint,
-  Fuel,
   type LucideIcon,
   Palette,
   Tag,
   Truck,
-  Weight,
 } from "lucide-react";
 import type { TruckRegistrationData } from "#/features/trucks/types/truckRegistrationTypes";
 
@@ -33,13 +31,7 @@ export const TruckProfileRenderer: FC<TruckProfileRendererProps> = ({
     { label: "Make", icon: Factory, value: truck.truckMake },
     { label: "Model", icon: Tag, value: truck.model },
     { label: "Year", icon: Calendar, value: truck.truckYear },
-    { label: "Fuel type", icon: Fuel, value: truck.fuelType },
     { label: "Color", icon: Palette, value: truck.color },
-    {
-      label: "Weight",
-      icon: Weight,
-      value: truck.weight ? `${truck.weight} lbs` : undefined,
-    },
   ];
   const filledDetails = details.filter((detail) => detail.value);
 

@@ -4,10 +4,9 @@ import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
 export class Truck implements Renderable {
   uuid: string;
   truckNumber: string;
-  vinNumber: string;
+  vinNumber?: string;
   model: string;
   truckMake: string;
-  fuelType: string;
 
   constructor(truckData: TruckData) {
     this.uuid = truckData.uuid;
@@ -15,7 +14,6 @@ export class Truck implements Renderable {
     this.vinNumber = truckData.vinNumber;
     this.model = truckData.model;
     this.truckMake = truckData.truckMake;
-    this.fuelType = truckData.fuelType;
   }
 
   renderOnList(): string {

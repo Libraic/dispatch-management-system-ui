@@ -5,12 +5,10 @@ export type UpsertTruckResponse = {
 export type GetTruckByIdResponse = {
   id: string;
   truckNumber: string;
-  vinNumber: string;
+  vinNumber?: string;
   model?: string;
   truckYear?: number;
   truckMake?: string;
-  fuelType?: string;
   color?: string;
-  weight?: number;
   createdAt: string;
 };

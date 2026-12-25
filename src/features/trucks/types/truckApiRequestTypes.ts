@@ -7,7 +7,5 @@ export type UpsertTruckRequest = {
   model?: string;
   truckYear?: string;
   truckMake?: string;
-  fuelType?: string;
   color?: string;
-  weight?: string;
 };

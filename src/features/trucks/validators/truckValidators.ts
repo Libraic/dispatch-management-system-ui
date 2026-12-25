@@ -1,9 +1,8 @@
 import { getBlankTruckRegistrationErrors } from "#/features/trucks/utils/truckUtils";
 import {
+  TRUCK_MAKE_IS_MANDATORY,
   TRUCK_NUMBER_IS_MANDATORY,
-  TRUCK_WEIGHT_INVALID,
   TRUCK_YEAR_INVALID,
-  VIN_NUMBER_IS_MANDATORY,
 } from "#/shared/constants/errorMessageConstants";
 import type {
   TruckRegistrationData,
@@ -22,18 +21,13 @@ export const validateTruckRegistrationData = (
     wasErrorFound = true;
   }
 
-  if (!data.vinNumber?.trim()) {
-    errors.vinNumber = VIN_NUMBER_IS_MANDATORY;
+  if (!data.truckMake?.trim()) {
+    errors.truckMake = TRUCK_MAKE_IS_MANDATORY;
     wasErrorFound = true;
   }
 
   if (data.truckYear && !isPositiveNumber(data.truckYear)) {
     errors.truckYear = TRUCK_YEAR_INVALID;
-    wasErrorFound = true;
-  }
-
-  if (data.weight && !isPositiveNumber(data.weight)) {
-    errors.weight = TRUCK_WEIGHT_INVALID;
     wasErrorFound = true;
   }
 

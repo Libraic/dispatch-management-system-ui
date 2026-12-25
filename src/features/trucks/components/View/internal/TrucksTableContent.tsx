@@ -36,10 +36,9 @@ export const TrucksTableContent: React.FC<{ trucks: Page<TruckData> }> = ({
             data={truck.truckNumber}
             styles="font-medium tabular-nums"
           />
+          <TableCell data={truck.truckMake} />
           <TableCell data={truck.vinNumber} styles="tabular-nums" />
           <TableCell data={truck.model} />
-          <TableCell data={truck.truckMake} />
-          <TableCell data={truck.fuelType} />
           <button
             type="button"
             aria-label="Truck actions"
