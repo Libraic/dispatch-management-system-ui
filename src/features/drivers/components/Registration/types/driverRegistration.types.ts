@@ -19,6 +19,7 @@ export interface DriverRegistrationData {
   lastName?: string;
   phoneNumber?: string;
   email?: string;
+  avatarUrl?: string;
   truckAssignmentData?: TruckAssignmentData;
   trailerAssignmentData?: TrailerAssignmentData;
   dispatcherAssignmentData?: DispatcherAssignmentData;

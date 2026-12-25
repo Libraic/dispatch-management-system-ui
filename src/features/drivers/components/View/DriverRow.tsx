@@ -1,4 +1,4 @@
-import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
+import { Avatar } from "#/shared/ui/Avatar/Avatar";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { type FC, Fragment, useContext } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -66,11 +66,11 @@ export const DriverRow: FC<DriverRowProps> = ({
         `}
       >
         <div className="flex min-w-0 items-center gap-3">
-          <div
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-semibold ${getAvatarColor(driver.fullName ?? BLANK_STRING)}`}
-          >
-            {getInitials(driver.fullName ?? "")}
-          </div>
+          <Avatar
+            name={driver.fullName ?? BLANK_STRING}
+            imageUrl={driver.avatarUrl}
+            styles="h-7 w-7 text-[0.7rem]"
+          />
           <TableCell data={driver.fullName} styles="font-medium" />
         </div>
         <TableCell data={formatPhoneNumberInGroups(driver.phoneNumber)} />

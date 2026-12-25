@@ -29,6 +29,7 @@ export const createDriverRegistrationDataFromGetDriverByIdResponse = (
   lastName: driver.lastName,
   email: driver.email,
   phoneNumber: driver.phoneNumber,
+  avatarUrl: driver.avatarUrl,
   dispatcherAssignmentData: driver.dispatcher
     ? { uuid: driver.dispatcher.id, name: driver.dispatcher.name }
     : undefined,

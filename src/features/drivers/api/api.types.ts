@@ -14,10 +14,15 @@ export type UpsertDriverResponse = {
   id: string;
 };
 
+export type UploadDriverAvatarResponse = {
+  avatarUrl: string;
+};
+
 export type GetDriverByCriteriaResponse = {
   id: string;
   fullName: string;
   phoneNumber: string;
+  avatarUrl?: string;
   truckNumber?: string;
   trailerNumber?: string;
   trailerType?: string;
@@ -44,6 +49,7 @@ export type GetDriverByIdResponse = {
   lastName: string;
   phoneNumber: string;
   email: string;
+  avatarUrl?: string;
   dispatcher?: GetDispatcherData;
   trailer?: GetTrailerData;
   truck?: GetTruckData;

@@ -18,7 +18,11 @@ import {
   TRUCK_SEARCH_SOURCE,
 } from "#/shared/ui/SearchSelectField/searchSources";
 import { getDriverRegistrationErrors } from "#/features/drivers/validators/driverRegistration.validator";
-import { upsertDriver } from "#/features/drivers/api/drivers.api";
+import {
+  deleteDriverAvatar,
+  uploadDriverAvatar,
+  upsertDriver,
+} from "#/features/drivers/api/drivers.api";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
 import { DriverProfileRenderer } from "#/features/drivers/components/Registration/ui/DriverProfileRenderer";
 import { CancelButton } from "#/shared/ui/Buttons/CancelButton";
@@ -26,13 +30,15 @@ import { PhoneNumberInputField } from "#/shared/ui/InputField/components/public/
 import { filterByCompany } from "#/shared/utils/apiQueryUtils";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { ToastType } from "#/shared/ui/Toast/types";
-import { ErrorType } from "#/shared/types/api.types";
+import type { UploadDriverAvatarResponse } from "#/features/drivers/api/api.types";
+import { type ApiResponse, ErrorType } from "#/shared/types/api.types";
 import { ActionType } from "#/shared/types/ui.types";
-import { DRIVERS } from "#/shared/routes/routes";
+import type { AvatarChange } from "#/shared/ui/Avatar/Avatar.types";
+import { DRIVERS, getDriverEditorRoute } from "#/shared/routes/routes";
 
 type RegistrationFormProps = {
   driverRegistrationData: DriverRegistrationData;
-  setDriverRegistrationData: Dispatch<SetStateAction<DriverRegistrationError>>;
+  setDriverRegistrationData: Dispatch<SetStateAction<DriverRegistrationData>>;
   companyUuid: string;
   actionType: ActionType;
 };
@@ -46,8 +52,35 @@ export function RegistrationForm({
   const navigate = useNavigate();
   const [driverRegistrationErrors, setDriverRegistrationErrors] =
     useState<DriverRegistrationError>({});
+  const [avatarChange, setAvatarChange] = useState<AvatarChange>();
+  const [isSaving, setIsSaving] = useState(false);
   const { showToast } = useContext(ToastContext);
   const driversRoute = `/${companyUuid!}${DRIVERS}`;
+
+  /**
+   * Returns whether the avatar is up to date. A failed change is kept, so saving again retries it.
+   */
+  const saveAvatar = async (driverId: string): Promise<boolean> => {
+    if (avatarChange === undefined) {
+      return true;
+    }
+
+    const response: Awaited<ApiResponse<Partial<UploadDriverAvatarResponse>>> =
+      avatarChange
+        ? await uploadDriverAvatar(driverId, avatarChange)
+        : await deleteDriverAvatar(driverId);
+    if (!response.ok) {
+      showToast(
+        `The driver was saved, but the photo was not: ${response.error.message}`,
+      );
+      return false;
+    }
+
+    const avatarUrl = response.data.avatarUrl;
+    setDriverRegistrationData((prev) => ({ ...prev, avatarUrl }));
+    setAvatarChange(undefined);
+    return true;
+  };
 
   const registerDriver = async () => {
     const registrationErrors = getDriverRegistrationErrors(
@@ -58,8 +91,26 @@ export function RegistrationForm({
       return;
     }
 
+    setIsSaving(true);
+    await saveDriver();
+    setIsSaving(false);
+  };
+
+  const saveDriver = async () => {
     const response = await upsertDriver(driverRegistrationData, companyUuid!);
     if (response.ok) {
+      const driverId = response.data.id;
+      const isAvatarSaved = await saveAvatar(driverId);
+      if (actionType === ActionType.Registration) {
+        // From here on the driver exists, so saving again has to update it instead of registering it twice.
+        navigate(`/${companyUuid}${getDriverEditorRoute(driverId)}`, {
+          replace: true,
+        });
+      }
+      if (!isAvatarSaved) {
+        return;
+      }
+
       const message =
         actionType === ActionType.Edit
           ? "The driver was successfully updated"
@@ -237,11 +288,16 @@ export function RegistrationForm({
           <SubmitButton
             actionText={actionType === ActionType.Edit ? "Save" : "Register"}
             action={registerDriver}
+            isInteractable={!isSaving}
           />
         </div>
       </div>
       <aside className="w-[18rem] shrink-0 flex justify-center px-6 py-8 border-l border-sidebar-divider">
-        <DriverProfileRenderer driver={driverRegistrationData} />
+        <DriverProfileRenderer
+          driver={driverRegistrationData}
+          avatarChange={avatarChange}
+          onAvatarChange={setAvatarChange}
+        />
       </aside>
     </div>
   );
