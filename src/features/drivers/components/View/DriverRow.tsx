@@ -1,4 +1,3 @@
-import { DRIVERS_VIEW_COLUMNS_LAYOUT } from "#/features/drivers/components/View/public/DriversTable/driversTable.constants";
 import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
 import { type FC, Fragment, useContext } from "react";
@@ -13,6 +12,8 @@ import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { DriversTableContext } from "#/features/drivers/context/DriversTableContext";
 import type { GetDriverByCriteriaResponse } from "#/features/drivers/api/api.types";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
+import { formatPhoneNumberInGroups } from "#/shared/utils/phoneNumber.utils";
+import { DRIVERS_VIEW_COLUMNS_LAYOUT } from "#/features/drivers/components/View/DriversTable.constants";
 
 type DriverRowProps = {
   driver: GetDriverByCriteriaResponse;
@@ -72,9 +73,10 @@ export const DriverRow: FC<DriverRowProps> = ({
           </div>
           <TableCell data={driver.fullName} styles="font-medium" />
         </div>
-        <TableCell data={driver.dispatcherName} />
+        <TableCell data={formatPhoneNumberInGroups(driver.phoneNumber)} />
         <TableCell data={driver.truckNumber} styles="tabular-nums" />
         <TableCell data={driver.trailerNumber} styles="tabular-nums" />
+        <TableCell data={driver.trailerType} />
         <button
           type="button"
           aria-label="Driver actions"

@@ -17,9 +17,10 @@ export type UpsertDriverResponse = {
 export type GetDriverByCriteriaResponse = {
   id: string;
   fullName: string;
-  dispatcherName?: string;
+  phoneNumber: string;
   truckNumber?: string;
   trailerNumber?: string;
+  trailerType?: string;
 };
 
 export type GetDispatcherData = {

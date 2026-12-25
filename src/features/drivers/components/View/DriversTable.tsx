@@ -1,8 +1,8 @@
-import { DriversTableContent } from "#/features/drivers/components/View/internal/DriversTableContent";
+import { DriversTableContent } from "#/features/drivers/components/View/DriversTableContent";
 import {
   DRIVERS_VIEW_COLUMNS,
   DRIVERS_VIEW_COLUMNS_LAYOUT,
-} from "#/features/drivers/components/View/public/DriversTable/driversTable.constants";
+} from "#/features/drivers/components/View/DriversTable.constants";
 
 export const DriversTable = () => {
   return (

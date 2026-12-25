@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { PaginationBar } from "#/shared/ui/PaginationBar/public/PaginationBar";
-import { DriversTable } from "#/features/drivers/components/View/public/DriversTable/DriversTable";
+import { DriversTable } from "#/features/drivers/components/View/DriversTable";
 import { TableHeader } from "#/shared/ui/Table/public/TableHeader";
 import { DRIVER_REGISTRATION } from "#/shared/routes/routes";
 import { DRIVERS_PAGE_HEADER } from "#/shared/constants/headerConstants";

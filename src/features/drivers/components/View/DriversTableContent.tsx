@@ -1,5 +1,5 @@
 import { Fragment, useContext } from "react";
-import { DriverRow } from "#/features/drivers/components/View/internal/DriverRow";
+import { DriverRow } from "#/features/drivers/components/View/DriverRow";
 import { DriversTableContext } from "#/features/drivers/context/DriversTableContext";
 
 export const DriversTableContent = () => {
