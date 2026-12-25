@@ -68,7 +68,6 @@ export const VehicleMaintenanceForm = forwardRef<
     <div className="flex flex-col items-center justify-center pt-5">
       <LiveSearchInputField
         label="Location"
-        placeholder="Los Angeles, CA"
         value={shopData.location}
         saveData={(city: Renderable) => {
           setShopData((prevShopData) => ({

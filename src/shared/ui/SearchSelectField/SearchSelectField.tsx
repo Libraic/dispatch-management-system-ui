@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
 import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
@@ -11,7 +11,6 @@ import { useSearchOptions } from "#/shared/ui/SearchSelectField/useSearchOptions
 
 type SearchSelectFieldProps<T> = {
   label: string;
-  placeholder: string;
   source: SearchSource<T>;
   /** The label of the selected option; empty when nothing is selected. */
   selectedLabel?: string;
@@ -27,7 +26,6 @@ type SearchSelectFieldProps<T> = {
 
 export const SearchSelectField = <T,>({
   label,
-  placeholder,
   source,
   selectedLabel,
   onSelect,
@@ -39,6 +37,8 @@ export const SearchSelectField = <T,>({
 }: SearchSelectFieldProps<T>) => {
   const [query, setQuery] = useState(BLANK_STRING);
   const [isOpen, setIsOpen] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const inputId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const hasSelection = Boolean(selectedLabel);
@@ -87,24 +87,34 @@ export const SearchSelectField = <T,>({
     <div className="flex flex-col min-h-[5.5rem]">
       <div
         ref={containerRef}
-        className={`relative flex items-center max-w-[20rem] pl-5 pr-3 bg-white rounded-[0.6rem] transition-colors ${borderColor}`}
+        className={`group/field relative flex items-center max-w-[20rem] pl-3.5 pr-3 bg-white rounded-[0.6rem] transition-colors ${borderColor}`}
       >
         <InputFieldLabel
           label={label}
           isFocused={isHighlighted}
+          isFloating={
+            isHighlighted || isFocused || hasSelection || Boolean(query)
+          }
+          htmlFor={inputId}
           isMandatory={isMandatory}
           isError={Boolean(errorMessage)}
         />
 
         <input
           ref={inputRef}
+          id={inputId}
           className={`flex-1 min-w-0 py-[0.8rem] leading-none font-light text-[0.85rem] text-sidebar-item-hover bg-transparent border-none focus:outline-none truncate ${hasSelection ? "cursor-default" : BLANK_STRING}`}
           type="text"
           autoComplete="off"
           readOnly={hasSelection}
-          placeholder={isHighlighted ? BLANK_STRING : placeholder}
           value={hasSelection ? selectedLabel : query}
-          onFocus={() => !hasSelection && setIsOpen(true)}
+          onFocus={() => {
+            setIsFocused(true);
+            if (!hasSelection) {
+              setIsOpen(true);
+            }
+          }}
+          onBlur={() => setIsFocused(false)}
           onChange={(e) => {
             setQuery(e.target.value);
             setIsOpen(true);

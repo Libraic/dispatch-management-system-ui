@@ -7,7 +7,6 @@ import type { TailwindProperties } from "#/shared/types/style";
 
 type NumericInputFieldProps = {
   label: string;
-  placeholder: string;
   inputFieldValue: string;
   saveInputData: (value: string) => void;
   isMandatory?: boolean;
@@ -20,7 +19,6 @@ type NumericInputFieldProps = {
 
 export const NumericInputField: React.FC<NumericInputFieldProps> = ({
   label,
-  placeholder,
   inputFieldValue,
   isMandatory,
   onFocus,
@@ -32,7 +30,6 @@ export const NumericInputField: React.FC<NumericInputFieldProps> = ({
   return (
     <InputField
       label={label}
-      placeholder={placeholder}
       inputFieldValue={formatStringNumber(inputFieldValue)}
       inputMode={InputMode.Decimal}
       type="text"

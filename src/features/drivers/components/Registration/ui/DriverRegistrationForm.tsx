@@ -142,7 +142,6 @@ export function DriverRegistrationForm({
             <TextualInputField
               label="First Name"
               errorMessage={driverRegistrationErrors.firstName}
-              placeholder="John"
               inputFieldValue={driverRegistrationData.firstName}
               isMandatory={true}
               saveInputData={(firstName: string) =>
@@ -156,7 +155,6 @@ export function DriverRegistrationForm({
             <TextualInputField
               label="Last Name"
               errorMessage={driverRegistrationErrors.lastName}
-              placeholder="Doe"
               inputFieldValue={driverRegistrationData.lastName}
               isMandatory={true}
               saveInputData={(lastName: string) =>
@@ -190,7 +188,6 @@ export function DriverRegistrationForm({
             <TextualInputField
               label="E-mail"
               errorMessage={driverRegistrationErrors.email}
-              placeholder="john.doe@gmail.com"
               inputFieldValue={driverRegistrationData.email}
               saveInputData={(email: string) =>
                 setObjectStringField(setDriverRegistrationData, "email", email)
@@ -206,7 +203,6 @@ export function DriverRegistrationForm({
             <SearchSelectField
               label="Dispatcher"
               errorMessage={driverRegistrationErrors.dispatcher}
-              placeholder="John Doe"
               source={DISPATCHER_SEARCH_SOURCE}
               searchFilters={companySearchFilters}
               selectedLabel={
@@ -231,7 +227,6 @@ export function DriverRegistrationForm({
             <SearchSelectField
               label="Truck"
               errorMessage={driverRegistrationErrors.truckNumber}
-              placeholder="RK-2021"
               source={TRUCK_SEARCH_SOURCE}
               searchFilters={companySearchFilters}
               selectedLabel={
@@ -256,7 +251,6 @@ export function DriverRegistrationForm({
             <SearchSelectField
               label="Trailer"
               errorMessage={driverRegistrationErrors.trailerNumber}
-              placeholder="TK-2013"
               source={TRAILER_SEARCH_SOURCE}
               searchFilters={companySearchFilters}
               selectedLabel={

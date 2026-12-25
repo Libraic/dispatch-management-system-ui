@@ -107,7 +107,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             <TextualInputField
               label="Truck Number"
               errorMessage={truckRegistrationErrors.truckNumber}
-              placeholder="R12-3456"
               inputFieldValue={truckRegistrationData.truckNumber}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -121,7 +120,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             <TextualInputField
               label="VIN Number"
               errorMessage={truckRegistrationErrors.vinNumber}
-              placeholder="1FTFW1E50JKC12345"
               inputFieldValue={truckRegistrationData.vinNumber}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -130,7 +128,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             />
             <TextualInputField
               label="Truck Make"
-              placeholder="Freightliner"
               inputFieldValue={truckRegistrationData.truckMake}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -139,7 +136,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             />
             <TextualInputField
               label="Model"
-              placeholder="Cascadia"
               inputFieldValue={truckRegistrationData.model}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -149,7 +145,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             <TextualInputField
               label="Truck Year"
               errorMessage={truckRegistrationErrors.truckYear}
-              placeholder="2025"
               inputFieldValue={truckRegistrationData.truckYear}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -165,7 +160,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
           <div className="grid grid-cols-3 gap-x-10 gap-y-5 w-fit">
             <TextualInputField
               label="Fuel Type"
-              placeholder="Diesel"
               inputFieldValue={truckRegistrationData.fuelType}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -174,7 +168,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             />
             <TextualInputField
               label="Color"
-              placeholder="White"
               inputFieldValue={truckRegistrationData.color}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -184,7 +177,6 @@ export const TruckRegistration: FC<TruckRegistrationProps> = ({
             <TextualInputField
               label="Weight (lbs)"
               errorMessage={truckRegistrationErrors.weight}
-              placeholder="10000"
               inputFieldValue={truckRegistrationData.weight}
               isMandatory={false}
               saveInputData={(value: string) =>

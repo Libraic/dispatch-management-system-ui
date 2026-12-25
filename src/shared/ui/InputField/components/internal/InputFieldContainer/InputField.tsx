@@ -1,4 +1,4 @@
-import { type ChangeEvent, forwardRef, useState } from "react";
+import { type ChangeEvent, forwardRef, useId, useState } from "react";
 import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
@@ -9,7 +9,6 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
   (
     {
       label,
-      placeholder,
       inputFieldValue,
       inputMode,
       type,
@@ -25,6 +24,7 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
     },
     ref,
   ) => {
+    const inputId = useId();
     const [isFocused, setIsFocused] = useState(false);
     const handleFocus = () => {
       setIsFocused(true);
@@ -50,11 +50,6 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
         ? "border-2 border-light-blue"
         : "border-2 border-light-grey";
 
-    const inputFieldPlaceholder =
-      !isFocused && (!inputFieldValue || inputFieldValue === BLANK_STRING)
-        ? placeholder
-        : BLANK_STRING;
-
     return (
       <div
         className={`
@@ -65,7 +60,7 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
         <div
           ref={ref}
           className={`
-            relative px-5 bg-white rounded-[0.6rem] 
+            group/field relative pl-3.5 pr-6.5 bg-white rounded-[0.6rem] 
             ${tailwindProperties?.width || "max-w-[20rem]"} 
             ${borderColor}
           `}
@@ -73,11 +68,14 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
           <InputFieldLabel
             label={label}
             isFocused={isFocused}
+            isFloating={isFocused || Boolean(inputFieldValue)}
+            htmlFor={inputId}
             isMandatory={isMandatory}
             isError={Boolean(errorMessage)}
           />
 
           <input
+            id={inputId}
             disabled={isReadOnly}
             className={`
               py-[0.8rem] leading-none font-light text-[0.85rem] 
@@ -89,7 +87,6 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
             type={type}
             autoComplete="off"
             name={getInputTagNameFromLabel(label)}
-            placeholder={inputFieldPlaceholder}
             value={
               inputFieldValue
                 ? formatter

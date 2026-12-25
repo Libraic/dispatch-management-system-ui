@@ -9,7 +9,6 @@ export const LoadMetadata = () => {
     <div>
       <TextualInputField
         label="Load #"
-        placeholder="115840"
         inputFieldValue={loadContext.loadData.loadNumber}
         saveInputData={(loadNumber: string) =>
           setObjectStringField(

@@ -8,7 +8,6 @@ import type { TailwindProperties } from "#/shared/types/style";
 
 type CurrencyInputFieldProps = {
   label: string;
-  placeholder: string;
   inputFieldValue: string;
   isMandatory?: boolean;
   errorMessage?: string;
@@ -20,7 +19,6 @@ type CurrencyInputFieldProps = {
 
 export const CurrencyInputField: React.FC<CurrencyInputFieldProps> = ({
   label,
-  placeholder,
   inputFieldValue,
   isMandatory,
   onFocus,
@@ -31,7 +29,6 @@ export const CurrencyInputField: React.FC<CurrencyInputFieldProps> = ({
   return (
     <InputField
       label={label}
-      placeholder={placeholder}
       inputFieldValue={
         inputFieldValue !== BLANK_STRING
           ? `${DOLLAR_SIGN} ${formatStringNumber(inputFieldValue)}`

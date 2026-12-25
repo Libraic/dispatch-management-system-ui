@@ -33,7 +33,6 @@ import type { Page } from "#/shared/types/api.types";
  */
 export const LiveSearchInputField = <D,>({
   label,
-  placeholder,
   value,
   entityType,
   errorMessage,
@@ -49,7 +48,6 @@ export const LiveSearchInputField = <D,>({
   const [query, setQuery] = useState(value);
   const [items, setItems] = useState<Renderable[]>([]);
   const [isLiveSearchActive, setIsLiveSearchActive] = useState(false);
-  const [placeholderText, setPlaceholderText] = useState(placeholder);
   const endpoint = LIVE_SEARCH_ENDPOINTS[entityType].endpoint;
   const searchField = LIVE_SEARCH_ENDPOINTS[entityType].searchField;
   const usesSearchEndpoint =
@@ -74,7 +72,6 @@ export const LiveSearchInputField = <D,>({
   const inputFormContainerRef = useRef<HTMLDivElement>(null);
   const liveSearchDivRef = useUnfocus(() => {
     setIsLiveSearchActive(false);
-    setPlaceholderText(placeholder);
     setItems(EMPTY_ARRAY);
   }, [inputFormContainerRef]);
 
@@ -84,11 +81,9 @@ export const LiveSearchInputField = <D,>({
         <TextualInputField
           ref={inputFormContainerRef}
           label={label}
-          placeholder={placeholderText}
           inputFieldValue={query}
           onFocus={() => {
             setIsLiveSearchActive(true);
-            setPlaceholderText(BLANK_STRING);
             if (value !== BLANK_STRING) {
               setQuery(value);
             }

@@ -12,7 +12,6 @@ export const TextualInputField = forwardRef<
   (
     {
       label,
-      placeholder,
       inputFieldValue,
       isMandatory,
       onFocus,
@@ -27,7 +26,6 @@ export const TextualInputField = forwardRef<
     return (
       <InputField
         label={label}
-        placeholder={placeholder}
         inputFieldValue={inputFieldValue}
         inputMode={InputMode.Text}
         type="text"

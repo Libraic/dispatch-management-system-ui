@@ -1,5 +1,4 @@
 import { TextualInputField } from "#/shared/ui/InputField/components/public/TextualInputField";
-import { COMPANY_EMAIL_PLACEHOLDER } from "#/shared/constants/placeholderConstants";
 import { setCompanyStringField } from "#/features/companies/utils/companyRegistrationUtils";
 import { useContext } from "react";
 import { CompanyRegistrationContext } from "#/features/companies/context/CompanyRegistrationContext";
@@ -15,7 +14,6 @@ export const CompanyRegistrationAuthDataForm = () => {
     <div className="flex flex-row gap-5.5 mb-10">
       <TextualInputField
         label="E-mail"
-        placeholder={COMPANY_EMAIL_PLACEHOLDER}
         inputFieldValue={companyRegistrationData.email}
         isMandatory={true}
         errorMessage={companyRegistrationErrors.email}

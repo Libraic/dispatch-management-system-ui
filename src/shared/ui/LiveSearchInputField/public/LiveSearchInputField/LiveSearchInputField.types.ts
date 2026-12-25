@@ -66,9 +66,6 @@ export interface LiveSearchInputFieldProps<D> {
   /** The label used for the <input> tag inside the live-search Input Form component. */
   label: string;
 
-  /** The placeholder text shown in the underlying <input> tag. */
-  placeholder: string;
-
   /** The value of the query parameter that will be used to filter data. */
   value: string;
 

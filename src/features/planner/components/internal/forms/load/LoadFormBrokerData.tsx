@@ -11,7 +11,6 @@ export const LoadFormBrokerData = () => {
     <div className="flex flex-row gap-x-5">
       <TextualInputField
         label="Broker"
-        placeholder="Degiro"
         inputFieldValue={loadContext.loadData.broker}
         saveInputData={(broker: string) =>
           setObjectStringField(loadContext.setLoadData, "broker", broker)
@@ -22,7 +21,6 @@ export const LoadFormBrokerData = () => {
       />
       <TextualInputField
         label="Representative"
-        placeholder="C. H. Robinson"
         inputFieldValue={loadContext.loadData.representative ?? BLANK_STRING}
         saveInputData={(representative: string) =>
           setObjectStringField(

@@ -85,7 +85,6 @@ export const Login = () => {
       <div className="flex flex-col w-[15rem] gap-y-[2rem]">
         <TextualInputField
           label="Email"
-          placeholder="username@domain.com"
           inputFieldValue={loginData.username || BLANK_STRING}
           saveInputData={(username: string) =>
             setLoginData((prev) => ({ ...prev, username }))

@@ -99,10 +99,13 @@ export const TimePicker: FC<TimePickerProps> = ({ time, setTime, label }) => {
     <Fragment>
       <div className="min-h-[6.5rem]">
         <div className="relative inline-block">
-          <InputFieldLabel
-            label={label ?? "Time"}
-            isFocused={open || editMode}
-          />
+          {/* Keeps the label clear of the rounded corner. */}
+          <div className="absolute left-1.5 top-0">
+            <InputFieldLabel
+              label={label ?? "Time"}
+              isFocused={open || editMode}
+            />
+          </div>
           <div
             ref={inputRef}
             role="button"

@@ -21,11 +21,14 @@ export const SelectorField = <D extends string | number>({
   const [borderColor, setBorderColor] = useState("border-light-grey");
   return (
     <div className={`relative ${borderColor}`}>
-      <InputFieldLabel
-        label={label}
-        isFocused={borderColor === BORDER_NORMAL_COLOR}
-        isMandatory={false}
-      />
+      {/* Keeps the label clear of the rounded corner. */}
+      <div className="absolute left-1.5 top-0">
+        <InputFieldLabel
+          label={label}
+          isFocused={borderColor === BORDER_NORMAL_COLOR}
+          isMandatory={false}
+        />
+      </div>
       <select
         className={`
           flex items-center py-0.5 px-2

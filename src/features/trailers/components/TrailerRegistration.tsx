@@ -112,7 +112,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="Trailer Number"
               errorMessage={trailerRegistrationErrors.trailerNumber}
-              placeholder="R12-3456"
               inputFieldValue={trailerRegistrationData.trailerNumber}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -126,7 +125,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="VIN Number"
               errorMessage={trailerRegistrationErrors.vinNumber}
-              placeholder="1FTFW1E50JKC12345"
               inputFieldValue={trailerRegistrationData.vinNumber}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -139,7 +137,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             />
             <TextualInputField
               label="Trailer Make"
-              placeholder="Great Dane"
               inputFieldValue={trailerRegistrationData.trailerMake}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -153,7 +150,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="Trailer Year"
               errorMessage={trailerRegistrationErrors.trailerYear}
-              placeholder="2020"
               inputFieldValue={trailerRegistrationData.trailerYear}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -174,7 +170,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="Equipment Type"
               errorMessage={trailerRegistrationErrors.equipmentType}
-              placeholder="Flatbed"
               inputFieldValue={trailerRegistrationData.equipmentType}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -188,7 +183,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="Equipment Size (ft)"
               errorMessage={trailerRegistrationErrors.equipmentSize}
-              placeholder="48"
               inputFieldValue={trailerRegistrationData.equipmentSize}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -202,7 +196,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="Max Weight (lbs)"
               errorMessage={trailerRegistrationErrors.maxWeight}
-              placeholder="10000"
               inputFieldValue={trailerRegistrationData.maxWeight}
               isMandatory={true}
               saveInputData={(value: string) =>
@@ -216,7 +209,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             <TextualInputField
               label="Pallet Capacity"
               errorMessage={trailerRegistrationErrors.palletCapacity}
-              placeholder="24"
               inputFieldValue={trailerRegistrationData.palletCapacity}
               isMandatory={false}
               saveInputData={(value: string) =>
@@ -229,7 +221,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             />
             <TextualInputField
               label="Tire Size"
-              placeholder="295/75R22.5"
               inputFieldValue={trailerRegistrationData.tireSize}
               isMandatory={false}
               saveInputData={(value: string) =>

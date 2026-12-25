@@ -20,7 +20,6 @@ export const LoadFormRevenue = () => {
     <div className="flex items-center flex-row gap-x-5">
       <CurrencyInputField
         label="Revenue"
-        placeholder="100.25"
         inputFieldValue={revenue}
         saveInputData={(revenue: string) =>
           setObjectStringField(loadContext.setLoadData, "revenue", revenue)
@@ -31,7 +30,6 @@ export const LoadFormRevenue = () => {
       />
       <NumericInputField
         label="Loaded Miles"
-        placeholder="300"
         inputFieldValue={loadedMiles}
         saveInputData={(loadedMiles: string) =>
           setObjectStringField(
@@ -46,7 +44,6 @@ export const LoadFormRevenue = () => {
       />
       <NumericInputField
         label="Empty Miles"
-        placeholder="30"
         inputFieldValue={loadContext.loadData.emptyMiles ?? BLANK_STRING}
         saveInputData={(emptyMiles: string) =>
           setObjectStringField(
@@ -60,7 +57,6 @@ export const LoadFormRevenue = () => {
       />
       <NumericInputField
         label="RPM"
-        placeholder={BLANK_STRING}
         inputFieldValue={rpm}
         saveInputData={() => {}}
         tailwindProperties={{ maxWidth: "max-w-[11rem]" }}

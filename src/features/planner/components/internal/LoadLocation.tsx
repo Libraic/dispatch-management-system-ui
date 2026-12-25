@@ -80,7 +80,6 @@ export const LoadLocation: React.FC<LoadLocationProps> = ({ loadLocation }) => {
       </div>
       <LiveSearchInputField
         label={label}
-        placeholder="Los Angeles, CA"
         value={value}
         saveData={(city: Renderable) => {
           loadContext.setLoadData((prevData) => ({
@@ -104,7 +103,6 @@ export const LoadLocation: React.FC<LoadLocationProps> = ({ loadLocation }) => {
       />
       <TextualInputField
         label="Address"
-        placeholder="742 Evergreen Terrace"
         inputFieldValue={loadLocation.address ?? BLANK_STRING}
         saveInputData={(address: string) => {
           loadContext.setLoadData((prevData) => ({

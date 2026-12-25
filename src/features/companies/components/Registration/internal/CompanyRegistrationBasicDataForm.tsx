@@ -13,7 +13,6 @@ export const CompanyRegistrationBasicDataForm = () => {
     <div className="flex flex-row gap-5.5 mb-10">
       <TextualInputField
         label="Name"
-        placeholder="Alpha Expedition"
         inputFieldValue={companyRegistrationData.name}
         isMandatory={true}
         errorMessage={companyRegistrationErrors.name}
@@ -23,7 +22,6 @@ export const CompanyRegistrationBasicDataForm = () => {
       />
       <TextualInputField
         label="MC Number"
-        placeholder="MC#02854"
         inputFieldValue={companyRegistrationData?.mcNumber ?? BLANK_STRING}
         saveInputData={(mcNumber: string) =>
           setCompanyStringField(
@@ -35,7 +33,6 @@ export const CompanyRegistrationBasicDataForm = () => {
       />
       <TextualInputField
         label="Address"
-        placeholder="601 Shiloh Rd"
         inputFieldValue={companyRegistrationData?.address ?? BLANK_STRING}
         saveInputData={(address: string) =>
           setCompanyStringField(setCompanyRegistrationData, "address", address)

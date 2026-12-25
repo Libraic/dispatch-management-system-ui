@@ -161,7 +161,6 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
             <TextualInputField
               label="Name"
               errorMessage={dispatcherRegistrationErrors.name}
-              placeholder="John Doe"
               inputFieldValue={dispatcherRegistrationData.name}
               isMandatory={true}
               saveInputData={(name: string) =>
@@ -190,7 +189,6 @@ export const DispatcherRegistration: FC<DispatcherRegistrationProps> = ({
             <TextualInputField
               label="E-mail"
               errorMessage={dispatcherRegistrationErrors.email}
-              placeholder="john.doe@gmail.com"
               inputFieldValue={dispatcherRegistrationData.email}
               saveInputData={(email: string) =>
                 setObjectStringField(
