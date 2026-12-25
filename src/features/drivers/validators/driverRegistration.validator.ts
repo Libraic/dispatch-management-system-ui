@@ -14,10 +14,7 @@ import {
  */
 export const getDriverRegistrationErrors = (
   driverRegistrationData: DriverRegistrationData,
-): DriverRegistrationError => ({
-  ...validateGeneralSection(driverRegistrationData),
-  ...validateAssignmentsSection(driverRegistrationData),
-});
+): DriverRegistrationError => validateGeneralSection(driverRegistrationData);
 
 export const validateGeneralSection = (
   driverRegistrationData: DriverRegistrationData,
@@ -48,24 +45,9 @@ export const validateGeneralSection = (
     driverRegistrationError.phoneNumber = phoneNumberValidation;
   }
 
-  const emailValidation = validateEmail(driverRegistrationData.email, true);
+  const emailValidation = validateEmail(driverRegistrationData.email, false);
   if (emailValidation) {
     driverRegistrationError.email = emailValidation;
-  }
-
-  return driverRegistrationError;
-};
-
-export const validateAssignmentsSection = (
-  driverRegistrationData: DriverRegistrationData,
-) => {
-  const driverRegistrationError = {} as DriverRegistrationError;
-  const dispatcherValidation = validateMandatoryField(
-    driverRegistrationData.dispatcherAssignmentData?.uuid,
-    "dispatcher",
-  );
-  if (dispatcherValidation) {
-    driverRegistrationError.dispatcher = dispatcherValidation;
   }
 
   return driverRegistrationError;

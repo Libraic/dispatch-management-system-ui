@@ -48,7 +48,7 @@ export type GetDriverByIdResponse = {
   firstName: string;
   lastName: string;
   phoneNumber: string;
-  email: string;
+  email?: string;
   avatarUrl?: string;
   dispatcher?: GetDispatcherData;
   trailer?: GetTrailerData;

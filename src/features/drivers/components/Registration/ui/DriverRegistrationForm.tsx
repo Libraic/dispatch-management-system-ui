@@ -192,7 +192,6 @@ export function DriverRegistrationForm({
               errorMessage={driverRegistrationErrors.email}
               placeholder="john.doe@gmail.com"
               inputFieldValue={driverRegistrationData.email}
-              isMandatory={true}
               saveInputData={(email: string) =>
                 setObjectStringField(setDriverRegistrationData, "email", email)
               }
@@ -210,7 +209,6 @@ export function DriverRegistrationForm({
               placeholder="John Doe"
               source={DISPATCHER_SEARCH_SOURCE}
               searchFilters={companySearchFilters}
-              isMandatory={true}
               selectedLabel={
                 driverRegistrationData.dispatcherAssignmentData?.name
               }
