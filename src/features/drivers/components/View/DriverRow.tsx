@@ -69,7 +69,8 @@ export const DriverRow: FC<DriverRowProps> = ({
           <Avatar
             name={driver.fullName ?? BLANK_STRING}
             imageUrl={driver.avatarUrl}
-            styles="h-7 w-7 text-[0.7rem]"
+            styles="h-7 w-7"
+            showInitials={false}
           />
           <TableCell data={driver.fullName} styles="font-medium" />
         </div>

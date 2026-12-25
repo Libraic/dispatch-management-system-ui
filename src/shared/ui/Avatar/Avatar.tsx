@@ -1,5 +1,6 @@
 import { type FC, useState } from "react";
 import { User } from "lucide-react";
+import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { getAvatarColor, getInitials } from "#/shared/utils/table.utils";
 
 type AvatarProps = {
@@ -7,12 +8,20 @@ type AvatarProps = {
   imageUrl?: string;
   /** The size of the avatar and of its initials. */
   styles: string;
+  /** Whether the initials stand in for a missing image; otherwise the generic person icon does. */
+  showInitials?: boolean;
 };
 
 /**
- * Shows the image, or the initials of the name when there is no image or it cannot be loaded.
+ * Shows the image, or a placeholder when there is no image or it cannot be loaded: the initials of the name,
+ * or the generic person icon when there are no initials to show.
  */
-export const Avatar: FC<AvatarProps> = ({ name, imageUrl, styles }) => {
+export const Avatar: FC<AvatarProps> = ({
+  name,
+  imageUrl,
+  styles,
+  showInitials = true,
+}) => {
   const [failedImageUrl, setFailedImageUrl] = useState<string>();
 
   if (imageUrl && imageUrl !== failedImageUrl) {
@@ -26,11 +35,15 @@ export const Avatar: FC<AvatarProps> = ({ name, imageUrl, styles }) => {
     );
   }
 
+  const placeholderName = showInitials ? name : BLANK_STRING;
+
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full font-semibold ${getAvatarColor(name)} ${styles}`}
+      className={`flex shrink-0 items-center justify-center rounded-full font-semibold ${getAvatarColor(placeholderName)} ${styles}`}
     >
-      {getInitials(name) || <User className="h-1/2 w-1/2" strokeWidth={1.5} />}
+      {getInitials(placeholderName) || (
+        <User className="h-1/2 w-1/2" strokeWidth={1.5} />
+      )}
     </div>
   );
 };

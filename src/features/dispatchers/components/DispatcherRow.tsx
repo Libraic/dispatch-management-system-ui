@@ -36,7 +36,8 @@ export const DispatcherRow: FC<DispatcherRowProps> = ({ dispatcher }) => {
         <Avatar
           name={dispatcher.name}
           imageUrl={dispatcher.avatarUrl}
-          styles="h-7 w-7 text-[0.7rem]"
+          styles="h-7 w-7"
+          showInitials={false}
         />
         <TableCell data={dispatcher.name} styles="font-medium" />
       </div>
