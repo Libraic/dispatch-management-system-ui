@@ -1,5 +1,5 @@
 import type { GetTrailerByIdResponse } from "#/features/trailers/api/trailer.api.types";
-import type { TrailerRegistrationData } from "#/features/trailers/types/trailerRegistrationTypes";
+import type { TrailerRegistrationData } from "#/features/trailers/types/trailer.types";
 
 const toOptionalString = (value?: number) =>
   value === undefined || value === null ? undefined : String(value);
@@ -12,7 +12,7 @@ export const createTrailerRegistrationDataFromGetTrailerByIdResponse = (
   vinNumber: trailer.vinNumber,
   trailerYear: toOptionalString(trailer.trailerYear),
   trailerMake: trailer.trailerMake,
-  equipmentType: trailer.equipmentType,
+  trailerType: trailer.trailerType,
   equipmentSize: toOptionalString(trailer.equipmentSize),
   palletCapacity: toOptionalString(trailer.palletCapacity),
   maxWeight: toOptionalString(trailer.maxWeight),

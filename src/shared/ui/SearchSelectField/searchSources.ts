@@ -6,7 +6,7 @@ import {
 } from "#/shared/api/constants/apiPaths.constants";
 import type { SearchSource } from "#/shared/ui/SearchSelectField/SearchSelectField.types";
 import type { TruckData } from "#/features/trucks/types/truckApiResponseTypes";
-import type { TrailerData } from "#/features/trailers/types/trailerApiResponseTypes";
+import type { TrailerData } from "#/features/trailers/api/trailer.api.types";
 
 export const TRUCK_SEARCH_SOURCE: SearchSource<TruckData> = {
   endpoint: TRUCKS_BASE_URL,

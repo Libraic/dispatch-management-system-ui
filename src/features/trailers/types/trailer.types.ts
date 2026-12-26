@@ -4,7 +4,7 @@ export type TrailerRegistrationData = {
   vinNumber?: string;
   trailerYear?: string;
   trailerMake?: string;
-  equipmentType?: string;
+  trailerType?: string;
   equipmentSize?: string;
   palletCapacity?: string;
   maxWeight?: string;
@@ -16,7 +16,12 @@ export type TrailerRegistrationError = {
   vinNumber: string;
   trailerYear: string;
   equipmentSize: string;
-  equipmentType: string;
+  trailerType: string;
   palletCapacity: string;
   maxWeight: string;
+};
+
+export type TrailerType = {
+  type: string;
+  initials: string;
 };

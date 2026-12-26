@@ -1,5 +1,6 @@
 import { type ChangeEvent, forwardRef, useId, useState } from "react";
 import { ErrorContainer } from "#/shared/ui/ErrorContainer/ErrorContainer";
+import { useOverflowTooltip } from "#/shared/ui/Tooltip/useOverflowTooltip";
 import { BLANK_STRING } from "#/shared/constants/globalConstants";
 import { InputFieldLabel } from "#/shared/ui/InputField/components/public/InputFieldLabel";
 import type { InputFieldContainerProps } from "#/shared/ui/InputField/components/internal/InputFieldContainer/InputFieldContainer.types";
@@ -26,6 +27,16 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
   ) => {
     const inputId = useId();
     const [isFocused, setIsFocused] = useState(false);
+    const displayedValue = inputFieldValue
+      ? formatter
+        ? formatter(inputFieldValue)
+        : inputFieldValue
+      : BLANK_STRING;
+    // Hidden while typing, and never shown for passwords.
+    const { textRef, hoverProps, tooltip } =
+      useOverflowTooltip<HTMLInputElement>(
+        isFocused || type === "password" ? undefined : displayedValue,
+      );
     const handleFocus = () => {
       setIsFocused(true);
       if (onFocus) {
@@ -75,6 +86,8 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
           />
 
           <input
+            ref={textRef}
+            {...hoverProps}
             id={inputId}
             disabled={isReadOnly}
             className={`
@@ -87,19 +100,14 @@ export const InputField = forwardRef<HTMLDivElement, InputFieldContainerProps>(
             type={type}
             autoComplete="off"
             name={getInputTagNameFromLabel(label)}
-            value={
-              inputFieldValue
-                ? formatter
-                  ? formatter(inputFieldValue)
-                  : inputFieldValue
-                : BLANK_STRING
-            }
+            value={displayedValue}
             onFocus={handleFocus}
             onBlur={() => setIsFocused(false)}
             onChange={handleChange}
           />
         </div>
 
+        {tooltip}
         {errorMessage && <ErrorContainer errorMessage={errorMessage} />}
       </div>
     );

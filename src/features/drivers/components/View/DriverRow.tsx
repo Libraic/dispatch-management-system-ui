@@ -1,5 +1,7 @@
 import { Avatar } from "#/shared/ui/Avatar/Avatar";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
+import { TooltipTableCell } from "#/shared/ui/Table/public/TooltipTableCell";
+import { getTrailerTypeInitials } from "#/features/trailers/utils/trailerUtils";
 import { type FC, Fragment, useContext } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getDriverEditorRoute } from "#/shared/routes/routes";
@@ -77,7 +79,10 @@ export const DriverRow: FC<DriverRowProps> = ({
         <TableCell data={formatPhoneNumberInGroups(driver.phoneNumber)} />
         <TableCell data={driver.truckNumber} styles="tabular-nums" />
         <TableCell data={driver.trailerNumber} styles="tabular-nums" />
-        <TableCell data={driver.trailerType} />
+        <TooltipTableCell
+          data={getTrailerTypeInitials(driver.trailerType)}
+          tooltip={driver.trailerType}
+        />
         <button
           type="button"
           aria-label="Driver actions"

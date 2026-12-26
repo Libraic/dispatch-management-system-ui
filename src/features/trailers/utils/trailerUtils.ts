@@ -3,8 +3,9 @@ import * as React from "react";
 import {
   type TrailerRegistrationData,
   type TrailerRegistrationError,
-} from "#/features/trailers/types/trailerRegistrationTypes";
-import type { UpsertTrailerRequest } from "#/features/trailers/types/trailerApiRequestTypes";
+} from "#/features/trailers/types/trailer.types";
+import { TRAILER_TYPES } from "#/features/trailers/constants/trailer.constants";
+import type { UpsertTrailerRequest } from "#/features/trailers/api/trailer.api.types";
 
 export const getBlankTrailerRegistrationErrors =
   (): TrailerRegistrationError => {
@@ -13,7 +14,7 @@ export const getBlankTrailerRegistrationErrors =
       vinNumber: BLANK_STRING,
       trailerYear: BLANK_STRING,
       equipmentSize: BLANK_STRING,
-      equipmentType: BLANK_STRING,
+      trailerType: BLANK_STRING,
       palletCapacity: BLANK_STRING,
       maxWeight: BLANK_STRING,
     };
@@ -38,10 +39,17 @@ export const getUpsertTrailerRequest = (
     vinNumber: trailerData.vinNumber,
     trailerYear: trailerData.trailerYear,
     trailerMake: trailerData.trailerMake,
-    equipmentType: trailerData.equipmentType,
+    trailerType: trailerData.trailerType,
     equipmentSize: trailerData.equipmentSize,
     palletCapacity: trailerData.palletCapacity,
     maxWeight: trailerData.maxWeight,
     tireSize: trailerData.tireSize,
   };
 };
+
+/** Falls back to the type itself when it isn't one of the TRAILER_TYPES. */
+export const getTrailerTypeInitials = (
+  trailerType?: string,
+): string | undefined =>
+  TRAILER_TYPES.find(({ type }) => type === trailerType)?.initials ??
+  trailerType;

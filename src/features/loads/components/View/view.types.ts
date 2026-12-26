@@ -11,7 +11,7 @@ export interface Load {
   driver: string;
   truckNumber: string;
   trailerNumber: string;
-  equipmentType: string;
+  trailerType: string;
   tarp: string;
   emptyMiles: string;
   loadedMiles: string;

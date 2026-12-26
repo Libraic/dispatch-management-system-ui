@@ -11,7 +11,7 @@ import {
   Ruler,
   Weight,
 } from "lucide-react";
-import type { TrailerRegistrationData } from "#/features/trailers/types/trailerRegistrationTypes";
+import type { TrailerRegistrationData } from "#/features/trailers/types/trailer.types";
 
 type ProfileDetail = {
   label: string;
@@ -36,7 +36,7 @@ export const TrailerProfileRenderer: FC<TrailerProfileRendererProps> = ({
     { label: "VIN number", icon: Fingerprint, value: trailer.vinNumber },
     { label: "Make", icon: Factory, value: trailer.trailerMake },
     { label: "Year", icon: Calendar, value: trailer.trailerYear },
-    { label: "Equipment type", icon: Container, value: trailer.equipmentType },
+    { label: "Trailer type", icon: Container, value: trailer.trailerType },
     {
       label: "Equipment size",
       icon: Ruler,

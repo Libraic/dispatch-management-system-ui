@@ -5,7 +5,7 @@ import { TextualInputField } from "#/shared/ui/InputField/components/public/Text
 import type {
   TrailerRegistrationData,
   TrailerRegistrationError,
-} from "#/features/trailers/types/trailerRegistrationTypes";
+} from "#/features/trailers/types/trailer.types";
 import {
   getBlankTrailerRegistrationErrors,
   setTrailerDataField,
@@ -17,6 +17,7 @@ import {
 } from "#/features/trailers/api/trailers.api";
 import { createTrailerRegistrationDataFromGetTrailerByIdResponse } from "#/features/trailers/mappers/trailerRegistration.mapper";
 import { TrailerProfileRenderer } from "#/features/trailers/components/TrailerProfileRenderer";
+import { TrailerTypeSelectField } from "#/features/trailers/components/TrailerTypeSelectField";
 import { handleApiError } from "#/shared/api/utils/api.utils";
 import { ToastContext } from "#/shared/ui/Toast/context/ToastContext";
 import { SubmitButton } from "#/shared/ui/Buttons/SubmitButton";
@@ -108,7 +109,7 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
           <h2 className="text-[1rem] font-semibold tracking-wide text-sidebar-item-hover">
             Trailer Information
           </h2>
-          <div className="grid grid-cols-3 gap-x-10 gap-y-5 w-fit">
+          <div className="grid grid-cols-3 gap-x-10 gap-y-1 w-fit">
             <TextualInputField
               label="Trailer Number"
               errorMessage={trailerRegistrationErrors.trailerNumber}
@@ -118,6 +119,33 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
                 setTrailerDataField(
                   setTrailerRegistrationData,
                   "trailerNumber",
+                  value,
+                )
+              }
+            />
+            <div className="col-start-1">
+              <TextualInputField
+                label="Trailer Make"
+                inputFieldValue={trailerRegistrationData.trailerMake}
+                isMandatory={false}
+                saveInputData={(value: string) =>
+                  setTrailerDataField(
+                    setTrailerRegistrationData,
+                    "trailerMake",
+                    value,
+                  )
+                }
+              />
+            </div>
+            <TextualInputField
+              label="Trailer Year"
+              errorMessage={trailerRegistrationErrors.trailerYear}
+              inputFieldValue={trailerRegistrationData.trailerYear}
+              isMandatory={false}
+              saveInputData={(value: string) =>
+                setTrailerDataField(
+                  setTrailerRegistrationData,
+                  "trailerYear",
                   value,
                 )
               }
@@ -135,31 +163,6 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
                 )
               }
             />
-            <TextualInputField
-              label="Trailer Make"
-              inputFieldValue={trailerRegistrationData.trailerMake}
-              isMandatory={false}
-              saveInputData={(value: string) =>
-                setTrailerDataField(
-                  setTrailerRegistrationData,
-                  "trailerMake",
-                  value,
-                )
-              }
-            />
-            <TextualInputField
-              label="Trailer Year"
-              errorMessage={trailerRegistrationErrors.trailerYear}
-              inputFieldValue={trailerRegistrationData.trailerYear}
-              isMandatory={false}
-              saveInputData={(value: string) =>
-                setTrailerDataField(
-                  setTrailerRegistrationData,
-                  "trailerYear",
-                  value,
-                )
-              }
-            />
           </div>
         </section>
         <section className="flex flex-col gap-y-5">
@@ -167,15 +170,13 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
             Equipment
           </h2>
           <div className="grid grid-cols-3 gap-x-10 gap-y-5 w-fit">
-            <TextualInputField
-              label="Equipment Type"
-              errorMessage={trailerRegistrationErrors.equipmentType}
-              inputFieldValue={trailerRegistrationData.equipmentType}
-              isMandatory={true}
-              saveInputData={(value: string) =>
+            <TrailerTypeSelectField
+              trailerType={trailerRegistrationData.trailerType}
+              errorMessage={trailerRegistrationErrors.trailerType}
+              onChange={(value: string) =>
                 setTrailerDataField(
                   setTrailerRegistrationData,
-                  "equipmentType",
+                  "trailerType",
                   value,
                 )
               }
@@ -197,7 +198,7 @@ export const TrailerRegistration: FC<TrailerRegistrationProps> = ({
               label="Max Weight (lbs)"
               errorMessage={trailerRegistrationErrors.maxWeight}
               inputFieldValue={trailerRegistrationData.maxWeight}
-              isMandatory={true}
+              isMandatory={false}
               saveInputData={(value: string) =>
                 setTrailerDataField(
                   setTrailerRegistrationData,

@@ -2,7 +2,9 @@ import * as React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getTrailerEditorRoute } from "#/shared/routes/routes";
 import { TableCell } from "#/shared/ui/Table/public/TableCell";
-import type { TrailerData } from "#/features/trailers/types/trailerApiResponseTypes";
+import { TooltipTableCell } from "#/shared/ui/Table/public/TooltipTableCell";
+import { getTrailerTypeInitials } from "#/features/trailers/utils/trailerUtils";
+import type { TrailerData } from "#/features/trailers/api/trailer.api.types";
 import { TRAILERS_VIEW_COLUMNS_LAYOUT } from "#/features/trailers/constants/trailersTableConstants";
 import type { Page } from "#/shared/types/api.types";
 
@@ -36,9 +38,12 @@ export const TrailersTableContent: React.FC<{
             data={trailer.trailerNumber}
             styles="font-medium tabular-nums"
           />
-          <TableCell data={trailer.vinNumber} styles="tabular-nums" />
+          <TooltipTableCell
+            data={getTrailerTypeInitials(trailer.trailerType)}
+            tooltip={trailer.trailerType}
+          />
           <TableCell data={trailer.trailerYear} styles="tabular-nums" />
-          <TableCell data={trailer.equipmentType} />
+          <TableCell data={trailer.vinNumber} styles="tabular-nums" />
           <TableCell data={trailer.trailerMake} />
           <button
             type="button"

@@ -1,14 +1,13 @@
 import type {
   TrailerRegistrationData,
   TrailerRegistrationError,
-} from "#/features/trailers/types/trailerRegistrationTypes";
+} from "#/features/trailers/types/trailer.types";
 import { getBlankTrailerRegistrationErrors } from "#/features/trailers/utils/trailerUtils";
 import {
   EQUIPMENT_SIZE_INVALID,
   EQUIPMENT_SIZE_IS_MANDATORY,
-  EQUIPMENT_TYPE_IS_MANDATORY,
+  TRAILER_TYPE_IS_MANDATORY,
   MAX_WEIGHT_INVALID,
-  MAX_WEIGHT_IS_MANDATORY,
   PALLET_CAPACITY_INVALID,
   TRAILER_NUMBER_IS_MANDATORY,
   TRAILER_YEAR_INVALID,
@@ -37,8 +36,8 @@ export const validateTrailerRegistrationData = (
     wasErrorFound = true;
   }
 
-  if (!data.equipmentType?.trim()) {
-    errors.equipmentType = EQUIPMENT_TYPE_IS_MANDATORY;
+  if (!data.trailerType?.trim()) {
+    errors.trailerType = TRAILER_TYPE_IS_MANDATORY;
     wasErrorFound = true;
   }
 
@@ -55,10 +54,7 @@ export const validateTrailerRegistrationData = (
     wasErrorFound = true;
   }
 
-  if (!data.maxWeight?.trim()) {
-    errors.maxWeight = MAX_WEIGHT_IS_MANDATORY;
-    wasErrorFound = true;
-  } else if (!isPositiveNumber(data.maxWeight)) {
+  if (data.maxWeight && !isPositiveNumber(data.maxWeight)) {
     errors.maxWeight = MAX_WEIGHT_INVALID;
     wasErrorFound = true;
   }
